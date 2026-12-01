@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Verification Results - {{ filename }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="masthead">
+    <div class="eyebrow">Case file · {{ filename }}</div>
+    <h1>Source Cross-Check Results</h1>
+    <p>{{ summary.total }} citations were found in the reference list. Processed in {{ elapsed_seconds }}s.</p>
+  </div>
+
+  <div class="container">
+    <div class="tab-nav">
+      <a href="{{ url_for('index') }}" class="active">Citation Verification (CrossRef/arXiv)</a>
+      <a href="{{ url_for('report_index') }}">Report Grading (AES + highlight)</a>
+    </div>
+
+    <div class="summary-bar">
+      <div class="summary-pill red">
+        <span class="num">{{ summary.hallucinated }}</span>
+        <span class="label">Bịa / sai lệch với bản ghi thật</span>
+      </div>
+      <div class="summary-pill orange">
+        <span class="num">{{ summary.not_found or 0 }}</span>
+        <span class="label">Không tìm thấy – cần kiểm tay</span>
+      </div>
+      <div class="summary-pill amber">
+        <span class="num">{{ summary.suspicious }}</span>
+        <span class="label">Needs review</span>
+      </div>
+      <div class="summary-pill purple">
+        <span class="num">{{ summary.needs_verification }}</span>
+        <span class="label">Needs manual check</span>
+      </div>
+      <div class="summary-pill green">
+        <span class="num">{{ summary.verified }}</span>
+        <span class="label">Verified</span>
+      </div>
+      <div class="summary-pill grey">
+        <span class="num">{{ summary.unverifiable or 0 }}</span>
+        <span class="label">Không kiểm được</span>
+      </div>
+    </div>
+
+    {% if reflist_summary and reflist_summary.avg_quality_score is not none %}
+    <div class="summary-bar" style="margin-top:4px">
+      <div class="summary-pill" style="background:#eef">
+        <span class="num">{{ reflist_summary.avg_quality_score }}</span>
+        <span class="label">Avg. quality score (presentation only -- see rate alongside)</span>
+      </div>
+      <div class="summary-pill" style="background:#eef">
+        <span class="num">{{ reflist_summary.n_in_body }}/{{ reflist_summary.n }}</span>
+        <span class="label">References actually cited in the body text ({{ (reflist_summary.in_body_rate * 100) | round(0) | int }}%)</span>
+      </div>
+    </div>
+    <p class="claim-note">These two numbers are always shown together: a reference can be well-formatted and even
+    confirmed to exist (high quality score) while never being cited anywhere in the essay body -- the quality score
+    alone does NOT check for that; the second number does.</p>
+    {% endif %}
+
+    {% for r in results %}
+    <div class="evidence-card {{ r.status }}">
+      <span class="stamp {{ r.status }}">
+        {% if r.status == 'HALLUCINATED' %}Bịa / sai lệch với bản ghi thật
+        {% elif r.status == 'NOT_FOUND' %}Không tìm thấy – cần kiểm tay
+        {% elif r.status == 'SUSPICIOUS' %}Needs review
+        {% elif r.status == 'NEEDS_VERIFICATION' %}Needs manual check
+        {% elif r.status == 'UNVERIFIABLE' %}Không kiểm được
+        {% elif r.status == 'VERIFIED' %}Verified
+        {% else %}{{ r.status }}{% endif %}
+      </span>
+
+      <div class="evidence-id">{{ r.id }} · Year: {{ r.year or '-' }} · Similarity: {{ (r.similarity * 100) | round(1) }}%</div>
+      <div class="evidence-raw">{{ r.raw }}</div>
+      <p class="evidence-explain">{{ r.explanation }}</p>
+
+      {% if r.in_body_label %}
+      <p class="claim-note" style="color:#B23A2E;font-weight:600">⚠ {{ r.in_body_label }} -- the quality score below
+      only measures how well this reference is FORMATTED/EXISTS, not whether it is actually used.</p>
+      {% endif %}
+      {% if r.quality_score is not none %}
+      <div class="quality-score-block">
+        <div class="qs-head">
+          <span class="qs-label">Quality score</span>
+          <span class="qs-score">{{ r.quality_score }}<span class="qs-max"> / 100</span></span>
+        </div>
+        <div class="qs-bars">
+          {% for crit_key, crit_label in [('existence', 'Existence'), ('completeness', 'Completeness'), ('format', 'Format'), ('semantic', 'Semantic match')] %}
+          {% set b = r.quality_breakdown[crit_key] %}
+          <div class="qs-bar-row {% if not b.enabled %}qs-disabled{% endif %}">
+            <span class="qs-crit-label">{{ crit_label }}</span>
+            <div class="qs-bar-track">
+              {% if b.enabled and b.value is not none %}
+              <div class="qs-bar-fill" style="width: {{ (b.value * 100) | round(0) }}%;"></div>
+              {% endif %}
+            </div>
+            <span class="qs-crit-val">
+              {% if not b.enabled %}off
+              {% elif b.value is none %}n/a
+              {% else %}{{ (b.value * 100) | round(0) | int }}{% endif %}
+            </span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% elif r.quality_breakdown %}
+      <div class="quality-score-block">
+        <div class="qs-head"><span class="qs-label">Quality score</span></div>
+        <p class="qs-unavailable">Not enough data to compute an overall score (every enabled criterion is either missing a value or turned off).</p>
+      </div>
+      {% endif %}
+
+      {% if r.best_match %}
+      <div class="evidence-match">
+        Closest candidate ({{ r.best_match.source }}): "{{ r.best_match.title }}"
+        {% if r.best_match.url %} - <a href="{{ r.best_match.url }}" target="_blank">view source</a>{% endif %}
+      </div>
+      {% endif %}
+
+      {% set aym = r.author_year_match %}
+      {% if aym and (aym.author is not none or aym.year is not none) %}
+      <div class="evidence-match author-year">
+        Tác giả thứ nhất:
+        {% if aym.author is none %}không so được{% elif aym.author %}khớp ✔{% else %}<strong>lệch ✘</strong>{% endif %}
+        {% if aym.candidate_author %} (bản ghi: {{ aym.candidate_author }}){% endif %}
+        · Năm:
+        {% if aym.year is none %}không so được{% elif aym.year %}khớp ✔{% else %}<strong>lệch ✘</strong>{% endif %}
+        {% if aym.candidate_year %} (bản ghi: {{ aym.candidate_year }}){% endif %}
+      </div>
+      {% endif %}
+
+      {% if r.checked_url %}
+      <div class="evidence-match">
+        Link check {{ r.checked_url }}:
+        {% if r.link_ok %} reachable ✔ {% elif r.link_ok is none %} không kiểm được ({{ r.link_note or 'không rõ' }}) {% else %} unreachable ✘ {% endif %}
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+
+    <a href="{{ url_for('index') }}" class="back-link">← Scan another document</a>
+  </div>
+</body>
+</html>

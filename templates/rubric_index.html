@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"><title>Tải rubric lên</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="masthead"><div class="eyebrow">Khoa CNTT · Rubric do người dùng đưa vào</div><h1>Tải rubric (PDF/XLSX/DOCX) lên để duyệt</h1>
+<p>Hệ thống đọc rubric (PDF có chữ/dạng bảng, hoặc XLSX/DOCX đọc trực tiếp từng ô/đoạn), nhận dạng luồng, trích
+tiêu chí bằng LLM cục bộ — bạn duyệt (chấp nhận/sửa/xóa/thêm) trước khi dùng để chạy kiểm tra. Mọi xử lý chạy cục
+bộ, không gửi rubric ra ngoài. PDF dạng scan (không có lớp chữ) KHÔNG được hỗ trợ.</p></div>
+<div class="container wide">
+  <div class="tab-nav">{% if lab_mode %}<a href="{{ url_for('index') }}">Citation Verification</a><a href="{{ url_for('report_index') }}">Report Grading</a><a href="{{ url_for('compliance_index') }}">Kiểm tra tuân thủ</a>{% endif %}{% if lab_mode %}<a href="{{ url_for('check_index') }}">Kiểm tra một bước</a>{% else %}<a href="{{ url_for('unified_index') }}">Kiểm tra bài</a>{% endif %}<a href="{{ url_for('rubric_index') }}" class="active">Rubric</a></div>
+  {% with messages = get_flashed_messages() %}{% for m in messages %}<p class="claim-note" style="color:#b91c1c">{{ m }}</p>{% endfor %}{% endwith %}
+  <form method="post" action="{{ url_for('rubric_scan') }}" enctype="multipart/form-data" class="side-card">
+    <p>Chọn tệp <strong>PDF, XLSX hoặc DOCX</strong> rubric (quy định/phiếu chấm/đề cương).</p>
+    <input type="file" name="file" accept=".pdf,.xlsx,.docx" required>
+    <button class="btn-primary" type="submit">Đọc rubric</button>
+  </form>
+
+  <h2>Rubric đã lưu</h2>
+  {% if saved_rows %}
+  <table class="levels" style="width:100%;border-collapse:collapse;font-size:.92em">
+    <tr><th>Lưu lúc</th><th>Tên</th><th>Mã băm</th><th>Số mục</th><th>Phiên bản</th><th>Trạng thái</th></tr>
+    {% for r in saved_rows %}
+    <tr class="saved-rubric-row" data-hash="{{ r.hash }}">
+      <td>{{ r.saved_at }}</td>
+      <td><a href="{{ url_for('rubric_view', job_id=r.job_id) }}">{{ r.name }}</a></td>
+      <td><code>{{ r.hash }}</code></td>
+      <td>{{ r.n_criteria }}</td>
+      <td>{% if r.derived_from_hash %}sửa đổi từ <code>{{ r.derived_from_hash }}</code>{% else %}bản đầu{% endif %}
+        {% if r.superseded %}<br><em>đã có bản mới hơn</em>{% endif %}</td>
+      <td>{% if r.flag %}<strong class="rubric-flag" style="color:#b91c1c">⚠ {{ r.flag.label }}</strong>
+          {% else %}dùng được{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>Chưa có rubric nào được lưu.</p>
+  {% endif %}
+</div>
+</body></html>

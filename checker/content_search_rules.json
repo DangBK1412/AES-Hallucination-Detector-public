@@ -1,0 +1,36 @@
+{
+  "_readme": "Giai đoạn 2C-2: QUY TẮC sinh 'cách tìm' (tất định, không LLM) cho từng câu hỏi con của dòng rubric loại 'nội dung'. Câu hỏi chứa 1 'trigger' của khái niệm (khớp nguyên từ, không phân biệt hoa thường) -> cách tìm gồm: từ khóa TIÊU ĐỀ MỤC (lấy NGUYÊN danh sách vi + en của các id SEM-* ghi ở 'heading_from_sem' trong eval/semantic_heading_keywords_2026-09-26.json -- bộ khớp tiêu đề mục đang có, cộng 'heading_extra' nếu có) và từ khóa THÂN BÀI ('body_keywords', vi + en vì báo cáo có thể viết tiếng Anh). Nhiều khái niệm khớp -> hợp. Tín hiệu cấu trúc ('structure_triggers'): câu hỏi chứa từ khóa -> yêu cầu mục bằng chứng có bảng / hình / trích dẫn. Không khái niệm nào khớp -> DỰ PHÒNG: từ khóa thân bài = các cụm 2 âm tiết liền nhau của câu hỏi sau khi bỏ âm tiết dừng ('stop_syllables'). Danh sách chọn theo nghĩa chung, KHÔNG chỉnh theo kết quả chạy trên baocao2/bai_B. Người dùng sửa được cách tìm của từng câu hỏi trên trang kết quả.",
+  "concepts": [
+    {"name": "lý do chọn đề tài", "triggers": ["lý do", "tính cấp thiết", "động lực"], "heading_from_sem": ["SEM-INTRO-REASON-01"],
+     "body_keywords": ["lý do chọn đề tài", "tính cấp thiết", "động lực", "motivation", "rationale", "reason for choosing"]},
+    {"name": "mục tiêu", "triggers": ["mục tiêu", "mục đích"], "heading_from_sem": ["SEM-INTRO-PURPOSE-01"],
+     "body_keywords": ["mục tiêu", "mục đích", "objective", "aim", "goal", "purpose"]},
+    {"name": "đối tượng và phạm vi", "triggers": ["đối tượng", "phạm vi"], "heading_from_sem": ["SEM-INTRO-OBJECT-01", "SEM-INTRO-SCOPE-01"],
+     "body_keywords": ["đối tượng nghiên cứu", "phạm vi", "scope", "research object"]},
+    {"name": "ý nghĩa khoa học và thực tiễn", "triggers": ["ý nghĩa"], "heading_from_sem": ["SEM-INTRO-SIGNIF-SCI-01", "SEM-INTRO-SIGNIF-PRAC-01"],
+     "body_keywords": ["ý nghĩa khoa học", "ý nghĩa thực tiễn", "significance", "practical value", "contribution"]},
+    {"name": "lý thuyết và tổng quan", "triggers": ["lý thuyết", "tổng quan", "khảo sát", "nghiên cứu liên quan", "công trình liên quan"],
+     "heading_from_sem": ["SEM-OVERVIEW-ANALYZE-01", "SEM-OVERVIEW-GAPS-01", "SEM-OVERVIEW-FOCUS-01"],
+     "heading_extra": ["cơ sở lý thuyết", "lý thuyết", "theoretical background", "background", "theory", "survey"],
+     "body_keywords": ["cơ sở lý thuyết", "khảo sát", "nghiên cứu liên quan", "related work", "literature review", "survey", "theory"]},
+    {"name": "phương pháp", "triggers": ["phương pháp", "cách tiếp cận", "giải pháp"], "heading_from_sem": [],
+     "heading_extra": ["phương pháp", "giải pháp", "method", "methodology", "approach", "solution", "design"],
+     "body_keywords": ["phương pháp", "giải pháp", "method", "approach", "solution"]},
+    {"name": "kết quả và thực nghiệm", "triggers": ["kết quả", "thực nghiệm", "thử nghiệm", "đánh giá", "so sánh", "cài đặt"],
+     "heading_from_sem": ["SEM-RESULTS-DESCRIBE-01", "SEM-RESULTS-DISCUSS-01"],
+     "heading_extra": ["kết quả", "result", "results", "evaluation", "testing", "implementation"],
+     "body_keywords": ["kết quả", "thực nghiệm", "đánh giá", "result", "experiment", "evaluation", "comparison", "test"]},
+    {"name": "kết luận và đóng góp", "triggers": ["kết luận", "đóng góp", "hướng phát triển", "tính mới", "sáng tạo"],
+     "heading_from_sem": ["SEM-CONC-RESULTS-01"], "heading_extra": ["kết luận", "conclusion", "future work", "hướng phát triển"],
+     "body_keywords": ["đóng góp", "kết luận", "hướng phát triển", "contribution", "conclusion", "future work", "novel"]}
+  ],
+  "structure_triggers": {
+    "table": ["bảng", "số liệu"],
+    "figure": ["hình", "sơ đồ", "biểu đồ", "minh họa"],
+    "citation": ["trích dẫn", "dẫn chứng", "tài liệu tham khảo", "nguồn tài liệu"]
+  },
+  "stop_syllables": ["có", "không", "và", "của", "các", "những", "được", "là", "nào", "hay", "hoặc", "về", "cho", "trong", "với", "đã",
+                     "này", "đó", "rõ", "nêu", "trình", "bày", "báo", "cáo", "đề", "tài", "một", "bao", "nhiêu", "gì", "như", "thế",
+                     "để", "theo", "từ", "đến", "khi", "mà", "thì", "bởi", "vì", "sự", "việc", "cách", "nhau", "giữa", "đủ",
+                     "cụ", "thể", "xác", "định", "chỉ", "ra", "hợp", "lý", "phù"]
+}

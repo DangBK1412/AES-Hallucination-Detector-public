@@ -1,0 +1,15 @@
+{
+ "_ghi_chu": "SHA-256 hashes of probe sentences that are PUBLIC text coinciding with a real essay (reference entries of published works, boilerplate sentences from the formatting rules) — contains NO text. See eval/check_staged_private.py.",
+ "sha256": [
+  "04a07fdc5195a741d5574c7457dc6dfb91e0a7389844ab98cda13eda7cb20e95",
+  "070d89e772ceff1fcf646216599b28e4ee93efcc37c9084a7ee64a7e6b8ed88f",
+  "16a436fe04727bc751b545a9beca1a42a6fa48e52bf3ba14acdeac5e7b8d8b37",
+  "1e841ef7f6f6fcbca9e4393cc57ea13872f338884e58d0ced4f6bb8fa6e8433a",
+  "26791cf49166590e66a056a7b03b5a88bb192b08f0d33d6ed406c0d288764695",
+  "509152874fe7746aaf14fdbb8c3b37605419673473ae2f9a502f24d300e7ac33",
+  "8f04dc1646925c4974d4f12a55156bbf39c842653c303cae4a1bad016040a9d8",
+  "a862a16cff074c2f78899551f9c8a9e9aac63ba2bd3c27d1fad67e5edaab7d43",
+  "c4b0878871a606b0add79096bab708854fb4cfed59d7374da15e992bf82ea4ff",
+  "f067747ccd9eb8160187b5393d90b4d99b97f0cfaf205b9137bf8326db001aec"
+ ]
+}

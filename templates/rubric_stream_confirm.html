@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"><title>Xác nhận luồng — {{ filename }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="container wide">
+  <h1>Bước 1/2 — Xác nhận dạng rubric và luồng</h1>
+  <p><strong>Tệp:</strong> {{ filename }}</p>
+  <p><strong>Dạng rubric nhận dạng được:</strong> {{ classify.kind }} ({{ classify.reason }})</p>
+
+  <h2>Gợi ý luồng: {{ stream_result.stream }}</h2>
+  <p>{{ stream_result.note }}</p>
+  <ul>
+  {% for s in stream_result.signals %}
+    <li>Tầng {{ s.tier }} · trang {{ s.page }} — “{{ s.text }}”</li>
+  {% endfor %}
+  </ul>
+
+  <form method="post" action="{{ url_for('rubric_confirm_stream', job_id=job_id) }}">
+    <label>Người duyệt: <input name="reviewer" required></label><br><br>
+    <label>Chọn luồng (xác nhận gợi ý hoặc chọn luồng khác):</label><br>
+    {% for name in all_streams %}
+      <label><input type="radio" name="stream" value="{{ name }}" {% if name == stream_result.stream %}checked{% endif %} required> {{ name }}</label><br>
+    {% endfor %}
+    <br><button class="btn-primary" type="submit">Xác nhận và tiếp tục trích tiêu chí</button>
+  </form>
+</div>
+</body></html>

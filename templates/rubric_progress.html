@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"><title>Đang xử lý rubric</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<meta http-equiv="refresh" content="3"></head>
+<body>
+<div class="container wide">
+  <h1>{{ filename }}</h1>
+  {% if status == 'error' %}
+    <p class="legend" style="color:#b91c1c">Lỗi: {{ message }}</p>
+    <p><a href="{{ url_for('rubric_index') }}">← Thử lại</a></p>
+  {% else %}
+    <p>Đang xử lý ({{ status }})… trang tự tải lại mỗi 3 giây.</p>
+  {% endif %}
+</div>
+</body></html>

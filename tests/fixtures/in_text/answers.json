@@ -1,0 +1,264 @@
+{
+ "apa_en": {
+  "citations": [
+   [
+    "Vaswani et al., 2017",
+    "matched",
+    0
+   ],
+   [
+    "Smith, 2020a",
+    "matched",
+    1
+   ],
+   [
+    "Smith, 2020b",
+    "matched",
+    2
+   ],
+   [
+    "Muller (2018)",
+    "matched",
+    3
+   ],
+   [
+    "Lee and Park (2022)",
+    "matched",
+    8
+   ],
+   [
+    "Vaswani et al., 2017",
+    "matched",
+    0
+   ],
+   [
+    "Lee & Park, 2022",
+    "matched",
+    8
+   ],
+   [
+    "Brown, 2018",
+    "mismatch",
+    4
+   ],
+   [
+    "Jonson, 2021",
+    "mismatch",
+    5
+   ],
+   [
+    "Kowalski, 2019",
+    "missing_in_list",
+    null
+   ],
+   [
+    "Smith, 2020",
+    "mismatch",
+    1
+   ],
+   [
+    "Taylor, 2015",
+    "matched",
+    9
+   ],
+   [
+    "Okafor (2016)",
+    "matched",
+    7
+   ]
+  ],
+  "uncited": [
+   6
+  ]
+ },
+ "apa_vi": {
+  "citations": [
+   [
+    "Tran và cộng sự, 2019",
+    "matched",
+    0
+   ],
+   [
+    "Nguyễn Văn Bình (2020)",
+    "matched",
+    1
+   ],
+   [
+    "Lê & Phạm, 2021",
+    "matched",
+    2
+   ],
+   [
+    "Dang, 2022",
+    "matched",
+    4
+   ],
+   [
+    "Bộ Giáo dục và Đào tạo, 2018",
+    "matched",
+    5
+   ],
+   [
+    "43/2019/QH14",
+    "matched",
+    9
+   ],
+   [
+    "Vo, 2020",
+    "matched",
+    7
+   ],
+   [
+    "Luong, 2017",
+    "matched",
+    8
+   ],
+   [
+    "Phạm Thị Hoa, 2017",
+    "mismatch",
+    3
+   ],
+   [
+    "Luonq, 2017",
+    "mismatch",
+    8
+   ],
+   [
+    "Đỗ, 2023",
+    "missing_in_list",
+    null
+   ],
+   [
+    "Trịnh Văn Long, 2016",
+    "missing_in_list",
+    null
+   ],
+   [
+    "Nguyễn Văn Bình, 2020",
+    "matched",
+    1
+   ]
+  ],
+  "uncited": [
+   6
+  ]
+ },
+ "numeric_en": {
+  "citations": [
+   [
+    "1",
+    "matched",
+    0
+   ],
+   [
+    "2",
+    "matched",
+    1
+   ],
+   [
+    "9",
+    "matched",
+    8
+   ],
+   [
+    "3",
+    "matched",
+    2
+   ],
+   [
+    "4",
+    "matched",
+    3
+   ],
+   [
+    "5",
+    "matched",
+    4
+   ],
+   [
+    "6",
+    "matched",
+    5
+   ],
+   [
+    "7",
+    "matched",
+    6
+   ],
+   [
+    "10",
+    "matched",
+    9
+   ],
+   [
+    "11",
+    "matched",
+    10
+   ],
+   [
+    "14",
+    "mismatch",
+    null
+   ]
+  ],
+  "uncited": [
+   7,
+   11
+  ]
+ },
+ "numeric_vi": {
+  "citations": [
+   [
+    "1",
+    "matched",
+    0
+   ],
+   [
+    "2",
+    "matched",
+    1
+   ],
+   [
+    "3",
+    "matched",
+    2
+   ],
+   [
+    "5",
+    "matched",
+    3
+   ],
+   [
+    "6",
+    "matched",
+    4
+   ],
+   [
+    "7",
+    "matched",
+    5
+   ],
+   [
+    "9",
+    "matched",
+    7
+   ],
+   [
+    "8",
+    "matched",
+    6
+   ],
+   [
+    "4",
+    "mismatch",
+    null
+   ],
+   [
+    "10",
+    "mismatch",
+    null
+   ]
+  ],
+  "uncited": []
+ }
+}

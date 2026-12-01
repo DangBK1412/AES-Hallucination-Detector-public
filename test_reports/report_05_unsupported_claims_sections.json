@@ -1,0 +1,66 @@
+[
+  {
+    "level": 1,
+    "title": "PERSONAL BUDGET TRACKER",
+    "section_type": "boilerplate",
+    "page_start": 1,
+    "text": "Tran Ngoc Anh – 521H0005",
+    "full_text": "Tran Ngoc Anh – 521H0005\n\nA single-user budget tracker with no concurrency requirements at all — it\nruns entirely on one person's phone.\n\nWe compared local-first storage approaches against cloud-synced ones\n(Nguyen, 2021; Tran, 2022; Le, 2020).\n\nThe entire application is a single offline-first mobile app backed by an\nembedded SQLite database. There is no server component, no message broker,\nand no container orchestration of any kind — every feature runs inside one\nprocess on the user's device (Pham, 2023).\n\nData is synced to the user's personal cloud drive as a plain encrypted file\nonce a day. Categories, budgets, and transactions are all stored in a\nhandful of local tables (Hoang, 2019).\n\nThe mobile client was built as a single Flutter app with no backend service\nto deploy or scale.\n\nTesting focused on offline reliability and correct handling of the daily\nsync file.\n\nThis report intentionally contains none of the technologies (Kafka, MongoDB,\nDocker) that the AES feedback stage checks for by default — every generated\nclaim about them should come back as an evidence-retrieval mismatch or an\nunsupported hallucination.\n\nNguyen, T. (2021). Local-first software design. Communications of the ACM, 63(9), 44-52.\n\nTran, H. (2022). Offline-first mobile architectures. IEEE Software, 39(1), 60-68.\n\nLe, K. (2020). SQLite as an embedded database. ACM Queue, 18(2), 33-40.\n\nPham, D. (2023). Encrypted personal cloud sync. Journal of Mobile Computing, 11(4), 88-97.\n\nHoang, M. (2019). Designing single-user offline apps. Proceedings of MobileSoft, 120-129."
+  },
+  {
+    "level": 3,
+    "title": "CHAPTER 1. INTRODUCTION",
+    "section_type": "content",
+    "page_start": 2,
+    "text": "A single-user budget tracker with no concurrency requirements at all — it\nruns entirely on one person's phone.",
+    "full_text": "A single-user budget tracker with no concurrency requirements at all — it\nruns entirely on one person's phone."
+  },
+  {
+    "level": 3,
+    "title": "CHAPTER 2. THEORETICAL BACKGROUND",
+    "section_type": "content",
+    "page_start": 2,
+    "text": "We compared local-first storage approaches against cloud-synced ones\n(Nguyen, 2021; Tran, 2022; Le, 2020).",
+    "full_text": "We compared local-first storage approaches against cloud-synced ones\n(Nguyen, 2021; Tran, 2022; Le, 2020)."
+  },
+  {
+    "level": 3,
+    "title": "CHAPTER 3. SYSTEM DESIGN",
+    "section_type": "content",
+    "page_start": 3,
+    "text": "The entire application is a single offline-first mobile app backed by an\nembedded SQLite database. There is no server component, no message broker,\nand no container orchestration of any kind — every feature runs inside one\nprocess on the user's device (Pham, 2023).\n\nData is synced to the user's personal cloud drive as a plain encrypted file\nonce a day. Categories, budgets, and transactions are all stored in a\nhandful of local tables (Hoang, 2019).",
+    "full_text": "The entire application is a single offline-first mobile app backed by an\nembedded SQLite database. There is no server component, no message broker,\nand no container orchestration of any kind — every feature runs inside one\nprocess on the user's device (Pham, 2023).\n\nData is synced to the user's personal cloud drive as a plain encrypted file\nonce a day. Categories, budgets, and transactions are all stored in a\nhandful of local tables (Hoang, 2019)."
+  },
+  {
+    "level": 3,
+    "title": "CHAPTER 4. IMPLEMENTATION",
+    "section_type": "content",
+    "page_start": 4,
+    "text": "The mobile client was built as a single Flutter app with no backend service\nto deploy or scale.",
+    "full_text": "The mobile client was built as a single Flutter app with no backend service\nto deploy or scale."
+  },
+  {
+    "level": 3,
+    "title": "CHAPTER 5. TESTING",
+    "section_type": "content",
+    "page_start": 4,
+    "text": "Testing focused on offline reliability and correct handling of the daily\nsync file.",
+    "full_text": "Testing focused on offline reliability and correct handling of the daily\nsync file."
+  },
+  {
+    "level": 3,
+    "title": "CHAPTER 6. CONCLUSION",
+    "section_type": "content",
+    "page_start": 4,
+    "text": "This report intentionally contains none of the technologies (Kafka, MongoDB,\nDocker) that the AES feedback stage checks for by default — every generated\nclaim about them should come back as an evidence-retrieval mismatch or an\nunsupported hallucination.",
+    "full_text": "This report intentionally contains none of the technologies (Kafka, MongoDB,\nDocker) that the AES feedback stage checks for by default — every generated\nclaim about them should come back as an evidence-retrieval mismatch or an\nunsupported hallucination."
+  },
+  {
+    "level": 3,
+    "title": "REFERENCES",
+    "section_type": "references",
+    "page_start": 4,
+    "text": "Nguyen, T. (2021). Local-first software design. Communications of the ACM, 63(9), 44-52.\n\nTran, H. (2022). Offline-first mobile architectures. IEEE Software, 39(1), 60-68.\n\nLe, K. (2020). SQLite as an embedded database. ACM Queue, 18(2), 33-40.\n\nPham, D. (2023). Encrypted personal cloud sync. Journal of Mobile Computing, 11(4), 88-97.\n\nHoang, M. (2019). Designing single-user offline apps. Proceedings of MobileSoft, 120-129.",
+    "full_text": "Nguyen, T. (2021). Local-first software design. Communications of the ACM, 63(9), 44-52.\n\nTran, H. (2022). Offline-first mobile architectures. IEEE Software, 39(1), 60-68.\n\nLe, K. (2020). SQLite as an embedded database. ACM Queue, 18(2), 33-40.\n\nPham, D. (2023). Encrypted personal cloud sync. Journal of Mobile Computing, 11(4), 88-97.\n\nHoang, M. (2019). Designing single-user offline apps. Proceedings of MobileSoft, 120-129."
+  }
+]

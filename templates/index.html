@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Citation Verification Case File</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="masthead">
+    <div class="eyebrow">Neuro-Symbolic Logic Checker · Demo v0.1</div>
+    <h1>Source Hallucination Detector</h1>
+    <p>Upload a student essay to cross-check its reference list against CrossRef &amp; arXiv.</p>
+  </div>
+
+  <div class="container">
+    <div class="tab-nav">
+      <a href="{{ url_for('index') }}" class="active">Citation Verification (CrossRef/arXiv)</a>
+      <a href="{{ url_for('report_index') }}">Report Grading (AES + highlight)</a>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for m in messages %}
+          <div class="flash">{{ m }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="case-card">
+      <h2>Open a new case</h2>
+      <form action="{{ url_for('scan') }}" method="post" enctype="multipart/form-data" id="upload-form">
+        <div class="dropzone" id="dropzone">
+          <div class="eyebrow" style="color:#8a8371;">STEP 1 · UPLOAD DOCUMENT</div>
+          <p style="margin:8px 0 0; color:#6B6F76; font-size:14px;">Drag and drop a .pdf or .txt file here</p>
+          <label for="file-input">Choose file</label>
+          <input type="file" id="file-input" name="file" accept=".pdf,.txt" required>
+          <span id="file-name">No file selected</span>
+        </div>
+        <details class="qs-settings">
+          <summary>Quality score weights (optional, advanced)</summary>
+          <p class="qs-settings-note">Adjust how the 4 quality-score criteria are weighted for this scan, or turn any of them off. This only affects the extra "Quality score" number shown on each result -- it never changes the VERIFIED/SUSPICIOUS/NEEDS_VERIFICATION/HALLUCINATED label itself.</p>
+          <div class="qs-settings-grid">
+            <label class="qs-settings-row">
+              <input type="checkbox" name="qs_existence_enabled" checked>
+              <span>Existence</span>
+              <input type="number" name="qs_existence_weight" value="0.35" min="0" max="1" step="0.05">
+            </label>
+            <label class="qs-settings-row">
+              <input type="checkbox" name="qs_completeness_enabled" checked>
+              <span>Completeness</span>
+              <input type="number" name="qs_completeness_weight" value="0.20" min="0" max="1" step="0.05">
+            </label>
+            <label class="qs-settings-row">
+              <input type="checkbox" name="qs_format_enabled" checked>
+              <span>Format</span>
+              <input type="number" name="qs_format_weight" value="0.15" min="0" max="1" step="0.05">
+            </label>
+            <label class="qs-settings-row">
+              <input type="checkbox" name="qs_semantic_enabled" checked>
+              <span>Semantic match</span>
+              <input type="number" name="qs_semantic_weight" value="0.30" min="0" max="1" step="0.05">
+            </label>
+          </div>
+        </details>
+        <label class="qs-settings-row" style="margin-top:8px">
+          <input type="checkbox" name="disable_crossref">
+          <span>Disable CrossRef/arXiv/Google Scholar lookup (only the title + first author's surname are sent to
+          these services, never the essay text -- see "How the system works" below). When checked, the "Existence"
+          criterion is reported as "not checked" and excluded from the quality score, not scored as 0.</span>
+        </label>
+
+        <button type="submit" class="btn-primary" id="submit-btn">Scan citations &amp; cross-check sources</button>
+      </form>
+
+      <div class="rules-note">
+        <strong>How the system works:</strong><br>
+        1) Citations are extracted with a <code>Regex</code> rule set (supports APA &amp; IEEE styles) -
+        2) Text similarity (<code>NLP text-similarity</code>) is computed between the cited title and real data from
+        <code>CrossRef API</code> / <code>arXiv API</code> -
+        3) DOI/URL links are checked for liveness (<code>Link validation</code>) -
+        4) Each source is labeled <span style="color:#3D7A5C;">VERIFIED</span> (title match &ge; 85%),
+        <span style="color:#A8791F;">SUSPICIOUS</span> (title matched but cited content doesn't align with the
+        source's abstract), <span style="color:#6B3FA0;">NEEDS_VERIFICATION</span> (title match 60-85% -- close
+        but not exact, e.g. a missing subtitle/author -- needs a human to check DOI/authors before concluding),
+        or <span style="color:#B23A2E;">HALLUCINATED</span> (title match below 60%, or no candidate found at
+        all).<br><br>
+        Uploaded PDFs are also archived under <code>output/</code> as a dated Markdown conversion and a parsed
+        sections JSON. Every CrossRef/arXiv/Google Scholar lookup is cached in <code>citation_search_cache.json</code>
+        and reused automatically the next time the same title is looked up, across all scans.<br><br>
+        <strong>Data sent to CrossRef (existence check):</strong> only the reference's own <em>already-published</em>
+        bibliographic info -- the cleaned title and, when identifiable, the first author's surname (used to improve
+        CrossRef's search ranking). <strong>No essay text, no file content, and no other metadata are ever sent.</strong>
+        Untick the file upload's "Disable CrossRef" box above to skip this lookup entirely for a scan.
+      </div>
+    </div>
+  </div>
+
+  <div class="processing-overlay" id="processing-overlay">
+    <div class="processing-card">
+      <div class="processing-spinner"></div>
+      <p class="processing-title">Scanning citations…</p>
+      <p class="processing-note">Extracting references, then cross-checking each one against CrossRef / arXiv / Google Scholar. Cached lookups return instantly; new titles may take a bit longer - please don't close this tab.</p>
+      <button type="button" class="btn-cancel" id="cancel-btn">Cancel</button>
+    </div>
+  </div>
+
+  <script>
+    const input = document.getElementById('file-input');
+    const nameSpan = document.getElementById('file-name');
+    const dropzone = document.getElementById('dropzone');
+
+    input.addEventListener('change', () => {
+      nameSpan.textContent = input.files.length ? input.files[0].name : 'No file selected';
+    });
+
+    ['dragover', 'dragenter'].forEach(evt =>
+      dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.add('dragover'); })
+    );
+    ['dragleave', 'drop'].forEach(evt =>
+      dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.remove('dragover'); })
+    );
+    dropzone.addEventListener('drop', e => {
+      if (e.dataTransfer.files.length) {
+        input.files = e.dataTransfer.files;
+        nameSpan.textContent = input.files[0].name;
+      }
+    });
+
+    const form = document.getElementById('upload-form');
+    const overlay = document.getElementById('processing-overlay');
+    const submitBtn = document.getElementById('submit-btn');
+    const cancelBtn = document.getElementById('cancel-btn');
+    const originalBtnText = submitBtn.textContent;
+
+    form.addEventListener('submit', () => {
+      if (!input.files.length) return; // để browser tự báo lỗi "required", không hiện overlay
+      overlay.classList.add('active');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Processing…';
+    });
+
+    // Huỷ CHỈ ở phía trình duyệt -- window.stop() dừng request đang chờ
+    // (giống bấm nút Stop của trình duyệt), quay lại form để thử lại.
+    // Server vẫn có thể tiếp tục chạy pipeline ngầm cho tới khi tự xong
+    // (không có cơ chế huỷ thật trên server) -- xem lưu ý trong chat.
+    cancelBtn.addEventListener('click', () => {
+      window.stop();
+      overlay.classList.remove('active');
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
+    });
+  </script>
+</body>
+</html>

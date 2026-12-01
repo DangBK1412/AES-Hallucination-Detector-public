@@ -1,0 +1,57 @@
+<div class="counts">
+  <div class="count ok"><b>{{ view.counts['đạt'] }}</b>đạt ✓</div>
+  <div class="count bad"><b>{{ view.counts['không đạt'] }}</b>không đạt ✗</div>
+  <div class="count na"><b>{{ view.counts['không áp dụng'] }}</b>không áp dụng –</div>
+  <div class="count unk"><b>{{ view.counts['không kiểm được'] }}</b>không kiểm được ?</div>
+</div>
+<p class="note">trên {{ view.total }} điều khoản. <em>Không áp dụng</em> = điều khoản không có đối tượng để kiểm; <em>không kiểm được</em> = có áp dụng nhưng công cụ không xác định nổi.</p>
+<div class="legend">{{ view.guess_explain }}</div>
+
+{% macro item(i) %}
+<div class="item s-{{ 'bad' if i.status=='không đạt' else ('ok' if i.status=='đạt' else ('na' if i.status=='không áp dụng' else 'unk')) }}">
+  <span class="st">{{ i.icon }} {{ i.status }}</span> · <span class="cid">{{ i.id }}</span>{% if i.guess %} <span title="mức do dự án suy đoán">🔸</span>{% endif %}{% if i.lowered %} <em>(hạ mức: lệch nhẹ)</em>{% endif %}
+  <div>{{ i.message }}</div>
+  {% if i.disclaimer %}<p class="note">ℹ {{ i.disclaimer }}</p>{% endif %}
+  {% if i.evidence %}<ul class="ev">{% for e in i.evidence[:6] %}<li>{{ e }}</li>{% endfor %}</ul>
+  {% if i.evidence|length > 6 %}<details><summary>Xem thêm {{ i.evidence|length - 6 }} mục (tổng {{ i.evidence|length }})</summary><ul class="ev">{% for e in i.evidence[6:] %}<li>{{ e }}</li>{% endfor %}</ul></details>{% endif %}{% endif %}
+  {% if i.quote %}<details><summary>Điều khoản gốc</summary><div class="quote">“{{ i.quote }}”{% if i.location %} <em>({{ i.location }})</em>{% endif %}</div>
+    <div class="quote">Cơ sở mức độ: {{ i.basis }} — “{{ i.trigger }}” ({{ i.source }}){% if i.sev_note %}<br>{{ i.sev_note }}{% endif %}</div></details>{% endif %}
+</div>
+{% endmacro %}
+
+<h2>Vi phạm NẶNG — quy định nêu chế tài</h2>
+<div class="heavy">
+{% if not view.heavy %}<p>Không có điều khoản mức nặng.</p>{% endif %}
+{% for i in view.heavy %}{{ item(i) }}
+  <div class="quote"><strong>Chế tài (nguyên văn):</strong> “{{ i.sanction }}” <em>({{ i.source }})</em></div>
+{% endfor %}
+</div>
+
+{% for sec in view.sections %}
+<h2>Mức: {{ sec.level }}</h2>
+{% if sec.fails %}<h3>Không đạt ({{ sec.fails|length }})</h3>{% for i in sec.fails %}{{ item(i) }}{% endfor %}{% endif %}
+{% if sec.unknown %}<h3>Không kiểm được — độc lập ({{ sec.unknown|length }})</h3>{% for i in sec.unknown %}{{ item(i) }}{% endfor %}{% endif %}
+{% if sec.passes %}<details><summary>Đạt ({{ sec.passes|length }})</summary>{% for i in sec.passes %}{{ item(i) }}{% endfor %}</details>{% endif %}
+{% endfor %}
+
+{% if view.root_groups %}
+<h2>Chưa kiểm được vì năng lực gốc</h2>
+{% for g in view.root_groups %}
+<div class="item s-unk"><span class="st">? Chưa kiểm được {{ g['items']|length }} điều khoản vì</span> <span class="cid">{{ g.root }}</span> ({{ g.desc }})
+  <div>{{ g.message }}</div>
+  <details><summary>Danh sách {{ g['items']|length }} điều khoản bị chặn</summary>{% for i in g['items'] %}<div class="quote"><span class="cid">{{ i.id }}</span> ({{ i.severity }}){% if i.guess %} 🔸{% endif %}</div>{% endfor %}</details>
+</div>
+{% endfor %}
+{% endif %}
+
+{% if view.manual or view.manual_found %}
+<h2>Việc cần xem bằng mắt <span class="note">(phân loại việc — KHÔNG phải kết luận vi phạm)</span></h2>
+<p class="note">Với các yêu cầu “phần X phải chứa Y” mà chương tương ứng CÓ trong bài, công cụ tìm tiêu đề mục con nêu Y (tất định, không dùng mô hình). Không tìm thấy tiêu đề
+  không có nghĩa là bài thiếu nội dung — nội dung có thể nằm trong văn xuôi — nên đây là danh sách việc cần bạn kiểm tay, không phải vi phạm. Độ chính xác của phép tìm này chưa đủ mẫu
+  để nói: khi nó báo “có mục” thì đúng 5/5 lần trên nhãn tay hiện có, khoảng tin cậy 95% chỉ 57–100% (Wilson) hoặc 48–100% (Clopper–Pearson chính xác) — chưa loại trừ được mức đúng dưới 50%.</p>
+{% for m in view.manual %}<div class="item s-unk"><span class="st">👁 Cần xem bằng mắt</span> · <span class="cid">{{ m.id }}</span> <div>{{ m.text }}</div></div>{% endfor %}
+{% if view.manual_found %}<details><summary>Yêu cầu có mục tương ứng ({{ view.manual_found|length }})</summary>{% for m in view.manual_found %}<div class="item s-ok"><span class="cid">{{ m.id }}</span> {{ m.text }}</div>{% endfor %}</details>{% endif %}
+{% endif %}
+
+<h2>Không áp dụng ({{ view.na|length }})</h2>
+<details><summary>Mở danh sách và lý do</summary>{% for i in view.na %}{{ item(i) }}{% endfor %}</details>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"><title>Kiểm tra một bước</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="masthead"><div class="eyebrow">Khoa CNTT · Kiểm tra theo rubric</div><h1>Gửi rubric và báo cáo — ra kết quả</h1>
+<p>Máy tự hiểu rubric rồi chạy ngay, không cần duyệt trước. Nếu thấy máy hiểu sai một dòng, bạn sửa ngay trên trang
+kết quả. Mọi xử lý chạy trên máy này, trừ tra cứu trực tuyến của điểm trích dẫn (xem dưới).</p></div>
+<div class="container wide">
+  <div class="tab-nav">{% if lab_mode %}<a href="{{ url_for('index') }}">Citation Verification</a><a href="{{ url_for('report_index') }}">Report Grading</a><a href="{{ url_for('compliance_index') }}">Kiểm tra tuân thủ</a>{% endif %}<a href="{{ url_for('check_index') }}" class="active">Kiểm tra một bước</a><a href="{{ url_for('rubric_index') }}">Rubric (nâng cao)</a></div>
+  {% with messages = get_flashed_messages() %}{% for m in messages %}<p class="claim-note" style="color:#b91c1c">{{ m }}</p>{% endfor %}{% endwith %}
+  <form method="post" action="{{ url_for('check_run') }}" enctype="multipart/form-data" class="side-card">
+    <p><label>Rubric (<strong>PDF, XLSX hoặc DOCX</strong>):<br><input type="file" name="rubric" accept=".pdf,.xlsx,.docx" required></label></p>
+    <p><label>Báo cáo (<strong>PDF</strong>):<br><input type="file" name="report" accept=".pdf" required></label></p>
+    <p><label><input type="checkbox" name="disable_crossref"> Không tra cứu trực tuyến (CrossRef/arXiv) khi tính điểm trích dẫn</label></p>
+    <p class="privacy-note" style="font-size:.85em;color:#374151">Khi bật tra cứu, chỉ thông tin thư mục của danh mục tài liệu tham khảo
+      (tiêu đề, họ tác giả, DOI/URL) được gửi tới CrossRef/arXiv; toàn văn bài không rời khỏi máy. Khi tắt, không có yêu cầu mạng
+      nào được gửi đi và các phần cần tra cứu được ghi là không kiểm được.</p>
+    <button class="btn-primary" type="submit">Kiểm tra</button>
+  </form>
+  <p class="template-hint"><a class="btn-secondary" href="{{ url_for('check_template') }}">Tải mẫu rubric (xlsx)</a>
+    Rubric dạng văn bản tự do: hỗ trợ thử nghiệm. Để kết quả tốt nhất, hãy chép rubric vào mẫu này.</p>
+  <p style="font-size:.85em"><a href="{{ url_for('rubric_index') }}">chế độ nâng cao</a> — duyệt từng tiêu chí rubric trước khi dùng.</p>
+</div>
+</body></html>

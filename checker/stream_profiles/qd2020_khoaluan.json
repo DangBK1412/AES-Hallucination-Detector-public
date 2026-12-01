@@ -1,0 +1,9 @@
+{
+  "_readme": "Hồ sơ luồng (lượt 33, việc 3) — file cấu hình MÔ TẢ một luồng đánh giá, KHÔNG phải rubric (rubric ở 'rubric_path'). Tên luồng dùng đúng tên đã đổi ở lượt 33, việc 0c.",
+  "name": "khóa luận/đồ án tốt nghiệp (QĐ 2020)",
+  "structure_split": "Chia theo CHƯƠNG (CAP-CONTENT-START, mẫu tiêu đề chương mặc định 'CHƯƠNG N'/'CHAPTER N' — xem rubric.capabilities.CAP-CONTENT-START.chapter_word_pattern).",
+  "citation_style": "APA 6 (theo QĐ 2020, mục trích dẫn/danh mục tham khảo).",
+  "rubric_path": "checker/rubrics/qd2020_khoaluan.json",
+  "content_question_templates": [],
+  "note": "Danh sách phép kiểm áp dụng + tham số mặc định = TOÀN BỘ rubric ở rubric_path (74 tiêu chí)."
+}

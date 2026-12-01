@@ -1,0 +1,66 @@
+{% set r = it.row %}{% set x = it.result %}
+<tr id="row-{{ idx }}" class="check-row" data-row-id="{{ r.row_id }}">
+  <td style="width:30%"><span title="{{ r.quote }}">{{ r.quote[:160] }}{% if r.quote|length > 160 %}…{% endif %}</span>
+    <div class="muted" style="font-size:.8em">{{ r.source }}</div></td>
+  <td style="width:30%">
+    {% if r.short_sentence %}<div>{{ r.short_sentence }}</div>{% endif %}
+    <div><strong>{{ r.kind }}</strong>
+      {% if r.kind == KIND_GROUP %}: {% for g in r.groups %}{{ group_names[g] }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}
+      {% if r.kind == KIND_UNSUPPORTED %}: {{ r.reason }}{% if r.reason_detail %} ({{ r.reason_detail }}){% endif %}{% endif %}</div>
+    {% if r.unsure %}<span class="unsure">chưa chắc</span>{% endif %}
+    <details style="font-size:.8em"><summary>vì sao</summary>
+      <ul>{% for k, d in r.decisions.items() %}<li>{{ k }}: <strong>{{ d.label }}</strong> — {{ d.source }}{% if d.note %}; {{ d.note }}{% endif %}</li>{% endfor %}
+      {% for q in r.dropped_questions %}<li>câu hỏi đã bỏ ({{ q.by }}{% if q.marker %}, dấu hiệu “{{ q.marker }}”{% endif %}): {{ q.text }}</li>{% endfor %}</ul>
+    </details>
+  </td>
+  <td>
+    {% if x.type == 'group' %}
+      {% if x.error %}<span class="muted">{{ x.error }}</span>{% else %}
+      <div class="cnt"><span class="ok">đạt {{ x.counts['đạt'] }}</span> · <span class="bad">không đạt {{ x.counts['không đạt'] }}</span>
+        · không kiểm được {{ x.counts['không kiểm được'] }} <span class="muted">· không áp dụng {{ x.counts['không áp dụng'] }}</span></div>
+      <div class="muted" style="font-size:.8em">{% for g in x.per_group %}{{ g.name }}: đạt {{ g.counts['đạt'] }}/không đạt {{ g.counts['không đạt'] }}/không kiểm được {{ g.counts['không kiểm được'] }}{% if not loop.last %}; {% endif %}{% endfor %}</div>
+      {% if x.issues %}<ul style="font-size:.85em">{% for i in x.issues %}<li class="bad">{{ i.clause_id }}{% if i.sub %}/{{ i.sub }}{% endif %}: {{ i.message }}</li>{% endfor %}</ul>{% endif %}
+      {% if x.cite_duty is defined %}
+        <div class="cite"><strong>CITE-DUTY-01</strong>{% for c in x.cite_duty %}<div>{{ c.sub or '' }}: {{ c.status }} — {{ c.message }}</div>{% endfor %}
+        {% if x.citation_numbers and not x.citation_numbers.error %}<div>chất lượng danh mục {{ x.citation_numbers.avg_quality_score }}/100 · được trích trong thân bài {{ x.citation_numbers.n_in_body }}/{{ x.citation_numbers.n }}</div>{% if x.citation_numbers.offline_unchecked %}<div class="muted offline-unchecked" style="font-size:.85em">{{ x.citation_numbers.offline_unchecked }}</div>{% endif %}{% endif %}</div>
+      {% endif %}{% endif %}
+    {% elif x.type == 'unsupported' %}
+      không kiểm được — {{ x.reason }}{% if x.reason_detail %} ({{ x.reason_detail }}){% endif %}
+      {% if x.council %}<div class="muted">→ đưa vào “Gợi ý cho hội đồng”</div>{% endif %}
+    {% else %}
+      <div class="unverified" style="border:1px dashed #9ca3af;border-radius:6px;padding:4px 8px;background:#f9fafb">
+        <div class="muted" style="font-size:.8em"><strong>Chưa kiểm chứng</strong> — {{ x.note }}</div>
+        {% if x.error %}<span class="muted">{{ x.error }}</span>{% endif %}
+        {# 2C-7 việc 2: chỉ đổi CHỮ HIỂN THỊ; giá trị nội bộ (data-result) giữ nguyên #}
+        {% if x.counts %}<div class="cnt" style="font-size:.85em">tìm thấy đoạn có thể liên quan {{ x.counts['có bằng chứng'] }} · máy chưa tìm thấy đoạn phù hợp {{ x.counts['không tìm thấy'] }} · không kiểm được {{ x.counts['không kiểm được'] }}</div>{% endif %}
+        <ol style="font-size:.85em">{% for qr in x.questions %}
+          <li class="content-q" data-result="{{ qr.result }}">{{ qr.question }} — <strong>{% if qr.result == 'có bằng chứng' %}tìm thấy đoạn có thể liên quan (trang {{ qr.page }}) — hãy đọc để xác nhận{% elif qr.result == 'không tìm thấy' %}máy chưa tìm thấy đoạn phù hợp — có thể bỏ sót, cần người kiểm{% else %}{{ qr.result }}{% endif %}</strong>
+            {% if qr.result == 'có bằng chứng' %}<div>tr.{{ qr.page }}{% if qr.section %} · mục “{{ qr.section }}”{% endif %} · tín hiệu: {{ qr.signals|join('; ') }}</div>
+              {% if qr.excerpt %}<blockquote style="margin:2px 0 2px 8px;color:#374151">{{ qr.excerpt }}</blockquote>{% endif %}
+            {% else %}<div class="muted">{{ qr.reason }}</div>{% endif %}
+            {% if qr.matched_keywords %}<div class="muted" style="font-size:.8em">từ khóa đã khớp trong đoạn trên: {{ qr.matched_keywords|join(', ') }}{% if qr.concept %} (khái niệm “{{ qr.concept }}”){% endif %}</div>{% endif %}
+            <div class="muted" style="font-size:.8em">cách tìm ({{ qr.spec.source }}): khái niệm {{ (qr.searched.concepts or [])|join(', ') or '— (chưa gắn khái niệm nào)' }}{% if qr.searched.require %} · mục phải có {{ qr.searched.require|join(', ') }}{% endif %}</div>
+          </li>{% endfor %}</ol>
+      </div>
+    {% endif %}
+    <details class="editbox" style="font-size:.85em"><summary>Sửa cách hiểu</summary>
+      <form method="post" action="{{ url_for('check_edit', job_id=job_id) }}"><input type="hidden" name="row_id" value="{{ r.row_id }}"><input type="hidden" name="op" value="kind">
+        Đổi loại: <select name="value">{% for k in kinds %}<option value="{{ k }}" {% if k == r.kind %}selected{% endif %}>{{ k }}</option>{% endfor %}</select> <button>Lưu</button></form>
+      <form method="post" action="{{ url_for('check_edit', job_id=job_id) }}"><input type="hidden" name="row_id" value="{{ r.row_id }}"><input type="hidden" name="op" value="groups">
+        Đổi nhóm: {% for g in group_keys %}<label style="white-space:nowrap"><input type="checkbox" name="groups" value="{{ g }}" {% if g in r.groups %}checked{% endif %}> {{ group_names[g] }}</label> {% endfor %} <button>Lưu</button></form>
+      <form method="post" action="{{ url_for('check_edit', job_id=job_id) }}"><input type="hidden" name="row_id" value="{{ r.row_id }}"><input type="hidden" name="op" value="reason">
+        Đổi lý do: <select name="reason">{% for rs in reasons %}<option value="{{ rs }}" {% if rs == r.reason %}selected{% endif %}>{{ rs }}</option>{% endfor %}</select>
+        <input type="text" name="reason_detail" placeholder="tên văn bản / ghi chú" value="{{ r.reason_detail or '' }}" size="22"> <button>Lưu</button></form>
+      {% if r.questions %}<form method="post" action="{{ url_for('check_edit', job_id=job_id) }}"><input type="hidden" name="row_id" value="{{ r.row_id }}"><input type="hidden" name="op" value="drop_question">
+        Bỏ câu hỏi: <select name="index">{% for q in r.questions %}<option value="{{ loop.index0 }}">{{ loop.index }}. {{ q[:70] }}</option>{% endfor %}</select> <button>Bỏ</button></form>
+      {% for q in r.questions %}{% set sp = (r.question_search or [])[loop.index0] if (r.question_search or [])|length > loop.index0 else none %}
+      <form method="post" action="{{ url_for('check_edit', job_id=job_id) }}" class="search-form"><input type="hidden" name="row_id" value="{{ r.row_id }}"><input type="hidden" name="op" value="search"><input type="hidden" name="index" value="{{ loop.index0 }}">
+        <input type="hidden" name="concept_form" value="1">
+        Cách tìm câu {{ loop.index }} — khái niệm: {% for c in concepts %}<label style="white-space:nowrap"><input type="checkbox" name="concepts" value="{{ c.id }}" {% if sp and c.id in (sp.concepts or []) %}checked{% endif %}> {{ c.name }}</label> {% endfor %}
+        <br>từ khóa tự thêm (tùy chọn) — tiêu đề mục <input type="text" name="extra_heading" size="22" value="{{ ((sp.custom or {}).heading if sp and sp.custom else [])|join(', ') }}">
+        thân bài <input type="text" name="extra_body" size="22" value="{{ ((sp.custom or {}).body if sp and sp.custom else [])|join(', ') }}">
+        {% for k, lab in (('table','bảng'),('figure','hình'),('citation','trích dẫn')) %}<label><input type="checkbox" name="require_{{ k }}" {% if sp and sp.require[k] %}checked{% endif %}> có {{ lab }}</label> {% endfor %}
+        <button>Lưu cách tìm</button></form>{% endfor %}{% endif %}
+    </details>
+  </td>
+</tr>

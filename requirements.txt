@@ -1,0 +1,61 @@
+# --- Web app (app.py) ---
+Flask==3.0.3
+Werkzeug==3.1.8
+requests==2.32.3
+pdfplumber==0.11.4
+xhtml2pdf==0.2.17
+python-dotenv==1.2.3
+
+# --- Knowledge base (knowledge_base.py) -- persistent, semantically-
+# searchable store for grounding AES feedback/rubric generation. Needs a
+# running MongoDB (local via Docker: `docker run -d -p 27017:27017 -v
+# citation-checker-mongo-data:/data/db mongo:7`, or set MONGODB_URI in
+# .env for e.g. MongoDB Atlas).
+pymongo==4.17.0
+faiss-cpu==1.15.0
+
+# --- PDF/DOCX -> Markdown conversion (pdf_to_md.py, doc_to_md.py) ---
+pymupdf4llm==1.28.0
+pypandoc==1.17
+
+# --- Reading xlsx/docx rubrics (checker/rubric_office_reader.py, round "2A-2e") ---
+python-docx==1.2.0
+openpyxl==3.1.5
+
+# --- Citation verification (verifier.py, text_similarity.py) ---
+rapidfuzz==3.14.5
+sentence-transformers==5.6.0
+
+# --- AES grading pipeline (run_pipeline_1.py/run_pipeline_2.py, step01-05) ---
+ollama==0.6.2
+rank-bm25==0.2.2
+numpy==2.4.6
+z3-solver==5.0.0.0
+
+# --- Optional: hallucination_checker/ (NLI faithfulness check, step 5 of
+# the AES pipeline) -- run_pipeline_1.py/run_pipeline_2.py already falls back gracefully if
+# this or its model weights aren't available, so it's not a hard
+# requirement to run the app, only to get real MiniCheck verdicts.
+minicheck @ git+https://github.com/Liyan06/MiniCheck.git@b58b9fa69acbd1015ec970fa65dd752413a053d2   # 0.1.0, not on PyPI (PyPI only has 0.4.0) -- pinned to the exact commit in use
+
+# --- Optional: step04_evidence_retrieval.py's bge_m3 backend (real
+# embedding-based retrieval instead of the default offline BM25 backend) --
+# only needed if you pass backend="bge_m3", and only imported lazily then.
+# FlagEmbedding==1.4.0
+
+# --- Optional: llm_cloud.py -- calls the OpenAI API instead of local Ollama for the
+# full-text audit step (run_pipeline_5.py --backend openai, and app.py in the background).
+# Faster + can call in parallel, costs tokens, needs OPENAI_API_KEY
+# (add it to .env). Only imported when backend="openai" is actually used.
+openai==2.48.0
+
+# --- Dev-only: sinh fixture cho eval/ (eval/build_seeded_fixtures.py,
+# build_formula_fixtures.py, build_boundary_fixture.py, build_semantic_fixtures.py).
+# PINNED EXACTLY: the committed fixture PDFs were generated with Canvas(invariant=1) to be
+# deterministic (no embedded timestamp/ID) -- but the output is ONLY deterministic WITH THE SAME
+# reportlab version (another version may measure text/font widths differently, off by a few
+# pixels). eval/test_fixtures_match_builder.py clearly reports "wrong reportlab version"
+# instead of wrongly reporting "content differs from the builder" when a different version is installed.
+reportlab==4.5.1
+# 1.0.0: the WSGI server for the Docker build (serve.py) -- pure Python, one multi-threaded process (the app's in-memory job store).
+waitress==3.0.2

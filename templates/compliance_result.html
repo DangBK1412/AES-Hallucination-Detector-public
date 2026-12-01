@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"><title>Kết quả tuân thủ — {{ filename }}</title>
+<style>
+ body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#f7f7f8;color:#1f2328}
+ .wrap{max-width:1000px;margin:0 auto;padding:16px}
+ h1{font-size:1.4rem} h2{font-size:1.15rem;margin-top:28px;border-bottom:2px solid #ddd;padding-bottom:4px}
+ .counts{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+ .count{flex:1;min-width:150px;background:#fff;border:1px solid #ddd;border-radius:8px;padding:10px;text-align:center}
+ .count b{display:block;font-size:2rem}
+ .ok b{color:#15803d}.bad b{color:#b91c1c}.na b{color:#6b7280}.unk b{color:#b45309}
+ .heavy{border:3px solid #b91c1c;background:#fef2f2;border-radius:8px;padding:8px 14px}
+ .item{background:#fff;border:1px solid #ddd;border-left:6px solid #999;border-radius:6px;margin:8px 0;padding:8px 12px}
+ .item.s-bad{border-left-color:#b91c1c}.item.s-ok{border-left-color:#15803d}.item.s-unk{border-left-color:#b45309}.item.s-na{border-left-color:#9ca3af}
+ .cid{font-family:Consolas,monospace;font-size:.85rem;background:#eef;padding:1px 6px;border-radius:4px}
+ .st{font-weight:700}.legend{background:#fffbeb;border:1px solid #f59e0b;padding:8px 12px;border-radius:6px;font-size:.9rem}
+ details{margin-top:4px} summary{cursor:pointer;color:#1d4ed8} .quote{font-size:.88rem;color:#374151;margin:4px 0}
+ ul.ev{margin:4px 0 0 18px;font-size:.88rem;color:#374151}
+ .note{font-size:.9rem;color:#4b5563}
+</style></head>
+<body><div class="wrap">
+{% if not export %}<p><a href="{{ url_for('compliance_index') }}">← Kiểm tra tệp khác</a> · <a href="{{ url_for('compliance_export', job_id=job_id, fmt='md') }}">Xuất Markdown</a> · <a href="{{ url_for('compliance_export', job_id=job_id, fmt='html') }}">Xuất HTML</a></p>{% endif %}
+<h1>Kết quả kiểm tra tuân thủ trình bày — {{ view.filename }}</h1>
+<p class="note">Phạm vi: Khoa CNTT (quy định trình bày Khóa luận/Đồ án). Kiểm tra tất định, truy được về câu trích của quy định. <strong>Không có điểm tổng.</strong></p>
+{% if view.stream_info %}
+<p class="note">Luồng đánh giá: <strong>{{ view.stream_info.stream }}</strong>
+  {% if view.stream_info.rubric_name %} · Rubric: {{ view.stream_info.rubric_name }}{% endif %}
+  {% if view.stream_info.rubric_hash %} · Mã băm rubric: <code>{{ view.stream_info.rubric_hash }}</code>{% endif %}
+  {% if view.stream_info.stream_source %} · Nguồn lựa chọn luồng: {{ view.stream_info.stream_source }}{% endif %}</p>
+{% if view.stream_info.doc_type_mismatch %}
+<p class="legend">⚠ {{ view.stream_info.doc_type_mismatch }} Đây chỉ là gợi ý từ bìa — hệ thống KHÔNG tự chuyển luồng.</p>
+{% endif %}
+{% if view.stream_info.stream_override_notice %}
+<p class="legend">⚠ {{ view.stream_info.stream_override_notice }}</p>
+{% endif %}
+{% endif %}
+{% include '_compliance_lane.html' %}
+</div></body></html>

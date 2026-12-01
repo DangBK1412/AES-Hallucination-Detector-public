@@ -1,0 +1,9 @@
+{
+  "_readme": "Hồ sơ luồng (lượt 33, việc 3) — CHỈ KHUNG, chưa có bài paper CNTT thật nào trong corpus để thử. Không có văn bản quy định riêng. 16/74 tiêu chí QĐ 2020 dùng chung (giữ 'tất định'); 34 tiêu chí còn lại (vốn 'tất định' ở QĐ 2020) chuyển thành kind='không kiểm được' kèm note 'chưa hỗ trợ' trong rubric_path (KHÔNG viết phép kiểm mới — phạm vi lượt 33).",
+  "name": "paper CNTT",
+  "structure_split": "CHƯA hỗ trợ — nhiều paper không chia 'CHƯƠNG' (CAP-CONTENT-START giả định chia chương, xem bảng kiểm kê #54).",
+  "citation_style": "CHƯA hỗ trợ đầy đủ — paper CNTT thường IEEE ([n], đánh số theo thứ tự trích), khác APA mà bộ phép kiểm hiện có giả định.",
+  "rubric_path": "checker/rubrics/paper_cntt.json",
+  "content_question_templates": [],
+  "note": "CẢNH BÁO KIẾN TRÚC (lượt 33): rubric.criteria với kind='không kiểm được' MÔ TẢ tiêu chí nào chưa hỗ trợ, nhưng checker/compliance_checks_v1.py:run_all() hiện CHẠY MỘT DANH SÁCH HÀM CỐ ĐỊNH (ALL_CHECKS) không tra cứu rubric.criteria để quyết định chạy hàm nào — nghĩa là NẾU dùng luồng này để chạy thật, các phép kiểm 'cần bản riêng' VẪN SẼ CHẠY và trả đạt/không đạt sai ngữ cảnh, KHÔNG tự động thành 'không kiểm được' như rubric mô tả. Việc nối rubric.criteria vào run_all() để lọc theo luồng là VIỆC CHƯA LÀM (ngoài phạm vi lượt 33, xem Đề xuất trong eval/changes/2026-10-03_group-b-schema.md)."
+}

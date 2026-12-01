@@ -1,0 +1,121 @@
+# Whitelist thuat ngu / chu viet tat nganh CNTT
+#
+# XUAT XU: DO DU AN DAT (lan gop y thu 14, Viec 1). KHONG co trong quy dinh
+# QD 2020/QD-TDT va KHONG duoc lay tu 1 nguon chuan ben ngoai -- danh sach do
+# nguoi phat trien tu tong hop tu cac thuat ngu pho bien trong ba luan van
+# corpus (baocao2, bai_B, P2P) va kien thuc chung nganh. Muc dich DUY
+# NHAT: token IN HOA nam trong danh sach nay duoc coi la "chu viet tat CHAC
+# CHAN" cho phep ABBR-FIRSTDEF-01 / ABBR-XREF-01 / ABBR-USAGE-01 ket luan
+# dat / khong dat; token ngoai danh sach chi duoc coi la chac chan khi co
+# "(XXX)" dinh nghia hoac nam trong danh muc chu viet tat cua chinh bai.
+#
+# Bao tri: them token = chap nhan bai nao dung token do ma khong dinh nghia
+# se bi bao "khong dat" -- chi them thuat ngu THAT SU la chu viet tat (khong
+# them tu khoa lap trinh nhu BEGIN/SELECT/INSERT/TRUE/FALSE).
+#
+# Moi dong 1 token, khong phan biet thu tu; dong bat dau bang '#' la ghi chu.
+
+# --- Mang / web / giao thuc ---
+API
+HTTP
+HTTPS
+REST
+RESTFUL
+URL
+URI
+DNS
+CDN
+TCP
+UDP
+IP
+SSL
+TLS
+SSE
+JWT
+OAUTH
+CORS
+CSRF
+XSS
+AMQP
+MQTT
+GRPC
+SOAP
+XML
+JSON
+YAML
+HTML
+CSS
+DOM
+SPA
+SSR
+PWA
+CLI
+GUI
+SDK
+IDE
+# --- Co so du lieu ---
+SQL
+NOSQL
+ACID
+CRUD
+ORM
+DB
+DBMS
+RDBMS
+CTE
+TVF
+# --- Kien truc / ha tang ---
+AWS
+GCP
+EDA
+CI
+CD
+VM
+OS
+CPU
+GPU
+RAM
+SSD
+TTL
+RBAC
+IAM
+KYC
+QR
+VPN
+LAN
+# --- Thiet ke / phan tich ---
+UI
+UX
+UML
+ERD
+DFD
+MVC
+MVP
+SRS
+BPMN
+OOP
+SOLID
+DRY
+# --- AI / du lieu ---
+AI
+ML
+NLP
+LLM
+RAG
+NER
+CNN
+RNN
+LSTM
+BERT
+GPT
+OCR
+ETL
+# --- Khac ---
+PDF
+CSV
+ID
+CNTT
+CSDL
+ROI
+KPI
+SaaS

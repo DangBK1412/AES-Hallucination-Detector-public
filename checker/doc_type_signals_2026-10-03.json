@@ -1,0 +1,25 @@
+{
+  "_readme": "Dấu hiệu nhận dạng LOẠI TÀI LIỆU (doc_type), lấy TRỰC TIẾP từ Mẫu bìa của QĐ 2020 (lượt 33, việc 0) — không suy đoán, không gượng ép cho khớp. Nguồn: docs/huong_dan_extracted_text.txt. File cấu hình — checker/doc_type_detect.py đọc từ đây, không viết cứng trong code.",
+  "source_evidence": {
+    "readme": "Trích nguyên văn Mẫu 1/1E/2/2E (Khoa thường, A4) và Mẫu 11/11E/12/12E (CHỈ Khoa Mỹ thuật Công nghiệp, khổ 21x24cm — KHÔNG áp dụng cho CNTT).",
+    "mau_1_bia_chinh_vi": {"line": 353, "text": "KHÓA LUẬN/ĐỒ ÁN TỐT NGHIỆP"},
+    "mau_1e_bia_chinh_en": {"line": 386, "text": "UNDERGRADUATE THESIS OF"},
+    "mau_2_bia_phu_vi": {"line": 421, "text": "KHÓA LUẬN/ĐỒ ÁN TỐT NGHIỆP"},
+    "mau_2e_bia_phu_en": {"line": 456, "text": "UNDERGRADUATE THESIS OF"},
+    "mau_11_12_luu_y": {"line": 775, "text": "(MẪU 11 – TRANG BÌA CHÍNH ĐỒ ÁN TỐT NGHIỆP KHOA MỸ THUẬT CÔNG NGHIỆP, Kích thước trang là 21 cm x 24 cm) — dùng 'THUYẾT MINH ĐỒ ÁN TỐT NGHIỆP'/'MAJOR PROJECT PROPOSAL', CHỈ áp dụng Khoa Mỹ thuật Công nghiệp, không áp dụng CNTT (khác cả khổ giấy)."},
+    "muc_5_dac_thu": {"line": 209, "text": "5. MỘT SỐ QUY ĐỊNH RIÊNG VỀ TRÌNH BÀY ĐỒ ÁN TỐT NGHIỆP — xác nhận Mẫu 11/12 chỉ cho các Đồ án tốt nghiệp có tính đặc thù (khoa liệt kê ở mục 5), không phải mặc định cho mọi 'Đồ án'."}
+  },
+  "thesis_signals": [
+    {"text": "KHÓA LUẬN/ĐỒ ÁN TỐT NGHIỆP", "lang": "vi", "source": "Mẫu 1/2, dòng 353/421"},
+    {"text": "UNDERGRADUATE THESIS OF", "lang": "en", "source": "Mẫu 1E/2E, dòng 386/456"}
+  ],
+  "course_report_signals": [
+    {"text": "FINAL REPORT", "source": "không có trong bất kỳ Mẫu bìa nào của QĐ 2020 — dấu hiệu QUAN SÁT ĐƯỢC trên P2P, không phải liệt kê của QĐ"},
+    {"text": "MIDTERM REPORT", "source": "cùng loại với FINAL REPORT — báo cáo giữa kỳ, không có trong QĐ 2020"},
+    {"text": "COURSE PROJECT", "source": "cùng loại — không có trong QĐ 2020"},
+    {"text": "PROJECT REPORT", "source": "cùng loại — không có trong QĐ 2020"}
+  ],
+  "explicitly_not_a_signal": {
+    "PROJECT": "Chữ 'PROJECT' ĐỨNG MỘT MÌNH KHÔNG được coi là dấu hiệu của báo cáo môn học lẫn dấu hiệu phủ định khóa luận — theo QĐ 2020, 'Đồ án tốt nghiệp' CHÍNH LÀ một loại khóa luận (Khóa luận/Đồ án tốt nghiệp là MỘT khái niệm ghép, không phải Đồ án < Khóa luận). Cách xưng hô tiếng Anh không chuẩn (vd 'INFORMATION TECHNOLOGY PROJECT 2') không đủ căn cứ để phủ định đây là khóa luận thật — thực tế bai_B là bài tốt nghiệp thật (người dùng xác nhận) dù bìa không khớp đúng khuôn Mẫu 1E."
+  }
+}

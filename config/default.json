@@ -1,0 +1,87 @@
+{
+  "_readme": "Layer 1 — DEFAULT configuration (tracked in git). Holds no secrets. Overridden by config/local.json (layer 2, gitignored) and environment variables / .env (layer 3). Read via checker/config.py. Full reference: docs/CONFIGURATION.md.",
+  "app": {
+    "host": "127.0.0.1",
+    "port": 5000,
+    "upload_dir": "",
+    "max_upload_mb": 20,
+    "result_ttl_hours": 24,
+    "cleanup_interval_s": 3600,
+    "lab_mode": false,
+    "flask_debug": false,
+    "scan_archive": false
+  },
+  "lookup": {
+    "_note": "This list is only used to track when every source has failed; it does NOT switch individual sources on/off. Scholar runs when SERPAPI_KEY is set.",
+    "sources": ["CrossRef", "arXiv", "Google Scholar"],
+    "crossref_api": "https://api.crossref.org/works",
+    "arxiv_api": "https://export.arxiv.org/api/query",
+    "serpapi_endpoint": "https://serpapi.com/search",
+    "request_timeout_s": 8,
+    "arxiv_request_timeout_s": 30,
+    "arxiv_backoff_s": [5.0, 15.0],
+    "serpapi_timeout_s": 10,
+    "arxiv_min_interval_s": 3.0,
+    "serpapi_min_interval_s": 1.0,
+    "doi_org_min_interval_s": 0.5,
+    "max_consecutive_failures": 3,
+    "breaker_reopen_after_s": 90.0,
+    "breaker_max_trials": 3,
+    "final_retry": true,
+    "contact_email": "your_email@example.com",
+    "cache_collection": "citation_search_cache",
+    "replay_file": "",
+    "ai_replay_file": ""
+  },
+  "mongo": {
+    "uri": "mongodb://localhost:27017",
+    "db_name": "citation_checker"
+  },
+  "sbert": {
+    "model": "all-MiniLM-L6-v2"
+  },
+  "ollama": {
+    "host": "http://127.0.0.1:11434",
+    "model": "qwen3:4b-instruct",
+    "timeout_s": 900,
+    "num_ctx": 10240,
+    "seed": 42
+  },
+  "ai_comment": {
+    "model": "gpt-4o-mini",
+    "max_chars": 60000,
+    "total_timeout_s": 300,
+    "request_timeout_s": 60,
+    "max_workers": 8,
+    "chunk_words": 400
+  },
+  "verdict_rules": {
+    "_note": "Changing these values means results no longer match the thesis (tag thesis-results-v1).",
+    "fuzzy_threshold": 85.0,
+    "needs_verification_threshold": 60.0,
+    "semantic_threshold": 0.55,
+    "author_fuzzy_min": 90,
+    "year_tolerance": 1,
+    "_note_v2": "1.1 (v2) adds rules as NEW keys; the values above stay as in the thesis.",
+    "record_missing_author": true
+  },
+  "score": {
+    "_note": "Changing these values means results no longer match the thesis (tag thesis-results-v1).",
+    "existence_scores": {"NOT_FOUND": 0.3},
+    "criteria": {
+      "existence": {"enabled": true, "weight": 0.35},
+      "completeness": {"enabled": true, "weight": 0.20},
+      "format": {"enabled": true, "weight": 0.15},
+      "semantic": {"enabled": true, "weight": 0.30}
+    }
+  },
+  "ui": {
+    "_readme": "Display settings of the result page. NOT part of config_hash (they change no verdict and no score).",
+    "in_text_support": {
+      "_readme": "3F round 2b: levels of the citing sentence's closeness to the source abstract (checker/in_text_support), score 0-100. Calibrated 2026-11-28 on the 20 dev2 papers (replayed lookups) with 627 true / 623 swapped pairs (seed 20261128): AUC 0.756 (leave-one-paper-out 0.723-0.778, paper bootstrap 95% CI 0.685-0.808); low_below = the swapped pairs' median (34), high_from = their 95th percentile (66). show_levels false -> score only. 1.2.0: OFF (owner): the AUC is just above 0.75 and 0.723 without the largest paper; the bar shows the calibration medians instead (config/in_text_support_calibration.json). docs/changes/2026-11-28_in_text_round2.md, Round 2b.",
+      "show_levels": false,
+      "low_below": 34,
+      "high_from": 66
+    }
+  }
+}

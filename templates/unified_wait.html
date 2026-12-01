@@ -1,0 +1,69 @@
+{% extends "_unified_base.html" %}
+{% block title %}{{ ui('cho.tieu_de_trang', tep=st.files.pdf) }}{% endblock %}
+{% block content %}
+<main class="wait-page">
+  <h1 id="wait-h1">{{ ui('cho.loi_tieu_de') if st.status == 'error' else ui('cho.h1') }}</h1>
+  <p class="secondary"><span class="file">{% if st.files.rubric %}{{ ui('cho.tep_rubric', tep=st.files.pdf, rubric=st.files.rubric) }}{% else %}{{ ui('cho.tep', tep=st.files.pdf) }}{% endif %}.</span>
+    {{ ui('cho.tai_lai') }}{% if not st.online_lookup %} {{ ui('cho.tra_cuu_tat') }}{% endif %}</p>
+  <p class="sr" id="current-step" aria-live="polite">{% if current %}{{ ui('cho.buoc_hien_tai', buoc=current) }}{% endif %}</p>
+  <ol class="steps" id="steps">
+    {% for s in steps %}
+    <li data-step="{{ s.key }}" class="{{ s.css }}"{% if s.skipped %} hidden{% endif %}>
+      <span class="step-name">{{ s.label }}<span class="extra">{% if s.extra %} ({{ s.extra }}){% endif %}</span></span>
+      <span class="state">{{ s.state_label }}{% if s.detail %}: {{ s.detail }}{% endif %}</span>
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="secondary skipped" id="skipped"{% if not skipped %} hidden{% endif %}>{% if skipped %}{{ ui('cho.bo_qua', ds=skipped) }}{% endif %}</p>
+  <div class="notice error" id="job-error" role="alert"{% if st.status != 'error' %} hidden{% endif %}>
+    <p>{{ ui('cho.loi_goi_y') }}</p>
+    <p class="secondary"><span>{{ ui('loi.chi_tiet') }}</span> <span id="msg">{% if st.status == 'error' %}{{ job_message }}{% endif %}</span></p>
+  </div>
+  <p class="footer-links"><a href="{{ url_for('unified_index') }}">{{ ui('chung.kiem_bai_khac') }}</a></p>
+</main>
+<script type="application/json" id="wait-ui">{{ js_ui|tojson }}</script>
+{% endblock %}
+{% block scripts %}
+<script>
+// Only polls progress on this same server (loads nothing from outside). Text comes from the dictionary embedded in the page (#wait-ui).
+(function () {
+  var T = JSON.parse(document.getElementById("wait-ui").textContent);
+  var url = T.status_url;
+  var cls = function (s) { return T.css[s] || ""; };
+  var fmt = function (s, o) { return s.replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); };
+  function tick() {
+    fetch(url, {cache: "no-store"}).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.status === "done") { document.getElementById("current-step").textContent = T.done; location.reload(); return; }
+      var skipped = [], current = null;
+      Object.keys(d.steps || {}).forEach(function (k) {
+        var li = document.querySelector('li[data-step="' + k + '"]'); if (!li) return;
+        var s = d.steps[k], st = li.querySelector(".state"), detail = T.lang === "en" ? (s.detail_en || s.detail) : s.detail;
+        st.textContent = (T.states[s.state] || s.state) + (detail ? ": " + detail : "");
+        li.className = cls(s.state);
+        var off = s.state === "bỏ qua" || s.state === "đang tắt";
+        li.hidden = off;
+        if (off) skipped.push(T.steps[k] + " (" + (T.states[s.state] || s.state) + ")");
+        if (s.state === "đang chạy") current = T.steps[k];
+        var ex = li.querySelector(".extra");
+        if (k === "references" && d.n_refs !== null && d.n_refs !== undefined) ex.textContent = " (" + fmt(T.extra_refs, {n: d.n_refs}) + ")";
+        if (k === "verify" && d.verify && d.verify.total) ex.textContent = " (" + fmt(T.extra_verify, d.verify) + ")";
+        if (k === "ai_comment" && d.ai && d.ai.total) ex.textContent = " (" + fmt(T.extra_ai, d.ai) + ")";
+        if (k === "verify" && current === T.steps[k] && d.verify && d.verify.total) current += " (" + fmt(T.extra_verify, d.verify) + ")";
+      });
+      var bq = document.getElementById("skipped");
+      bq.hidden = !skipped.length; if (skipped.length) bq.textContent = fmt(T.skipped, {ds: skipped.join(", ")});
+      var live = document.getElementById("current-step"), next = current ? fmt(T.current, {buoc: current}) : "";
+      if (live.textContent !== next) live.textContent = next;
+      if (d.status === "error") {
+        document.getElementById("job-error").hidden = false;
+        document.getElementById("wait-h1").textContent = T.error_title;
+        document.getElementById("msg").textContent = (T.lang === "en" ? d.message_en : d.message) || d.message || "";
+        return;
+      }
+      setTimeout(tick, 1500);
+    }).catch(function () { setTimeout(tick, 3000); });
+  }
+  setTimeout(tick, 1000);
+})();
+</script>
+{% endblock %}

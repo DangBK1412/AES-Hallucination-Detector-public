@@ -1,0 +1,66 @@
+# citation-checker — the IMAGE variant (uses a prebuilt image, no source needed, no build block). See docs/DOCKER.md.
+#   docker load -i citation-checker-1.0.1.tar
+#   docker compose -f docker-compose.image.yml up -d
+name: citation-checker
+services:
+  app:
+    image: citation-checker:1.2.0
+    ports:
+      - "127.0.0.1:5000:5000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      MONGODB_URI: mongodb://mongo:27017
+      # Ollama on the HOST (e.g. with a GPU) instead of the ollama service: put
+      #   CITATION_OLLAMA_HOST=http://host.docker.internal:11434 in .env and don't enable an ollama profile
+      CITATION_OLLAMA_HOST: ${CITATION_OLLAMA_HOST:-http://ollama:11434}
+      # Replayed demo (no network/key needed): CITATION_REPLAY=/app/demo/demo_essay_responses.json
+      #   CITATION_AI_REPLAY=/app/demo/demo_essay_ai_responses.json docker compose up -d   (blank = no replay)
+      CITATION_REPLAY: ${CITATION_REPLAY:-}
+      CITATION_AI_REPLAY: ${CITATION_AI_REPLAY:-}
+    volumes:
+      - app-uploads:/data/uploads
+      - app-rubrics:/app/checker/rubrics/uploaded
+      # - ./config/local.json:/app/config/local.json:ro
+      # - ./ckpts:/app/hallucination_checker/ckpts
+    # host.docker.internal -> the host. Docker Desktop provides it; Linux Docker Engine needs this line
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - mongo
+    restart: unless-stopped
+  mongo:
+    image: mongo:7.0.14
+    volumes:
+      - mongo-data:/data/db
+    restart: unless-stopped
+  ollama:
+    image: ollama/ollama:0.32.1
+    profiles: ["ollama"]
+    volumes:
+      - ollama-models:/root/.ollama
+    restart: unless-stopped
+  # The same Ollama with an NVIDIA GPU: use --profile ollama-gpu INSTEAD of --profile ollama (not both).
+  # Needs the NVIDIA Container Toolkit (Linux) or Docker Desktop with the WSL2 backend (Windows). See docs/DOCKER.md.
+  ollama-gpu:
+    image: ollama/ollama:0.32.1
+    profiles: ["ollama-gpu"]
+    networks:
+      default:
+        aliases: ["ollama"]
+    volumes:
+      - ollama-models:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+volumes:
+  app-uploads:
+  app-rubrics:
+  mongo-data:
+  ollama-models:

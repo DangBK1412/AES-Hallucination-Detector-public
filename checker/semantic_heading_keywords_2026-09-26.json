@@ -1,0 +1,23 @@
+{
+  "_provenance": {
+    "muc_dich": "Từ khóa TIÊU ĐỀ MỤC CON (Việt + Anh) cho các yêu cầu 'phần X phải chứa Y' của quy định. Do DỰ ÁN đặt (không phải quy định liệt kê từ khóa).",
+    "xuat_xu": [
+      "docs/huong_dan_extracted_text.txt dòng 596-635 (Mẫu 6, mục lục tiếng Việt): 1.1 Lý do chọn đề tài; 1.2 Mục tiêu thực hiện đề tài; 1.3 Đối tượng và phạm vi nghiên cứu; 1.4 Phương pháp nghiên cứu; 1.5 Ý nghĩa thực tiễn của đề tài; 4.2 Kết quả mô phỏng; 5.x Nhận xét; 6.1 Kết luận; 6.2 Hướng phát triển",
+      "docs/huong_dan_extracted_text.txt dòng 640-680 (Mẫu 6E, tiếng Anh): 1.1 Reason for choosing topic; 1.2 Target implementation; 1.3 Object and scope of the study; 1.5 Practical significance; 4.2 Simulation results; 5.x Comment; 6.1 Conclusion",
+      "Các biến thể thêm vào (objective/aim/purpose/motivation/related work/research gap/discussion/…): thuật ngữ thông dụng do dự án đặt, KHÔNG rút từ luận văn nào và KHÔNG tinh chỉnh sau khi xem điểm; tác giả danh sách đã thấy tiêu đề của 3 luận văn ở các lượt trước nên không hoàn toàn mù — xem eval/changes/2026-09-27_semantic-headings.md"
+    ],
+    "quy_tac": "Khớp chuỗi con không phân biệt hoa thường trên TIÊU ĐỀ MỤC CON (không phải tiêu đề chương) nằm trong chương được chỉ định. 'Background' cố ý KHÔNG dùng cho lý do chọn đề tài (mơ hồ: bối cảnh ≠ lý do)."
+  },
+  "SEM-INTRO-REASON-01": {"section": "intro", "vi": ["lý do chọn đề tài", "lý do", "động lực", "đặt vấn đề", "sự cần thiết"], "en": ["reason for choosing", "reason for", "motivation", "rationale", "why this"]},
+  "SEM-INTRO-PURPOSE-01": {"section": "intro", "vi": ["mục đích", "mục tiêu"], "en": ["purpose", "objective", "aim", "goal", "target implementation"]},
+  "SEM-INTRO-OBJECT-01": {"section": "intro", "vi": ["đối tượng"], "en": ["object of", "object and", "research object", "subject of the study", "subject of study"]},
+  "SEM-INTRO-SCOPE-01": {"section": "intro", "vi": ["phạm vi"], "en": ["scope"]},
+  "SEM-INTRO-SIGNIF-SCI-01": {"section": "intro", "vi": ["ý nghĩa khoa học", "ý nghĩa lý thuyết", "đóng góp khoa học"], "en": ["scientific significance", "academic significance", "theoretical significance", "scientific contribution"]},
+  "SEM-INTRO-SIGNIF-PRAC-01": {"section": "intro", "vi": ["ý nghĩa thực tiễn", "ý nghĩa thực tế", "tính ứng dụng"], "en": ["practical significance", "practical value", "practical implication", "applicability"]},
+  "SEM-OVERVIEW-ANALYZE-01": {"section": "overview", "vi": ["các công trình liên quan", "công trình liên quan", "nghiên cứu liên quan", "tổng quan tài liệu", "tổng quan nghiên cứu", "hiện trạng nghiên cứu"], "en": ["related work", "related research", "related studies", "literature review", "previous work", "prior work", "existing work", "state of the art", "state-of-the-art"]},
+  "SEM-OVERVIEW-GAPS-01": {"section": "overview", "vi": ["khoảng trống", "vấn đề còn tồn tại", "hạn chế của các", "tồn tại của"], "en": ["research gap", "gap", "open problem", "limitations of existing", "shortcoming", "drawbacks of existing"]},
+  "SEM-OVERVIEW-FOCUS-01": {"section": "overview", "vi": ["vấn đề nghiên cứu", "phát biểu bài toán", "bài toán nghiên cứu", "định hướng nghiên cứu"], "en": ["problem statement", "research problem", "research question", "problem definition", "problem formulation"]},
+  "SEM-RESULTS-DESCRIBE-01": {"section": "results", "vi": ["thực nghiệm", "thử nghiệm", "kịch bản", "mô phỏng"], "en": ["experiment", "test scenario", "demo scenario", "simulation", "experimental setup", "evaluation setup"]},
+  "SEM-RESULTS-DISCUSS-01": {"section": "results", "vi": ["bàn luận", "thảo luận", "nhận xét", "đánh giá kết quả", "phân tích dữ liệu", "phân tích kết quả"], "en": ["discussion", "analysis of results", "data analysis", "comment", "evaluation of results", "observation"]},
+  "SEM-CONC-RESULTS-01": {"section": "conclusion", "vi": ["kết quả đạt được", "kết quả chính", "đóng góp", "tổng kết"], "en": ["results achieved", "achievements", "main results", "contribution", "summary of"]}
+}

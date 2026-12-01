@@ -1,0 +1,12 @@
+# Line-ending normalization (2026-10-30): store LF in the repo for code and text data.
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+
+# Files whose sha256 is recorded or compared elsewhere — kept byte for byte, NOT normalized:
+#   content_concepts.json (the concept cache key, checker/content_evidence.py), self_description_config.json (the config hash
+#   frozen in eval/frozen, on the archive branch), compliance_registry_2026-09-23.json (registry_version in labels).
+checker/content_concepts.json -text
+pipeline5/self_description_config.json -text
+checker/compliance_registry_2026-09-23.json -text

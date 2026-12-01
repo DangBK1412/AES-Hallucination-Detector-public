@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"><title>Lỗi LLM/Ollama — {{ filename }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="container wide">
+  <h1>{{ filename }}</h1>
+  {% with messages = get_flashed_messages() %}{% for m in messages %}<p class="err"><strong>{{ m }}</strong></p>{% endfor %}{% endwith %}
+  <div class="llm-error" style="border:3px solid #b91c1c;background:#fef2f2;border-radius:8px;padding:12px 16px">
+    <p><strong>Lỗi LLM/Ollama — bước trích tiêu chí CHƯA XONG.</strong>
+      Đây KHÔNG phải kết quả "không có tiêu chí": có đơn vị rubric chưa được xử lý vì LLM/Ollama lỗi
+      (không kết nối được, tiến trình mô hình sập, hết thời hạn hoặc trả rỗng). Chưa có tiêu chí nào để duyệt và
+      không có gì được lưu.</p>
+    <p class="llm-error-count">Chưa xử lý: <strong>{{ llm_error.n_unprocessed }}</strong>{% if llm_error.n_total %} / {{ llm_error.n_total }}{% endif %} đơn vị.</p>
+    <ul>{% for st in llm_error.steps or [] %}<li class="llm-error-step">Bước <strong>{{ st.step }}</strong>: {{ st.n_units }} đơn vị — {{ st.error }}</li>{% endfor %}</ul>
+    <form method="post" action="{{ url_for('rubric_retry_extract', job_id=job_id) }}">
+      <button class="btn-primary" type="submit">Chạy lại phần lỗi</button>
+      <span class="muted" style="font-size:.85em">(phần đã xử lý xong lấy lại từ bộ đệm; phần lỗi không được ghi vào đệm nên được gọi lại thật)</span>
+    </form>
+  </div>
+  <p><a href="{{ url_for('rubric_index') }}">← Về trang rubric</a></p>
+</div>
+</body></html>

@@ -1,0 +1,43 @@
+{
+ "_ghi_chu": "3B-7: REAL OpenAI (gpt-4o-mini) responses for eval/fixtures/demo_essay.pdf (self-authored content), recorded once. Key = SHA-256 of the request; contains no API key and no request. Use: CITATION_AI_REPLAY=eval/fixtures/demo_essay_ai_responses.json.",
+ "model": "gpt-4o-mini",
+ "recorded": "2026-10-24T09:04:23",
+ "responses": {
+  "7e7ed12c2945bc604cb3e3b040a195861bce21f4f3f40e65c609fd8be672c72d": {
+   "text": "[{\"claim\": \"Today more than 85% of university instructors check student reference lists with automated tools.\", \"claim_type\": \"unverified_statistic\", \"confidence\": 0.85, \"confidence_note\": \"specific percentage with no source\", \"reason\": \"There is no cited source for this statistic.\", \"claim_vi\": \"Hiện nay, hơn 85% giảng viên đại học kiểm tra danh sách tài liệu tham khảo của sinh viên bằng công cụ tự động.\", \"reason_vi\": \"Không có nguồn trích dẫn cho thống kê này.\"}]",
+   "prompt_tokens": 1454,
+   "completion_tokens": 116,
+   "finish_reason": "stop"
+  },
+  "330363f7950d2ce24b97705915ee6b22a1862c62cb369e892ecfca309485959a": {
+   "text": "[{\"claim\": \"Neural rankers have completely replaced keyword search in every commercial search engine since 2020.\", \"claim_type\": \"overgeneralization\", \"confidence\": 0.85, \"confidence_note\": \"absolute claim without evidence\", \"reason\": \"It makes a sweeping assertion about all search engines.\", \"claim_vi\": \"Các bộ phân loại thần kinh đã hoàn toàn thay thế tìm kiếm từ khóa trong mọi công cụ tìm kiếm thương mại kể từ năm 2020.\", \"reason_vi\": \"Nó đưa ra một tuyên bố tuyệt đối về tất cả các công cụ tìm kiếm.\"}]",
+   "prompt_tokens": 1451,
+   "completion_tokens": 125,
+   "finish_reason": "stop"
+  },
+  "427315a56bba795681843c6b1c636f84e64e925ae6f85c29d05e04dafb09e6b7": {
+   "text": "[{\"claim\": \"Students who use a reference manager make 40% fewer citation errors than students who format references by hand.\", \"claim_type\": \"unverified_statistic\", \"confidence\": 0.85, \"confidence_note\": \"specific percentage without source\", \"reason\": \"The claim presents a statistic without a cited source.\", \"claim_vi\": \"Sinh viên sử dụng trình quản lý tài liệu giảm 40% lỗi trích dẫn so với sinh viên định dạng tài liệu bằng tay.\", \"reason_vi\": \"Khẳng định đưa ra một con số mà không có nguồn trích dẫn.\"}]",
+   "prompt_tokens": 1444,
+   "completion_tokens": 123,
+   "finish_reason": "stop"
+  },
+  "66977de46b91cac1aa1ac5a711264bd5c4c67ea2d92a929df7808f77287a91b6": {
+   "text": "[]",
+   "prompt_tokens": 852,
+   "completion_tokens": 1,
+   "finish_reason": "stop"
+  },
+  "6df2cb70bd1c7cd07aca388082c148176415eeb66caf61b379f9e4c6448a4981": {
+   "text": "[]",
+   "prompt_tokens": 842,
+   "completion_tokens": 1,
+   "finish_reason": "stop"
+  },
+  "4485b5e281957805e6ae317aa5668d582e66be1c7ccdb5b907af400bb44a3baf": {
+   "text": "[]",
+   "prompt_tokens": 849,
+   "completion_tokens": 1,
+   "finish_reason": "stop"
+  }
+ }
+}

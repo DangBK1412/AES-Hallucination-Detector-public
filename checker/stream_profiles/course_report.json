@@ -1,0 +1,10 @@
+{
+  "_readme": "Hồ sơ luồng (lượt 33, việc 3). Chưa có văn bản quy định riêng cho đồ án/báo cáo môn học — mặc định dùng tập con các tiêu chí QĐ 2020 mà bảng kiểm kê (eval/hardcoded_qd2020_inventory_2026-10-02.md) ghi 'dùng chung'. Mỗi tiêu chí GIỮ câu nguyên văn QĐ 2020 làm nguồn (xem rubric_path) — 'result_disclaimer' trong rubric đó là câu PHẢI đính kèm mọi kết luận của luồng này khi hiển thị.",
+  "name": "báo cáo/đồ án môn học",
+  "structure_split": "Chia theo CHƯƠNG (mặc định giống QĐ 2020) — CHƯA XÁC NHẬN đúng cho mọi đồ án/báo cáo môn học (một số bài không chia CHƯƠNG, xem CAP-CONTENT-START trong bảng kiểm kê).",
+  "citation_style": "APA 6 (mặc định giống QĐ 2020) — NẾU đồ án theo kiểu khác (Harvard, Chicago…), luồng này CHƯA hỗ trợ (xem eval/changes/2026-10-02_rubric_migration.md mục 'Ví dụ giá trị rubric khác... CHƯA hỗ trợ').",
+  "rubric_path": "checker/rubrics/course_report.json",
+  "result_disclaimer": "tham chiếu QĐ 2020 — không bắt buộc với báo cáo/đồ án môn học",
+  "content_question_templates": [],
+  "note": "67/74 tiêu chí QĐ 2020 (loại 7: STRUCT-01, STRUCT-CONTENT-PAGECOUNT-02, STRUCT13-CONTENT-01, STRUCT13-COVER-01, STRUCT13-DECLARATION-01, STRUCT13-SUBCOVER-01, STRUCT13-THANKS-01 — không có mẫu bìa tốt nghiệp, sàn 40 trang, hay các phần chỉ bài tốt nghiệp mới có)."
+}

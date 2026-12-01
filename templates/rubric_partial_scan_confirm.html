@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"><title>Cảnh báo trang thiếu chữ — {{ filename }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="container wide">
+  <h1>Một số trang không có lớp chữ</h1>
+  <p><strong>Tệp:</strong> {{ filename }}</p>
+  <p class="legend" style="color:#b45309">⚠ PDF này có chữ ở phần lớn trang, nhưng {{ classify.pages_without_text|length }}
+  trang KHÔNG có lớp chữ (có thể là ảnh/scan lẫn vào): trang {{ classify.pages_without_text|join(', ') }}.</p>
+  <p><strong>Tiêu chí nằm trên các trang này sẽ KHÔNG được trích</strong> (hệ thống chỉ đọc được văn bản có lớp
+  chữ — xem eval/known_limits_2026-09-25.md mục G). Nếu các trang đó chứa quy định quan trọng, hãy hủy và tải lại
+  bản PDF đầy đủ lớp chữ.</p>
+
+  <form method="post" action="{{ url_for('rubric_confirm_partial_scan', job_id=job_id) }}">
+    <label>Người duyệt: <input name="reviewer" required></label><br><br>
+    <label><input type="checkbox" required> Tôi đã biết các trang {{ classify.pages_without_text|join(', ') }} sẽ
+    không được trích, và vẫn muốn tiếp tục.</label><br><br>
+    <button class="btn-primary" type="submit">Tiếp tục</button>
+  </form>
+  <p><a href="{{ url_for('rubric_index') }}">← Hủy, tải lại tệp khác</a></p>
+</div>
+</body></html>

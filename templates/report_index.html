@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Report Grading (AES) - Turnitin-style Scan</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="masthead">
+    <div class="eyebrow">AES Pipeline · run_pipeline_3.py</div>
+    <h1>Scan a Report &amp; Highlight Suspicious Passages</h1>
+    <p>Upload a report (.pdf/.md/.txt) to run the 6-stage grading pipeline, then export it as a PDF with the unverified passages highlighted - similar to a Turnitin report. Uploading a .pdf also shows the original file on the report page.</p>
+  </div>
+
+  <div class="container">
+    <div class="tab-nav">
+      <a href="{{ url_for('index') }}">Citation Verification (CrossRef/arXiv)</a>
+      <a href="{{ url_for('report_index') }}" class="active">Report Grading (AES + highlight)</a>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for m in messages %}
+          <div class="flash">{{ m }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="case-card">
+      <h2>Open a new grading case</h2>
+      <form action="{{ url_for('report_scan') }}" method="post" enctype="multipart/form-data" id="report-form">
+        <div class="dropzone" id="dropzone">
+          <div class="eyebrow" style="color:#8a8371;">STEP 1 · UPLOAD REPORT</div>
+          <p style="margin:8px 0 0; color:#6B6F76; font-size:14px;">Drag and drop a .pdf, .md, or .txt file here (try the 10 sample files in <code>test_reports/</code>)</p>
+          <label for="file-input">Choose file</label>
+          <input type="file" id="file-input" name="file" accept=".pdf,.md,.txt" required>
+          <span id="file-name">No file selected</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="criterion-input">Grading rubric criterion (leave blank to auto-detect from the essay's own Abstract/Background)</label>
+          <input type="text" id="criterion-input" name="criterion" class="text-input"
+                 placeholder="e.g. {{ default_criterion }}">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="section-input">Keyword to pick which chapter/section to grade (leave blank = first content section)</label>
+          <input type="text" id="section-input" name="section" class="text-input" placeholder="e.g. concurrent, system design...">
+        </div>
+
+        <button type="submit" class="btn-primary" id="submit-btn">Run pipeline &amp; view highlighted report</button>
+      </form>
+
+      <div class="rules-note">
+        <strong>How the pipeline works (6 stages):</strong><br>
+        1) <code>Essay Parsing</code> splits the file by heading/chapter -
+        2) <code>AES Feedback Generation</code> (local LLM via Ollama, falls back to a mock if Ollama is unavailable) -
+        3) <code>Claim Extraction</code> splits the feedback into individual claims -
+        4) <code>Evidence Retrieval</code> (BM25) finds the best-matching passage in the essay for each claim -
+        5) <code>MiniCheck</code> (NLI) checks whether a flagged claim is actually supported by the essay -
+        6) <code>Z3 Logic Checker</code> verifies objective criteria (minimum chapter count, minimum citation count).<br><br>
+        Any passage used as evidence for a flagged claim (low BM25 score or a negation claim) is
+        <mark class="legend-flag">highlighted amber</mark>. When MiniCheck confirms a claim isn't supported, it's split into two
+        tiers: <mark class="legend-intrinsic">highlighted purple</mark> when the essay actually discusses that
+        topic but the claim contradicts it (<strong>intrinsic</strong> hallucination), or
+        <mark class="legend-unsupported">highlighted red</mark> when the essay never touches the topic at all
+        (<strong>extrinsic</strong> hallucination) - same distinction in the result page and the exported PDF.
+      </div>
+    </div>
+  </div>
+
+  <div class="processing-overlay" id="processing-overlay">
+    <div class="processing-card">
+      <div class="processing-spinner"></div>
+      <p class="processing-title">Running the grading pipeline…</p>
+      <p class="processing-note">Parsing sections, generating feedback (LLM), extracting claims, retrieving evidence, and checking for hallucinations (MiniCheck). This can take from a few seconds up to a couple of minutes depending on essay size - please don't close this tab.</p>
+      <button type="button" class="btn-cancel" id="cancel-btn">Cancel</button>
+    </div>
+  </div>
+
+  <script>
+    const input = document.getElementById('file-input');
+    const nameSpan = document.getElementById('file-name');
+    const dropzone = document.getElementById('dropzone');
+
+    input.addEventListener('change', () => {
+      nameSpan.textContent = input.files.length ? input.files[0].name : 'No file selected';
+    });
+
+    ['dragover', 'dragenter'].forEach(evt =>
+      dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.add('dragover'); })
+    );
+    ['dragleave', 'drop'].forEach(evt =>
+      dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.remove('dragover'); })
+    );
+    dropzone.addEventListener('drop', e => {
+      if (e.dataTransfer.files.length) {
+        input.files = e.dataTransfer.files;
+        nameSpan.textContent = input.files[0].name;
+      }
+    });
+
+    const form = document.getElementById('report-form');
+    const overlay = document.getElementById('processing-overlay');
+    const submitBtn = document.getElementById('submit-btn');
+    const cancelBtn = document.getElementById('cancel-btn');
+    const originalBtnText = submitBtn.textContent;
+
+    form.addEventListener('submit', () => {
+      if (!input.files.length) return; // để browser tự báo lỗi "required", không hiện overlay
+      overlay.classList.add('active');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Processing…';
+    });
+
+    // Huỷ CHỈ ở phía trình duyệt -- window.stop() dừng request đang chờ
+    // (giống bấm nút Stop của trình duyệt), quay lại form để thử lại.
+    // Server vẫn có thể tiếp tục chạy pipeline ngầm cho tới khi tự xong
+    // (không có cơ chế huỷ thật trên server) -- xem lưu ý trong chat.
+    cancelBtn.addEventListener('click', () => {
+      window.stop();
+      overlay.classList.remove('active');
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
+    });
+  </script>
+</body>
+</html>

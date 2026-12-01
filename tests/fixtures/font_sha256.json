@@ -1,0 +1,10 @@
+{
+ "_note": "sha256 các font hệ thống mà bộ sinh fixture dùng, ghi lúc dựng lại fixture (2026-10-30, sau khi Windows cập nhật font ngày 2026-10-29 16:59). eval/test_fixtures_match_builder.py so với bản này.",
+ "recorded": "2026-10-30T15:24:33",
+ "fonts": {
+  "C:\\Windows\\Fonts\\times.ttf": "0bf1b21b27b370039b60eca23d532c3fe3fb308750d8f13816db70a6cb666804",
+  "C:\\Windows\\Fonts\\timesbd.ttf": "cb8f85dedb0ab01792baad20da28d26773485ac9c21e112bb5c511a8b2001eee",
+  "C:\\Windows\\Fonts\\timesi.ttf": "11e6aae7436a5f2442eada66493d1767c78dde02acedc0afa6e7d0afeb0f3a14",
+  "C:\\Windows\\Fonts\\arial.ttf": "edfbd22a3d088fc2f5d7c79b8c9c732df6dc878a60f0a80be0f92a3c7a634404"
+ }
+}

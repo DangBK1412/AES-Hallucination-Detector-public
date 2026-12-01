@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"><title>Kiểm tra tuân thủ trình bày</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="masthead"><div class="eyebrow">Khoa CNTT · Quy định trình bày Khóa luận/Đồ án</div><h1>Kiểm tra tuân thủ trình bày</h1>
+<p>Kiểm tra tất định (không dùng mô hình ngôn ngữ) từng điều khoản của quy định. Kết quả là danh sách vấn đề, không có điểm tổng.</p></div>
+<div class="container wide">
+  <div class="tab-nav"><a href="{{ url_for('index') }}">Citation Verification</a><a href="{{ url_for('report_index') }}">Report Grading</a><a href="{{ url_for('compliance_index') }}" class="active">Kiểm tra tuân thủ</a></div>
+  {% with messages = get_flashed_messages() %}{% for m in messages %}<p class="claim-note" style="color:#b91c1c">{{ m }}</p>{% endfor %}{% endwith %}
+  <form method="post" action="{{ url_for('compliance_scan') }}" enctype="multipart/form-data" class="side-card">
+    <p>Chọn tệp <strong>PDF</strong> xuất trực tiếp từ Word (cần có lớp chữ; bản quét/ảnh không kiểm được). Tệp .md/.txt không kiểm được vì không có bố cục.</p>
+    <input type="file" name="file" accept=".pdf" required>
+    <label for="stream-select" style="display:block;margin-top:0.75em">Luồng đánh giá (quy định dùng để kiểm):</label>
+    <select id="stream-select" name="stream">
+      <option value="khóa luận/đồ án tốt nghiệp (QĐ 2020)" selected>Khóa luận/đồ án tốt nghiệp (QĐ 2020)</option>
+      <option value="báo cáo/đồ án môn học">Báo cáo/đồ án môn học (tham chiếu QĐ 2020, không bắt buộc)</option>
+      <option value="paper CNTT">Paper CNTT (chỉ khung — nhiều tiêu chí chưa hỗ trợ)</option>
+    </select>
+    <p style="font-size:0.9em;color:#555">Nếu bài này khớp một bài đã có trong bộ dữ liệu (theo nội dung tệp), hệ thống dùng luồng đã ghi cho bài đó, bỏ qua lựa chọn ở đây.</p>
+    <button class="btn-primary" type="submit">Kiểm tra</button>
+  </form>
+</div>
+</body></html>

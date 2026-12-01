@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @page { size: A4; margin: 2cm; }
+  body { font-family: Helvetica, Arial, sans-serif; font-size: 10.5pt; color: #22242B; }
+  h1 { font-size: 17pt; color: #1B2430; margin-bottom: 2px; }
+  h2 { font-size: 13pt; color: #1B2430; margin-top: 18px; border-bottom: 1px solid #C7BFA8; padding-bottom: 4px; }
+  .subtitle { font-size: 9.5pt; color: #6B6F76; margin-bottom: 14px; }
+  table.summary { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+  table.summary td { border: 1px solid #C7BFA8; padding: 8px 10px; text-align: center; font-size: 10pt; }
+  table.summary td.num { font-size: 16pt; font-weight: bold; }
+  .num-red { color: #B23A2E; }
+  .num-amber { color: #A8791F; }
+  .num-green { color: #3D7A5C; }
+  table.rows { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+  table.rows td, table.rows th { border: 1px solid #E4DFD3; padding: 6px 8px; font-size: 9.5pt; text-align: left; vertical-align: top; }
+  table.rows th { background: #F1EEE5; }
+  .num-purple { color: #6B3FA0; }
+  .status-ok { color: #3D7A5C; }
+  .status-flagged { color: #A8791F; font-weight: bold; }
+  .status-unsupported { color: #B23A2E; font-weight: bold; }
+  .status-intrinsic { color: #6B3FA0; font-weight: bold; }
+  .chunk { padding: 8px 10px; margin-bottom: 8px; border: 1px solid #E4DFD3; }
+  .chunk-flagged { background-color: #FBF1DD; border-color: #A8791F; }
+  .chunk-unsupported { background-color: #FBEAE7; border-color: #B23A2E; }
+  .chunk-intrinsic { background-color: #F0EAF7; border-color: #6B3FA0; }
+  .chunk-meta { font-size: 8pt; color: #6B6F76; margin-bottom: 4px; }
+  .chunk-tag { font-size: 8pt; font-weight: bold; padding: 1px 6px; border: 1px solid currentColor; }
+  .footer-note { font-size: 8pt; color: #6B6F76; margin-top: 20px; }
+  .similarity-row { margin-bottom: 10px; }
+  .source-num { display: inline-block; min-width: 14px; padding: 0 3px; border-radius: 50%; color: #fff; font-size: 8pt; font-weight: bold; text-align: center; margin-right: 4px; }
+  .source-num.flagged, .source-num.status-flagged { background: #A8791F; }
+  .source-num.unsupported, .source-num.status-unsupported { background: #B23A2E; }
+  .source-num.intrinsic, .source-num.status-intrinsic { background: #6B3FA0; }
+</style>
+</head>
+<body>
+  <h1>Grading Report - Highlighted Scan</h1>
+  <div class="subtitle">
+    File: {{ filename }} &middot; Graded section: {{ target_section.title }}
+    {% if target_section.page_start %}(page {{ target_section.page_start }}){% endif %}<br>
+    Criterion: {{ criterion }}<br>
+    Feedback source: {{ 'Ollama (qwen3:4b-instruct)' if use_ollama else 'mock (Ollama unavailable)' }}
+    &middot; Processed in {{ elapsed_seconds }}s
+  </div>
+
+  <div class="similarity-row">
+    <span style="font-size:9pt; color:#6B6F76;">Suspicious-Passage Index -- {{ summary.flagged + summary.unsupported + summary.intrinsic }} of {{ summary.total_claims }} claim(s) flagged</span>
+  </div>
+
+  <table class="summary">
+    <tr>
+      <td class="num num-purple">{{ summary.intrinsic }}<br><span style="font-size:8pt;font-weight:normal;">CONTRADICTS ESSAY</span></td>
+      <td class="num num-red">{{ summary.unsupported }}<br><span style="font-size:8pt;font-weight:normal;">NO EVIDENCE FOUND</span></td>
+      <td class="num num-amber">{{ summary.flagged }}<br><span style="font-size:8pt;font-weight:normal;">NEEDS REVIEW</span></td>
+      <td class="num num-green">{{ summary.total_claims }}<br><span style="font-size:8pt;font-weight:normal;">TOTAL CLAIMS</span></td>
+    </tr>
+  </table>
+
+  <h2>1. AES Feedback</h2>
+  <p>{{ feedback }}</p>
+
+  <h2>2. Claims &amp; evidence cross-check results</h2>
+  <table class="rows">
+    <tr><th>Claim</th><th>Status</th><th>Note</th></tr>
+    {% for r in retrieval %}
+    <tr>
+      <td>{% if r.number %}<span class="source-num {{ r.status }}">{{ r.number }}</span>{% endif %}{{ r.claim }}</td>
+      <td class="status-{{ r.status }}">{{ r.status }}</td>
+      <td>{{ r.reason or ('matched in ' + r.top_chunk.section_title) }} (score={{ r.top_chunk.score }})</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  {% if minicheck %}
+  <h2>3. MiniCheck (NLI faithfulness)</h2>
+  <table class="rows">
+    <tr><th>Claim</th><th>Status</th><th>Confidence</th></tr>
+    {% for m in minicheck %}
+    <tr>
+      <td>{{ m.claim }}</td>
+      <td class="status-{{ 'ok' if m.supported else (m.hallucination_type or 'unsupported') }}">
+        {%- if m.supported %}supported
+        {%- elif m.hallucination_type == 'intrinsic' %}UNSUPPORTED (intrinsic)
+        {%- else %}UNSUPPORTED (extrinsic){% endif -%}
+      </td>
+      <td>{{ m.confidence }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  <h2>4. Z3 - objective criteria</h2>
+  <table class="rows">
+    <tr><th>Criterion</th><th>Verdict</th><th>Observed value</th></tr>
+    {% for c in z3_checks %}
+    <tr>
+      <td>{{ c.criterion }}</td>
+      <td class="status-{{ 'ok' if c.verdict == 'confirmed' else 'unsupported' }}">{{ c.verdict }}</td>
+      <td>{{ c.observed_value }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <h2>5. Essay content (suspicious passages highlighted)</h2>
+  {% for chunk in highlighted_chunks %}
+  <div class="chunk {{ 'chunk-intrinsic' if chunk.status == 'intrinsic' else ('chunk-flagged' if chunk.status == 'flagged' else ('chunk-unsupported' if chunk.status == 'unsupported' else '')) }}">
+    <div class="chunk-meta">
+      {% if chunk.number %}<span class="source-num status-{{ chunk.status }}">{{ chunk.number }}</span>{% endif %}
+      {{ chunk.section_title }}
+      {% if chunk.status != 'ok' %}
+      &middot; <span class="chunk-tag status-{{ chunk.status }}">
+        {%- if chunk.status == 'intrinsic' %}CONTRADICTS ESSAY
+        {%- elif chunk.status == 'unsupported' %}NO EVIDENCE FOUND
+        {%- else %}NEEDS REVIEW{% endif -%}
+      </span>
+      {% endif %}
+    </div>
+    <div>{{ chunk.text }}</div>
+  </div>
+  {% endfor %}
+
+  <div class="footer-note">
+    Generated automatically by the AES pipeline (run_pipeline_3.py) - amber/red/purple highlighted passages are the
+    closest evidence (BM25) found for a claim the system flagged; this is not a final plagiarism determination.<br>
+    Retrieval threshold: bottom 25th percentile BM25 score flagged &middot; Negation detection: On &middot;
+    MiniCheck hallucination check: {{ 'On' if minicheck_available else 'Off (not available on this machine)' }} &middot;
+    Sources numbered by severity (contradicts essay &gt; no evidence found &gt; needs review)
+  </div>
+</body>
+</html>

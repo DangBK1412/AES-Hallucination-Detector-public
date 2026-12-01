@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Grading Results - {{ filename }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% macro auto_feedback(feedback, minicheck, minicheck_error, feedback_map) %}
+<div class="side-card auto-feedback" style="border:2px dashed #b45309;">
+  <h3>Nhận xét tự động — chưa kiểm chứng</h3>
+  <p class="claim-note">Đoạn dưới do mô hình ngôn ngữ sinh; đây KHÔNG phải kết luận của phần kiểm tra tuân thủ và không có điểm số nào.
+    Dưới mỗi câu là các khẳng định rút ra từ câu đó kèm nhãn của MiniCheck (đối chiếu với nội dung bài). Nhãn nói về khẳng định, không phải về văn phong;
+    với câu kiểu “bài không nêu X”, nhãn “có bằng chứng” nghĩa là bài CÓ nêu X — tức nhận xét có thể sai. Việc gán khẳng định vào câu dựa trên khớp từ khóa (gợi ý, có thể lệch).</p>
+  {% if feedback_map and minicheck %}
+    <ol class="feedback-text">
+    {% for s in feedback_map.sentences %}
+      <li>{{ s.text }}
+        {% for m in s.claims %}<div class="claim-note" style="margin-left:8px;">↳ “{{ m.claim }}” — <strong>{{ 'MiniCheck: có bằng chứng trong bài' if m.supported else 'MiniCheck: KHÔNG có bằng chứng trong bài' }}</strong> (confidence={{ m.confidence }})</div>{% endfor %}
+      </li>
+    {% endfor %}
+    </ol>
+    {% if feedback_map.unmapped %}
+    <p class="claim-note"><strong>Khẳng định không truy được về câu nào của nhận xét</strong> (bộ tách claim có thể đã thêm vào; {{ feedback_map.unmapped|length }}):</p>
+    <ol class="claim-note">
+      {% for m in feedback_map.unmapped %}<li>{{ m.claim }} — <strong>{{ 'MiniCheck: có bằng chứng trong bài' if m.supported else 'MiniCheck: KHÔNG có bằng chứng trong bài' }}</strong> (confidence={{ m.confidence }})</li>{% endfor %}
+    </ol>
+    {% endif %}
+  {% else %}
+  <p class="feedback-text">{{ feedback }}</p>
+  {% if minicheck %}
+  <ol class="claim-note">
+    {% for m in minicheck %}<li>{{ m.claim }} — <strong>{{ 'MiniCheck: có bằng chứng trong bài' if m.supported else 'MiniCheck: KHÔNG có bằng chứng trong bài' }}</strong> (confidence={{ m.confidence }})</li>{% endfor %}
+  </ol>
+  {% else %}
+  <p class="claim-note">Không có nhãn tin cậy MiniCheck{% if minicheck_error %} ({{ minicheck_error }}){% endif %} — coi toàn bộ nhận xét là CHƯA kiểm chứng.</p>
+  {% endif %}
+  {% endif %}
+</div>
+{% endmacro %}
+  <div class="masthead">
+    <div class="eyebrow">Grading case · {{ filename }}</div>
+    <h1>Highlighted Suspicious-Passage Report</h1>
+    <p>Graded section: {{ target_section.title }}{% if target_section.page_start %} (page {{ target_section.page_start }}){% endif %}
+      · Feedback source: {{ 'Ollama (qwen3:4b-instruct)' if use_ollama else 'mock (Ollama unavailable)' }}
+      · Processed in {{ elapsed_seconds }}s</p>
+    <p>Criterion: {{ criterion }}{% if criterion_auto_inferred %} <em>(auto-detected from the essay's Abstract/Background -- no criterion was given)</em>{% endif %}</p>
+  </div>
+
+  <div class="container wide">
+    <div class="tab-nav">
+      <a href="{{ url_for('index') }}">Citation Verification (CrossRef/arXiv)</a>
+      <a href="{{ url_for('report_index') }}" class="active">Report Grading (AES + highlight)</a>
+    </div>
+
+    <div class="similarity-banner">
+      <div class="similarity-caption">
+        <div class="similarity-title">Suspicious-Passage Index</div>
+        <div class="similarity-note">{{ summary.unsupported + summary.intrinsic }} of {{ summary.total_claims }} claim(s) flagged for review - see numbered sources below, ranked by severity.</div>
+      </div>
+    </div>
+
+    <div class="summary-bar">
+      <div class="summary-pill purple">
+        <span class="num">{{ summary.intrinsic }}</span>
+        <span class="label">Contradicts essay</span>
+      </div>
+      <div class="summary-pill red">
+        <span class="num">{{ summary.unsupported }}</span>
+        <span class="label">No evidence found</span>
+      </div>
+      <div class="summary-pill amber">
+        <span class="num">{{ summary.flagged }}</span>
+        <span class="label">Needs review</span>
+      </div>
+      <div class="summary-pill green">
+        <span class="num">{{ summary.total_claims }}</span>
+        <span class="label">Total claims</span>
+      </div>
+    </div>
+
+    <a class="btn-primary pdf-link" href="{{ url_for('report_pdf', report_id=report_id) }}">Download highlighted PDF scan (Turnitin-style)</a>
+
+    {% if has_source_pdf %}
+    {{ auto_feedback(feedback, minicheck, minicheck_error, feedback_map) }}
+
+    <div class="side-card pdf-viewer-card">
+      <h3>Original PDF (as uploaded)</h3>
+      <div id="pdf-viewer" class="pdf-viewer">
+        <div id="pdf-pages"></div>
+      </div>
+    </div>
+
+    <div class="side-card" style="margin-top:16px;">
+      <h3>Extracted claims &amp; evidence retrieval</h3>
+      {% for chunk in highlighted_chunks if chunk.number %}
+      <div class="comment-card stacked status-{{ chunk.status }}" data-number="{{ chunk.number }}">
+        <div class="comment-card-header">
+          <span class="source-badge {{ chunk.status }}">{{ chunk.number }}</span>
+          <span>{{ chunk.section_title }}</span>
+        </div>
+        <p class="comment-claim-note"><strong>Evidence passage (retrieved from essay):</strong></p>
+        <p class="comment-claim-text">{{ chunk.text }}</p>
+        {% for c in chunk.claims %}
+        <div class="comment-claim">
+          <p class="comment-claim-text">{{ c.claim }}</p>
+          {% if c.minicheck %}
+          <p class="comment-claim-note">
+            {%- if c.minicheck.supported %}Supported
+            {%- elif c.minicheck.hallucination_type == 'intrinsic' %}INTRINSIC -- contradicts essay content
+            {%- else %}EXTRINSIC -- unverifiable, no matching content{% endif -%}
+            · confidence={{ c.minicheck.confidence }}
+          </p>
+          {% else %}
+          <p class="comment-claim-note">{{ 'FLAGGED: ' + c.reason if c.reason else 'needs review' }} · BM25 score={{ c.score }}</p>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if z3_checks or stage_breakdown %}
+    <div class="side-card" style="margin-top:16px;">
+      <h3>Z3 -- objective criteria</h3>
+      {% for c in z3_checks %}
+      <div class="claim-row status-{{ 'ok' if c.verdict == 'confirmed' else 'unsupported' }}">
+        <div class="claim-text">{{ c.criterion }}</div>
+        <div class="claim-note">{{ 'confirmed' if c.verdict == 'confirmed' else 'REFUTED' }} · observed: {{ c.observed_value }}</div>
+      </div>
+      {% endfor %}
+      {% if stage_breakdown %}
+      <h3 style="margin-top:16px;">Processing time breakdown</h3>
+      {% for s in stage_breakdown %}
+      <div class="claim-row status-ok">
+        <div class="claim-text">{{ s.label }}</div>
+        <div class="claim-note">{{ s.seconds }}s</div>
+      </div>
+      {% endfor %}
+      <div class="claim-row status-ok" style="font-weight:600;">
+        <div class="claim-text">Total</div>
+        <div class="claim-note">{{ elapsed_seconds }}s</div>
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% else %}
+    <div class="report-layout">
+      <div class="essay-pane">
+        <h2 class="pane-title">Essay content (highlighted)</h2>
+        {% for chunk in highlighted_chunks %}
+        <div class="essay-chunk status-{{ chunk.status }}">
+          <div class="chunk-meta">
+            {% if chunk.number %}<span class="source-badge {{ chunk.status }}">{{ chunk.number }}</span>{% endif %}
+            {{ chunk.section_title }}
+          </div>
+          <p class="chunk-text">{{ chunk.text }}</p>
+          {% if chunk.claims %}
+          <div class="chunk-claims">
+            {% for c in chunk.claims %}
+            <div class="chunk-claim">
+              <span class="stamp-inline {{ chunk.status }}">
+                {%- if chunk.status == 'intrinsic' %}contradicts essay
+                {%- elif chunk.status == 'unsupported' %}no evidence
+                {%- else %}needs review{% endif -%}
+              </span>
+              claim: "{{ c.claim }}" {% if c.reason %}({{ c.reason }}){% endif %} · BM25 score={{ c.score }}
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="sidebar-pane">
+        {{ auto_feedback(feedback, minicheck, minicheck_error, feedback_map) }}
+
+        <div class="side-card">
+          <h3>Extracted claims</h3>
+          {% for r in retrieval %}
+          <div class="claim-row status-{{ r.status }}">
+            <div class="claim-text">{% if r.number %}<span class="source-badge {{ r.status }}">{{ r.number }}</span>{% endif %}{{ r.claim }}</div>
+            <div class="claim-note">{{ 'FLAGGED: ' + r.reason if r.reason else 'matched in ' + r.top_chunk.section_title }} · score={{ r.top_chunk.score }}</div>
+          </div>
+          {% endfor %}
+        </div>
+
+        {% if minicheck %}
+        <div class="side-card">
+          <h3>MiniCheck (NLI faithfulness)</h3>
+          {% for m in minicheck %}
+          <div class="claim-row status-{{ 'ok' if m.supported else (m.hallucination_type or 'unsupported') }}">
+            <div class="claim-text">{{ m.claim }}</div>
+            <div class="claim-note">
+              {%- if m.supported %}supported
+              {%- elif m.hallucination_type == 'intrinsic' %}UNSUPPORTED (intrinsic -- contradicts essay content)
+              {%- else %}UNSUPPORTED (extrinsic -- unverifiable){% endif -%}
+              · confidence={{ m.confidence }}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% elif minicheck_error %}
+        <div class="side-card">
+          <h3>MiniCheck</h3>
+          <p class="claim-note">Could not run on this machine: {{ minicheck_error }}</p>
+        </div>
+        {% endif %}
+
+        <div class="side-card">
+          <h3>Z3 - objective criteria</h3>
+          {% for c in z3_checks %}
+          <div class="claim-row status-{{ 'ok' if c.verdict == 'confirmed' else 'unsupported' }}">
+            <div class="claim-text">{{ c.criterion }}</div>
+            <div class="claim-note">{{ 'confirmed' if c.verdict == 'confirmed' else 'REFUTED' }} · observed: {{ c.observed_value }}</div>
+          </div>
+          {% endfor %}
+        </div>
+
+        {% if stage_breakdown %}
+        <div class="side-card">
+          <h3>Processing time breakdown</h3>
+          {% for s in stage_breakdown %}
+          <div class="claim-row status-ok">
+            <div class="claim-text">{{ s.label }}</div>
+            <div class="claim-note">{{ s.seconds }}s</div>
+          </div>
+          {% endfor %}
+          <div class="claim-row status-ok" style="font-weight:600;">
+            <div class="claim-text">Total</div>
+            <div class="claim-note">{{ elapsed_seconds }}s</div>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="side-card" id="audit-section" style="margin-top:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;">
+        <h3 style="margin:0;">Unsupported claims - whole document</h3>
+        <div style="display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;">
+          <div id="audit-mode-toggle" style="display:none;font-family:'IBM Plex Mono',monospace;font-size:11px;">
+            <button type="button" class="audit-lang-btn active" data-mode="student">Sinh viên</button>
+            <button type="button" class="audit-lang-btn" data-mode="lecturer">Giảng viên</button>
+          </div>
+          <div id="audit-lang-toggle" style="display:none;font-family:'IBM Plex Mono',monospace;font-size:11px;">
+            <button type="button" class="audit-lang-btn active" data-lang="en">EN</button>
+            <button type="button" class="audit-lang-btn" data-lang="vi">VI</button>
+          </div>
+        </div>
+      </div>
+      <p class="claim-note" id="audit-status">
+        Analysing the whole document in the background (this is separate from the
+        section-level AES grading above and takes several minutes -- one LLM call
+        per text chunk). This page keeps polling; you can leave it open.
+      </p>
+      <div id="audit-progress-bar" style="height:6px;background:var(--paper-line);border-radius:3px;overflow:hidden;margin:10px 0;">
+        <div id="audit-progress-fill" style="height:100%;width:0;background:var(--amber);transition:width 0.3s;"></div>
+      </div>
+      <div id="audit-results"></div>
+    </div>
+
+    <div class="exclusion-footer">
+      Retrieval threshold: bottom 25th percentile BM25 score flagged &middot;
+      Negation detection: On &middot;
+      MiniCheck hallucination check: {{ 'On' if minicheck_available else 'Off (not available on this machine)' }} &middot;
+      Sources numbered by severity (contradicts essay &gt; no evidence found &gt; needs review)
+    </div>
+
+    <a href="{{ url_for('report_index') }}" class="back-link">← Scan another report</a>
+
+    <script>
+      // Poll tien do audit toan van (run_pipeline_5 --unsupported-only) chay
+      // nen o app.py -- xem route /report/<id>/audit. Hien tien trinh roi
+      // render ket qua (claim thieu bang chung, nhom theo loai) khi xong.
+      (function () {
+        const auditUrl = "{{ url_for('report_audit_status', report_id=report_id) }}";
+        const statusEl = document.getElementById("audit-status");
+        const fillEl = document.getElementById("audit-progress-fill");
+        const resultsEl = document.getElementById("audit-results");
+        const langToggle = document.getElementById("audit-lang-toggle");
+        const modeToggle = document.getElementById("audit-mode-toggle");
+
+        let lastDoneJob = null;      // luu job "done" de re-render khi doi EN/VI/che do
+        let auditLang = "en";
+        let auditMode = "student";   // "student" (bySev, tung cau) | "lecturer" (tier 1/2/3)
+
+        function esc(s) {
+          const d = document.createElement("div");
+          d.textContent = s == null ? "" : String(s);
+          return d.innerHTML;
+        }
+
+        // Nhom claim_type theo severity de render "## <type> (n)" trong moi khoi.
+        function groupByType(rows) {
+          const g = {};
+          for (const it of rows) (g[it.claim_type || "?"] ||= []).push(it);
+          return g;
+        }
+
+        // Entry point sau khi job "done": cac phan chung (tien do bar, kiem
+        // tra "khong co finding nao") roi giao cho renderStudent/renderLecturer
+        // tuy auditMode -- ca 2 deu doc THANG tu lastDoneJob, KHONG goi lai
+        // server (giong co che toggle EN/VI da co).
+        // Gap-7 #2: pipeline5/collect.py._process_one() nuot exception theo
+        // tung chunk (rate limit/timeout/...) va tra items=[] cho chunk do --
+        // job van ket thuc "done" nhung co the THIEU claim ma khong ai biet
+        // ("1 audit thieu sot trong giong het audit day du"). Hien canh bao
+        // RO RANG (khong doi status thanh "error" -- ket qua van co gia tri,
+        // chi khong day du) bat cu khi nao failed_chunks > 0.
+        function failedChunksWarningHtml(job, vi) {
+          const n = job.failed_chunks || 0;
+          if (!n) return "";
+          const sections = (job.failed_chunk_sections || []).join(", ");
+          const msg = vi
+            ? ("⚠ Audit hoàn tất nhưng " + n + " phần bị bỏ qua do lỗi kết nối/LLM tạm thời"
+               + (sections ? " (" + esc(sections) + ")" : "")
+               + " — kết quả có thể KHÔNG đầy đủ, số claim thực tế có thể nhiều hơn hiển thị.")
+            : ("⚠ Audit completed, but " + n + " chunk(s) were skipped due to a transient connection/LLM error"
+               + (sections ? " (" + esc(sections) + ")" : "")
+               + " — results may be INCOMPLETE; the true claim count may be higher than shown.");
+          return '<p class="comment-claim-note" style="margin:0 0 14px;padding:8px 10px;' +
+            'border:1px solid var(--amber,#b26b00);border-radius:4px;color:var(--amber,#b26b00);font-weight:600;">' +
+            msg + '</p>';
+        }
+
+        function renderDone(job) {
+          fillEl.style.width = "100%";
+          fillEl.style.background = job.failed_chunks ? "var(--amber)" : "var(--green)";
+          lastDoneJob = job;
+          const total = job.n_claims || 0;
+          const excluded = (job.excluded || []).length;
+          const vi = auditLang === "vi";
+
+          if (total === 0 && excluded === 0) {
+            statusEl.textContent = vi
+              ? "Xong. Không tìm thấy claim nào thiếu bằng chứng."
+              : "Done. No unsupported claims found -- every claim had a specific reason, mechanism, or data point backing it.";
+            resultsEl.innerHTML = failedChunksWarningHtml(job, vi);
+            return;
+          }
+          langToggle.style.display = "";
+          modeToggle.style.display = "";
+          if (auditMode === "lecturer") renderLecturer(job); else renderStudent(job);
+        }
+
+        function renderStudent(job) {
+          const bySev = job.by_severity || {};
+          const sc = job.severity_counts || {};
+          const nCand = job.n_candidates || job.n_claims || 0;
+          const excluded = job.excluded || [];
+          const vi = auditLang === "vi";
+
+          statusEl.textContent = vi
+            ? (nCand + " claim ứng viên → " + (sc.high || 0) + " nhóm 1, " +
+               (sc.medium || 0) + " nhóm 2, " + (sc.low || 0) + " nhóm 3, " +
+               (sc.excluded || 0) + " bị loại (đặc tả hệ thống). Xong sau " + (job.elapsed_seconds || "?") + "s.")
+            : ("Found " + nCand + " candidate claims → " + (sc.high || 0) + " group 1, " +
+               (sc.medium || 0) + " group 2, " + (sc.low || 0) + " group 3, " +
+               (sc.excluded || 0) + " excluded as design spec. Done in " + (job.elapsed_seconds || "?") + "s.");
+
+          // 2026-09-23 (Viec 5, bao cao chan doan doi huong kien truc): BO
+          // tu "severity"/"muc do nghiem trong" -- day la ANH XA TAT DINH tu
+          // claim_type (SEVERITY_BY_TYPE trong pipeline5/taxonomy.py), KHONG
+          // phai phan doan doc lap, VA do thuc te cho thay no dao nguoc ky
+          // vong (high=76.5% < medium=81.8% < low=91.7% tren 95 mau, xem
+          // eval/pipeline5_manual_accuracy_labels_2026-09-23.json). Doi
+          // sang "Nhom 1/2/3" (loai van de theo claim_type) -- KHONG doi
+          // logic/gia tri high/medium/low ben duoi (van la key noi bo,
+          // khop voi severity_counts tu server), CHI doi nhan hien thi.
+          const SEV_LABEL = vi
+            ? {high: "Nhóm 1", medium: "Nhóm 2", low: "Nhóm 3"}
+            : {high: "GROUP 1", medium: "GROUP 2", low: "GROUP 3"};
+          const SEV_CLASS = {high: "status-unsupported", medium: "status-flagged", low: "status-ok"};
+
+          let html = failedChunksWarningHtml(job, vi);
+
+          // Funnel: raw -> dedupe -> candidates -> (excluded | kept). Cho thay
+          // co bao nhieu cau bi loai TRUOC candidate pool (khong chi muc EXCLUDED).
+          const fn = job.funnel || {};
+          if (fn.raw_claims != null) {
+            html += '<p class="comment-claim-note" style="margin:4px 0 10px;">' +
+              (vi ? "Phễu: " : "Funnel: ") +
+              (vi ? "thô " : "raw ") + fn.raw_claims +
+              ' → dedupe −' + (fn.dedupe_dropped || 0) +
+              (vi ? " → ứng viên " : " → candidates ") + (fn.candidates || 0) +
+              (vi ? " → loại " : " → excluded ") + (fn.excluded || 0) +
+              (vi ? " / giữ " : " / kept ") + (fn.kept || 0) + '</p>';
+          }
+          if (job.n_review_flagged) {
+            html += '<p class="comment-claim-note" style="margin:4px 0 10px;color:var(--amber,#b26b00);">⚠ ' +
+              job.n_review_flagged +
+              (vi ? " claim bị gắn cờ để rà lại (mâu thuẫn nội tại) - xem dấu [R]."
+                  : " claim flagged for review (internal contradiction) - see [R] marks.") + '</p>';
+          }
+
+          // Per-section trace: verify Actor table / 5.1.1 Database design v.v.
+          // thuc su duoc xu ly chu khong bi rot ngau nhien.
+          const trace = job.per_section_trace || [];
+          if (trace.length) {
+            html += '<details style="margin:6px 0 12px;"><summary class="comment-claim-note" style="cursor:pointer;">' +
+              (vi ? "Trace theo mục (" : "Per-section trace (") + trace.length + ')</summary>' +
+              '<table class="mini-trace" style="font-size:12px;border-collapse:collapse;margin-top:6px;">' +
+              '<tr><th style="text-align:left;padding:2px 8px;">' + (vi ? "Mục" : "Section") + '</th>' +
+              '<th style="padding:2px 8px;">chunks</th><th style="padding:2px 8px;">raw</th>' +
+              '<th style="padding:2px 8px;">kept</th><th style="padding:2px 8px;">excl</th></tr>';
+            for (const t of trace) {
+              html += '<tr><td style="padding:2px 8px;">' + esc(t.section) + '</td>' +
+                '<td style="text-align:center;padding:2px 8px;">' + (t.chunks || 0) + '</td>' +
+                '<td style="text-align:center;padding:2px 8px;">' + (t.raw_claims || 0) + '</td>' +
+                '<td style="text-align:center;padding:2px 8px;">' + (t.kept || 0) + '</td>' +
+                '<td style="text-align:center;padding:2px 8px;">' + (t.excluded || 0) + '</td></tr>';
+            }
+            html += '</table>';
+            const noChunk = job.sections_no_chunk || [];
+            if (noChunk.length) {
+              html += '<p class="comment-claim-note" style="margin-top:6px;">' +
+                (vi ? "Mục không có chunk (bỏ ở bước chunk, thường là mục cha): " : "Sections with no chunk (skipped at chunking, usually parent sections): ") +
+                esc(noChunk.join(", ")) + '</p>';
+            }
+            html += '</details>';
+          }
+          for (const sev of ["high", "medium", "low"]) {
+            const rows = bySev[sev] || [];
+            if (!rows.length) continue;
+            html += '<h4 style="margin:18px 0 6px;">' + esc(SEV_LABEL[sev]) +
+                    ' <span class="claim-note">(' + rows.length + ')</span></h4>';
+            const g = groupByType(rows);
+            for (const ctype of Object.keys(g)) {
+              html += '<div class="audit-category"><h4>' + esc(ctype) +
+                      ' <span class="claim-note">(' + g[ctype].length + ')</span></h4>';
+              for (const it of g[ctype]) {
+                const claimTxt = vi ? (it.claim_vi || it.claim) : it.claim;
+                const reasonTxt = vi ? (it.reason_vi || it.reason) : it.reason;
+                const cnote = it.confidence_note ? (' (' + esc(it.confidence_note) + ')') : '';
+                const rmark = it.review_flag
+                  ? ' <span class="claim-note" style="color:var(--amber,#b26b00);font-weight:600;">[R]</span>'
+                  : '';
+                const rline = it.review_flag
+                  ? '<p class="comment-claim-note" style="color:var(--amber,#b26b00);">⚠ ' +
+                    (vi ? "Rà lại: " : "Review: ") + esc(it.review_reason) + '</p>'
+                  : '';
+                html += '<div class="comment-card stacked ' + (SEV_CLASS[sev] || "") + '">' +
+                        '<p class="comment-claim-text">&ldquo;' + esc(claimTxt) + '&rdquo;' + rmark + '</p>' +
+                        '<p class="comment-claim-note">' + esc(it.section_title) +
+                        ' &middot; action=' + esc(it.suggested_action) +
+                        ' &middot; conf=' + esc(it.confidence) + cnote + '</p>' +
+                        rline +
+                        '<p class="comment-claim-note">' + esc(reasonTxt) + '</p>' +
+                        '</div>';
+              }
+              html += '</div>';
+            }
+          }
+
+          if (excluded.length) {
+            html += '<h4 style="margin:18px 0 6px;">' +
+                    (vi ? "Bị loại - đặc tả hệ thống, không audit" : "EXCLUDED - design spec, not audited") +
+                    ' <span class="claim-note">(' + excluded.length + ')</span></h4>';
+            for (const e of excluded) {
+              const claimTxt = vi ? (e.claim_vi || e.claim) : e.claim;
+              html += '<div class="comment-card stacked" style="opacity:0.7;">' +
+                      '<p class="comment-claim-text">&ldquo;' + esc(claimTxt) + '&rdquo;</p>' +
+                      '<p class="comment-claim-note">' + esc(e.section_title) + ' &middot; ' +
+                      (vi ? "loại vì: " : "excluded: ") + esc(e.exclude_reason) + '</p>' +
+                      '</div>';
+            }
+          }
+          resultsEl.innerHTML = html;
+        }
+
+        // Ban TOM TAT cho GIANG VIEN: nhom theo TIER (muc do anh huong danh
+        // gia) thay vi severity/category ky thuat -- doc tu job.lecturer, do
+        // ('done' background audit luon bat check_factual_errors +
+        // check_contradictions o app.py) nen du lieu san co, khong goi server.
+        function renderLecturer(job) {
+          const vi = auditLang === "vi";
+          const L = job.lecturer;
+          if (!L) {
+            statusEl.textContent = vi
+              ? "Chưa có dữ liệu chế độ giảng viên cho lần audit này."
+              : "No lecturer-mode data for this audit run.";
+            resultsEl.innerHTML = "";
+            return;
+          }
+          statusEl.textContent = vi
+            ? ("Đã audit " + L.n_candidates + " câu ứng viên trên " + L.n_chunks +
+               " đoạn văn. Xong sau " + (job.elapsed_seconds || "?") + "s.")
+            : ("Audited " + L.n_candidates + " candidate claims across " + L.n_chunks +
+               " chunks. Done in " + (job.elapsed_seconds || "?") + "s.");
+
+          let html = failedChunksWarningHtml(job, vi) +
+            '<p class="claim-note" style="margin:0 0 10px;">' +
+            (vi ? "Chỉ trình bày dữ kiện, KHÔNG tính điểm/xếp loại."
+                : "Analysis only -- NO score or grade is computed.") + '</p>';
+
+          // ---- Tier 1 (2026-09-23, Viec 5: bo tu "severity", xem ghi chu SEV_LABEL o tren) ----
+          html += '<h4 style="margin:18px 0 6px;">' +
+            (vi ? "① Nhóm 1 - ảnh hưởng tính trung thực"
+                : "① Group 1 - affects academic honesty") +
+            ' <span class="claim-note">(' + L.tier1.length + ')</span></h4>';
+          if (L.tier1.length) {
+            for (const c of L.tier1) {
+              const claimTxt = vi ? c.claim_vi : c.claim;
+              const reasonTxt = vi ? c.reason_vi : c.reason;
+              const cnote = c.confidence_note ? (' (' + esc(c.confidence_note) + ')') : '';
+              const rmark = c.review_flag
+                ? ' <span class="claim-note" style="color:var(--amber,#b26b00);font-weight:600;">[R]</span>' : '';
+              const rline = c.review_flag
+                ? '<p class="comment-claim-note" style="color:var(--amber,#b26b00);">⚠ ' +
+                  (vi ? "Rà lại: " : "Review: ") + esc(c.review_reason) + '</p>' : '';
+              html += '<div class="comment-card stacked status-unsupported">' +
+                '<p class="comment-claim-text">&ldquo;' + esc(claimTxt) + '&rdquo;' + rmark + '</p>' +
+                '<p class="comment-claim-note">' + esc(c.section_title) + cnote + '</p>' +
+                rline +
+                '<p class="comment-claim-note">' + esc(reasonTxt) + '</p></div>';
+            }
+          } else {
+            html += '<p class="comment-claim-note">' + (vi
+              ? "Hai kiểm tra 'nội dung sai kỹ thuật' và 'mâu thuẫn với số liệu trong chính tài liệu' đã chạy trên toàn văn bản - không phát hiện trường hợp nào."
+              : "Both the technical-error and contradicted-by-evidence checks ran over the whole document - none found.") + '</p>';
+          }
+
+          // ---- Tier 2 -------------------------------------------------------
+          html += '<h4 style="margin:18px 0 6px;">' +
+            (vi ? "② Nhóm 2 - thói quen viết học thuật cần lưu ý"
+                : "② Group 2 - academic-writing habits worth noting") + '</h4>';
+          if (!L.tier2_groups.length) {
+            html += '<p class="comment-claim-note">' + (vi ? "Không có." : "None.") + '</p>';
+          }
+          for (const g of L.tier2_groups) {
+            const label = vi ? g.label_vi : g.label_en;
+            const clustered = g.clustered.map(function (cl) { return cl.chapter + " (" + cl.count + ")"; }).join(", ");
+            html += '<div class="audit-category"><h4>' + esc(label) +
+              ' <span class="claim-note">(' + g.count + ')</span></h4>' +
+              '<p class="comment-claim-note">' + (vi ? "Tập trung ở: " : "Clustered in: ") + esc(clustered) + '</p>' +
+              '<p class="comment-claim-note">' + (vi ? "Ví dụ tiêu biểu:" : "Representative examples:") + '</p>';
+            for (const ex of g.examples) {
+              const exTxt = vi ? ex.claim_vi : ex.claim;
+              html += '<p class="comment-claim-note">&ndash; &ldquo;' + esc(exTxt) + '&rdquo;  [' + esc(ex.section_title) + ']</p>';
+            }
+            html += '</div>';
+          }
+          html += '<p class="comment-claim-note" style="margin-top:10px;">▸ ' + (vi
+            ? "Yêu cầu phi chức năng không có test case tương ứng: không triển khai - chương Testing thường không có text mô tả test case, chỉ có ảnh chụp màn hình."
+            : "Non-functional requirements with no matching test case: not implemented - the Testing chapter usually has no descriptive text for test cases, only screenshots.") + '</p>';
+
+          // ---- Tier 3 -------------------------------------------------------
+          html += '<h4 style="margin:18px 0 6px;">' +
+            (vi ? "③ Nhóm 3 - không ảnh hưởng đánh giá" : "③ Group 3 - does not affect evaluation") + '</h4>';
+          for (const t3 of L.tier3_counts) {
+            html += '<p class="comment-claim-note">&ndash; ' + esc(vi ? t3.label_vi : t3.label_en) +
+              ': ' + t3.count + '</p>';
+          }
+          html += '<p class="comment-claim-note">' + (vi
+            ? "Phổ biến trong luận văn sinh viên, không phải vấn đề nghiêm trọng."
+            : "Common in student theses, not a serious problem.") + '</p>';
+
+          // ---- Thong ke tong quan -------------------------------------------
+          html += '<h4 style="margin:18px 0 6px;">' + (vi ? "Thống kê tổng quan" : "Overview statistics") + '</h4>';
+          html += '<p class="comment-claim-note">' + (vi
+            ? ("Claim đáng lưu ý (cao + trung bình): " + L.n_notable + " / " + L.n_kept + " claim đã giữ (" + L.n_excluded + " bị loại là boilerplate).")
+            : ("Notable claims (high + medium): " + L.n_notable + " / " + L.n_kept + " kept (" + L.n_excluded + " excluded as boilerplate).")) + '</p>';
+          html += '<p class="comment-claim-note">' + (vi
+            ? ("Nhóm 3 (không nghiêm trọng): " + L.n_low + " câu.")
+            : ("Group 3 (not serious): " + L.n_low + " claims.")) + '</p>';
+
+          if (L.chapter_distribution.length) {
+            html += '<table class="mini-trace" style="font-size:12px;border-collapse:collapse;margin-top:6px;">' +
+              '<tr><th style="text-align:left;padding:2px 8px;">' + (vi ? "Chương" : "Chapter") + '</th>' +
+              '<th style="padding:2px 8px;">' + (vi ? "Đáng lưu ý" : "Notable") + '</th>' +
+              '<th style="padding:2px 8px;">' + (vi ? "Tổng" : "Total") + '</th>' +
+              '<th style="padding:2px 8px;">%</th></tr>';
+            for (const row of L.chapter_distribution) {
+              html += '<tr><td style="padding:2px 8px;">' + esc(row.chapter) + '</td>' +
+                '<td style="text-align:center;padding:2px 8px;">' + row.notable + '</td>' +
+                '<td style="text-align:center;padding:2px 8px;">' + row.total + '</td>' +
+                '<td style="text-align:center;padding:2px 8px;">' + row.pct.toFixed(0) + '%</td></tr>';
+            }
+            html += '</table>';
+          }
+          if (L.chapter_observation) {
+            const hi = L.chapter_observation.hi, lo = L.chapter_observation.lo;
+            html += '<p class="comment-claim-note" style="margin-top:6px;">' + (vi
+              ? ("Nhận xét: trong các chương có ≥" + L.min_n_for_ranking + " claim, " + hi.chapter +
+                 " có tỷ lệ claim đáng lưu ý cao nhất (" + hi.pct.toFixed(0) + "%); " + lo.chapter +
+                 " thấp nhất (" + lo.pct.toFixed(0) + "%) - phần này của luận văn đáng tin hơn.")
+              : ("Observation: among chapters with ≥" + L.min_n_for_ranking + " claims, " + hi.chapter +
+                 " has the highest share of notable claims (" + hi.pct.toFixed(0) + "%); " + lo.chapter +
+                 " the lowest (" + lo.pct.toFixed(0) + "%) - that part reads as more reliable.")) + '</p>';
+          }
+
+          resultsEl.innerHTML = html;
+        }
+
+        langToggle.addEventListener("click", function (e) {
+          const btn = e.target.closest(".audit-lang-btn");
+          if (!btn) return;
+          auditLang = btn.dataset.lang;
+          langToggle.querySelectorAll(".audit-lang-btn").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          if (lastDoneJob) renderDone(lastDoneJob);  // re-render, khong goi lai server
+        });
+
+        modeToggle.addEventListener("click", function (e) {
+          const btn = e.target.closest(".audit-lang-btn");
+          if (!btn) return;
+          auditMode = btn.dataset.mode;
+          modeToggle.querySelectorAll(".audit-lang-btn").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          if (lastDoneJob) renderDone(lastDoneJob);  // re-render, khong goi lai server
+        });
+
+        function poll() {
+          fetch(auditUrl)
+            .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+            .then((job) => {
+              if (job.status === "running") {
+                const done = job.done || 0, total = job.total || 0;
+                fillEl.style.width = total ? (100 * done / total) + "%" : "0";
+                statusEl.textContent =
+                  "Analysing the whole document in the background... " +
+                  (total ? done + " / " + total + " text chunks" : "starting up") +
+                  ". This page keeps polling; you can leave it open.";
+                setTimeout(poll, 4000);
+              } else if (job.status === "done") {
+                renderDone(job);
+              } else if (job.status === "error") {
+                fillEl.style.background = "var(--red)";
+                statusEl.textContent = "Whole-document audit failed: " + esc(job.error || "unknown error");
+              } else {
+                statusEl.textContent = "Whole-document audit status unknown (server may have restarted).";
+              }
+            })
+            .catch(() => { setTimeout(poll, 8000); });
+        }
+        poll();
+      })();
+    </script>
+
+    {% if has_source_pdf %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.7.76/pdf.min.mjs" type="module"></script>
+    <script type="module">
+      import * as pdfjsLib from "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.7.76/pdf.min.mjs";
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.7.76/pdf.worker.min.mjs";
+
+      const url = "{{ url_for('report_source_pdf', report_id=report_id) }}";
+      const container = document.getElementById("pdf-pages");
+
+      // Overlay highlight tren PDF dang TAM AN (theo yeu cau) -- pipeline
+      // van tinh pdf_highlight_boxes o app.py nhu binh thuong, chi khong
+      // ve len canvas o day nua. Claims + doan evidence retrieval gio
+      // hien day du duoi PDF (xem "Extracted claims & evidence retrieval"
+      // phia tren) thay vi phai doi chieu voi highlight trong PDF.
+
+      pdfjsLib.getDocument(url).promise.then(async (pdf) => {
+        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+          const page = await pdf.getPage(pageNum);
+          const viewport = page.getViewport({ scale: 1.6 });
+
+          const pageWrap = document.createElement("div");
+          pageWrap.className = "pdf-page-wrap";
+          container.appendChild(pageWrap);
+
+          const canvas = document.createElement("canvas");
+          canvas.className = "pdf-page-canvas";
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          pageWrap.appendChild(canvas);
+
+          const ctx = canvas.getContext("2d");
+          await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+        }
+      }).catch((err) => {
+        container.textContent = "Could not load PDF: " + err.message;
+      });
+    </script>
+    {% endif %}
+  </div>
+</body>
+</html>

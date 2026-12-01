@@ -1,0 +1,8 @@
+{% if comp is none %}<p class="note">Không có dữ liệu tuân thủ.</p>
+{% elif comp.status in ('queued', 'running') %}
+<div class="wait" data-pending="1">Đang chạy phép kiểm tuân thủ: {{ comp.step }} ({{ comp.done }}/{{ comp.total }} nhóm phép kiểm)… (thường vài giây đến vài chục giây)</div>
+{% elif comp.status == 'done' %}
+{% set view = cview %}{% include '_compliance_lane.html' %}
+{% else %}
+<div class="stop"><strong>Không kiểm tra được làn tuân thủ.</strong> {{ comp.message }} <em>Không có kết quả “vi phạm” nào được đưa ra.</em></div>
+{% endif %}

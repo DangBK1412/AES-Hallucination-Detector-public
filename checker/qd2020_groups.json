@@ -1,0 +1,50 @@
+{
+  "_readme": "Giai đoạn 2C-1 (luồng một bước): NHÓM tiêu chí QĐ 2020 có tên dễ hiểu -- 1 dòng rubric người dùng được gắn vào NHÓM, không vào từng tiêu chí. Mỗi id QĐ 2020 (checker/rubrics/qd2020_khoaluan.json) thuộc ĐÚNG 1 nhóm (mọi sub của id đó đi theo id), TRỪ các id SEM-* (loại 'nội dung', chạy ở giai đoạn 2C-2, không thuộc nhóm nào -- xem excluded_prefixes). eval/test_rubric_interpret.py kiểm: không id nào thuộc 2 nhóm, không id không-SEM nào bị sót, không id nào không tồn tại trong QĐ 2020. 'keyword_rules': QUY TẮC TẤT ĐỊNH chạy TRƯỚC LLM -- từ khóa (khớp nguyên từ, không phân biệt hoa thường) trong NGUYÊN VĂN dòng rubric -> các nhóm tương ứng; nhiều quy tắc khớp thì lấy HỢP các nhóm. Từ khóa chọn theo nghĩa chung của quy định trình bày, KHÔNG chỉnh theo kết quả đo trên file rubric 504091 (đo ở eval/measure_one_step_vs_review.py là 'trong mẫu'). 'sheet_roles': từ khóa nhận sheet đề cương (vai trò 'hướng dẫn').",
+  "excluded_prefixes": ["SEM-"],
+  "groups": [
+    {"key": "cau_truc", "name": "Cấu trúc các phần",
+     "ids": ["STRUCT-01", "STRUCT13-COVER-01", "STRUCT13-SUBCOVER-01", "STRUCT13-THANKS-01", "STRUCT13-DECLARATION-01",
+             "STRUCT13-TASKSHEET-01", "STRUCT13-ABSTRACT-01", "STRUCT13-CONTENT-01", "SUBSEC-DEPTH-01", "SUBSEC-MINCOUNT-01",
+             "APPENDIX-01", "STRUCT13-APPENDIX-01"]},
+    {"key": "muc_luc", "name": "Mục lục và các danh mục",
+     "ids": ["STRUCT13-TOC-01", "STRUCT13-FIGLIST-01", "STRUCT13-TABLIST-01", "STRUCT13-ABBRLIST-01"]},
+    {"key": "tai_lieu_tham_khao", "name": "Danh mục tài liệu tham khảo và APA",
+     "ids": ["STRUCT13-REFLIST-01", "REFLIST-STRUCTURE-01", "REFLIST-APA-STYLE-01", "REFLIST-SORT-01", "REFLIST-FORMAT-BOOK-01",
+             "REFLIST-FORMAT-JOURNAL-01", "REFLIST-FORMAT-CHAPTER-01", "REFLIST-FORMAT-CONFERENCE-01",
+             "REFLIST-FORMAT-THESIS-01", "REFLIST-FORMAT-ORG-01", "REFLIST-FORMAT-INTERNET-01", "REFLIST-LANG-01",
+             "LEGALDOC-FORMAT-01"]},
+    {"key": "trich_dan", "name": "Trích dẫn trong bài",
+     "ids": ["CITE-DUTY-01", "CITE-COMMONKNOWLEDGE-01", "CITE-INDIRECT-01", "CITE-LONGQUOTE-01", "CITE-INTEXT-FORMAT-01",
+             "CITE-AUTHOR-COUNT-01"]},
+    {"key": "dinh_dang", "name": "Định dạng trang và chữ",
+     "ids": ["FMT-FONT-01", "FMT-LINESPACING-01", "FMT-MARGIN-01", "FMT-INDENT-01", "FMT-TABLE-ORIENT-01", "FMT-PAGESIZE-01"]},
+    {"key": "viet_tat", "name": "Viết tắt",
+     "ids": ["ABBR-USAGE-01", "ABBR-FIRSTDEF-01", "ABBR-LIST-01", "ABBR-XREF-01", "ABBR-SORT-01"]},
+    {"key": "hinh_bang", "name": "Hình và bảng",
+     "ids": ["TABFIG-NUMBERING-01", "TABFIG-CITATION-01", "TABFIG-CAPTION-POS-01", "TABFIG-MENTION-01"]},
+    {"key": "so_trang", "name": "Số trang",
+     "ids": ["FMT-PAGENUM-01", "FMT-PAGECOUNT-01", "STRUCT-CONTENT-PAGECOUNT-02"]},
+    {"key": "dong_quyen_nop_bai", "name": "Đóng quyển và nộp bài",
+     "ids": ["BINDING-COLOR-01", "BINDING-SPINE-01", "SUBMISSION-FOLDER-01"]}
+  ],
+  "keyword_rules": [
+    {"keywords": ["template", "mẫu báo cáo", "quy định trình bày", "quy cách trình bày", "đúng mẫu", "theo mẫu"],
+     "groups": ["cau_truc", "dinh_dang"]},
+    {"keywords": ["cấu trúc", "trang bìa", "lời cảm ơn", "lời cam đoan", "phụ lục"], "groups": ["cau_truc"]},
+    {"keywords": ["mục lục", "danh mục hình", "danh mục bảng", "danh mục từ viết tắt", "danh mục ký hiệu"], "groups": ["muc_luc"]},
+    {"keywords": ["tài liệu tham khảo", "danh mục tham khảo", "apa", "ieee"], "groups": ["tai_lieu_tham_khao"]},
+    {"keywords": ["trích dẫn", "dẫn nguồn", "trích nguồn"], "groups": ["trich_dan"]},
+    {"keywords": ["định dạng", "phông chữ", "font", "cỡ chữ", "giãn dòng", "khoảng cách dòng", "căn lề", "lề trang", "khổ giấy"],
+     "groups": ["dinh_dang"]},
+    {"keywords": ["viết tắt"], "groups": ["viet_tat"]},
+    {"keywords": ["hình ảnh", "hình vẽ", "bảng biểu", "đánh số hình", "đánh số bảng", "chú thích hình", "chú thích bảng"],
+     "groups": ["hinh_bang"]},
+    {"keywords": ["số trang", "đánh số trang", "số lượng trang"], "groups": ["so_trang"]},
+    {"keywords": ["đóng quyển", "gáy sách", "màu bìa", "bìa cứng"], "groups": ["dong_quyen_nop_bai"]}
+  ],
+  "sheet_roles": {
+    "rubric_name_keywords": ["rubric", "phiếu chấm", "chấm điểm"],
+    "guidance_name_keywords": ["đề cương", "thông tin môn học", "syllabus", "course info"],
+    "guidance_content_keywords": ["đề cương", "chuẩn đầu ra", "mục tiêu môn học", "mô tả môn học"]
+  }
+}

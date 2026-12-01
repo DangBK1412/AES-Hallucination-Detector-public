@@ -1,0 +1,998 @@
+{
+  "base": {
+    "ok": true,
+    "mismatch": {},
+    "messages": {
+      "FMT-FONT-01": "cỡ chữ thân bài 13.00–13.00pt (trung vị 13.00), chuẩn 13pt, dung sai ±2% (±0.26pt). Thân bài 5165 ký tự: 5165 (100.00%) Times New Roman 13pt, 0 ký tự sai. Loại khỏi mẫu số: back_matter=1465, front_matter=1190, heading=311, caption=189, table=95, figure_text=10, page_number=6.",
+      "FMT-MARGIN-01": "trái [đạt]: 3.50cm; phải [đạt]: 2.00cm; trên [đạt]: 3.58cm; dưới [không kiểm được]: trang đầy nhất cách đáy 4.30cm — không lấn lề, nhưng trang cuối chương/trang bị hình đẩy làm lề dưới đo được lớn hơn lề thật, và trang đầy cũng chỉ kết thúc trong khoảng 1 dòng (~0.7cm > dung sai 0.15cm) trước lề — không chứng minh được lề dưới đúng 3.0cm. Quy định {'left': 3.5, 'right': 2.0, 'top': 3.5, 'bottom': 3.0}cm, dung sai ±0.15cm.",
+      "FMT-PAGENUM-01": "Số trang ở giữa, phía trên: 6/6 trang có số được căn giữa (6/9 trang có số).",
+      "CITE-DUTY-01/presence": "8 trích dẫn trong thân bài (APA=6, IEEE=0, văn bản pháp luật=2). Có trích dẫn không chứng minh MỌI ý của người khác đều đã được trích — cần người chấm.",
+      "CITE-DUTY-01/xref": "11 mục (parse_references; 0 mục nghi bị gộp), 11 nguồn được trích trong bài: mọi mục đều được trích, mọi trích dẫn đều có trong danh mục.",
+      "REFLIST-APA-STYLE-01": "9 mục: 9 APA, 0 IEEE, 0 không khớp khuôn nào, 0 nghi bị gộp (không phân loại được).",
+      "SUBSEC-MINCOUNT-01": "8 tiểu mục đánh số, 0 nhóm chỉ có ĐÚNG 1 tiểu mục con.",
+      "ABBR-LIST-01": "Có mục Danh mục chữ viết tắt (5 mục). Thân bài dùng 5 token in hoa (5 chắc chắn là viết tắt).",
+      "ABBR-FIRSTDEF-01": "Kiểm TOÀN BỘ 5 chữ viết tắt chắc chắn: 0 vi phạm. 0 token in hoa khác chưa xác định được có phải viết tắt (không thuộc whitelist CNTT, không có trong danh mục, không có '(XXX)').",
+      "ABBR-XREF-01/missing": "Mọi chữ viết tắt dùng trong bài (5) đều có trong danh mục.",
+      "ABBR-XREF-01/unused": "Cả 5 mục trong danh mục đều được dùng trong bài.",
+      "ABBR-SORT-01": "Danh mục 5 mục xếp đúng thứ tự A, B, C.",
+      "ABBR-USAGE-01": "Mọi chữ viết tắt (5) dùng ≥ 3 lần.",
+      "TABFIG-MENTION-01": "4 hình/bảng có số hiệu, 0 chỉ xuất hiện đúng 1 lần (ở caption) — không được nhắc bằng số trong thân bài.",
+      "STRUCT13-THANKS-01": "Có mục 'LỜI CẢM ƠN' (Lời cảm ơn).",
+      "STRUCT13-DECLARATION-01": "Có mục 'LỜI CAM ĐOAN' (Lời cam đoan). Chữ ký không nằm trong phạm vi finding này (không kiểm được từ PDF).",
+      "STRUCT13-ABSTRACT-01/vi": "Có mục 'TÓM TẮT' (Tóm tắt (tiếng Việt)).",
+      "STRUCT13-ABSTRACT-01/en": "Có mục 'ABSTRACT' (Abstract (tiếng Anh)).",
+      "STRUCT13-TOC-01": "Có mục 'MỤC LỤC' (Mục lục).",
+      "STRUCT13-FIGLIST-01": "Có mục 'DANH MỤC HÌNH VẼ' (Danh mục hình vẽ).",
+      "STRUCT13-TABLIST-01": "Có mục 'DANH MỤC BẢNG BIỂU' (Danh mục bảng biểu).",
+      "STRUCT13-REFLIST-01": "Có mục Danh mục tài liệu tham khảo.",
+      "STRUCT-01": "Cả 6 phần chức năng đều có chương với tiêu đề khớp từ khóa (6 chương).",
+      "TABFIG-NUMBERING-01/figure": "2 hình đều gắn số chương, liên tục, không trùng.",
+      "TABFIG-NUMBERING-01/table": "2 bảng đều gắn số chương, liên tục, không trùng.",
+      "TABFIG-NUMBERING-01/equation": "1 phương trình đều gắn số chương, liên tục, không trùng.",
+      "TABFIG-CAPTION-POS-01": "Cả 4 caption đều đúng phía.",
+      "STRUCT-CONTENT-PAGECOUNT-02": "Nội dung chính chỉ 5 trang từ trang 4 (CHƯƠNG 1) đến trước trang 9 (REFERENCES) < 40 (quy định: tối thiểu 40 trang, không kể phụ lục).",
+      "FMT-LINESPACING-01": "khoảng cách dòng thân bài trung vị 22.42pt (p10–p90: 22.42–22.42), chuẩn 1.5 dòng = 22.42pt (1.5×1.1499×cỡ chữ), dung sai ±0.45pt — 56/57 mẫu trong dung sai. Dãn dòng suy ra 1.50 lần dòng đơn.",
+      "FMT-INDENT-01": "độ lùi dòng đầu đoạn trung vị 36.2pt, chuẩn 1 tab = 36pt, dung sai ±2.0pt (lề trái 99.0pt) — 13/13 mẫu trong dung sai. ",
+      "SUBSEC-DEPTH-01": "8 tiểu mục, sâu nhất 2 cấp (≤ 3).",
+      "TABFIG-CITATION-01": "Cả 4 caption đều nêu nguồn (trích dẫn hoặc tự khai 'tác giả').",
+      "APPENDIX-01": "Từ trang REFERENCES tới hết tài liệu chỉ 1 trang ≤ phần chính 5 trang — phụ lục (nếu có) không thể dày hơn.",
+      "REFLIST-LANG-01": "Tài liệu xếp riêng theo ngôn ngữ: 2 mục tiếng Việt, 7 mục nước ngoài, 2 khối liên tiếp.",
+      "REFLIST-SORT-01": "Mọi mục (9) xếp đúng ABC theo họ tác giả trong từng khối ngôn ngữ.",
+      "REFLIST-FORMAT-BOOK-01": "Cả 2 mục sách đủ trường bắt buộc ((Năm), tên sách, Nơi xuất bản: Nhà xuất bản).",
+      "REFLIST-FORMAT-JOURNAL-01": "Cả 2 mục bài báo tạp chí đủ trường bắt buộc ((Năm), tên bài, Volume(Số), số trang).",
+      "REFLIST-FORMAT-CHAPTER-01": "Cả 1 mục chương sách đủ trường bắt buộc ((Năm), tên chương, biên tập viên (Ed.), (pp. trang), Nơi xuất bản: Nhà xuất bản).",
+      "REFLIST-FORMAT-CONFERENCE-01": "Cả 1 mục kỷ yếu hội nghị đủ trường bắt buộc ((Năm), tên bài báo cáo, biên tập viên (Ed.), (pp. trang), Nơi xuất bản: Nhà xuất bản).",
+      "REFLIST-FORMAT-THESIS-01": "Cả 1 mục khóa luận/luận văn đủ trường bắt buộc ((Năm), tên luận văn, (Thể loại), cơ sở đào tạo, quốc gia).",
+      "REFLIST-FORMAT-ORG-01": "Cả 1 mục tổ chức làm tác giả đủ trường bắt buộc ((Năm), tên tài liệu, Nơi xuất bản: Nhà xuất bản).",
+      "REFLIST-FORMAT-INTERNET-01": "Cả 1 mục tài liệu internet đủ trường bắt buộc ((Năm), tên tài liệu, thời gian truy cập, đường dẫn).",
+      "STRUCT13-ABSTRACT-01/length-vi": "Tóm tắt (từ tr.3) chiếm 1 trang (quy định 1-2 trang; hiểu là mỗi ngôn ngữ).",
+      "STRUCT13-ABSTRACT-01/length-en": "Abstract (từ tr.3) chiếm 1 trang (quy định 1-2 trang; hiểu là mỗi ngôn ngữ).",
+      "FMT-PAGESIZE-01": "Cả 9 trang đều A4 (A4 = 210×297mm = 595.3×841.9pt, dung sai ±2.0pt).",
+      "FMT-TABLE-ORIENT-01": "Không có trang nào trình bày bảng/hình theo chiều ngang (không có chữ xoay, không có trang khổ ngang) — điều khoản chỉ áp dụng 'nếu có'.",
+      "CITE-AUTHOR-COUNT-01": "3 trích dẫn dạng 'Họ (Năm)' đều dùng 1 tác giả, 2 tác giả hoặc 'và cộng sự'; không trích nào liệt kê ≥3 tác giả (chỉ xét họ 1 từ).",
+      "CITE-INTEXT-FORMAT-01": "2 nhóm nhiều tài liệu (dấu chấm phẩy, đúng thứ tự năm) và 1 trích dẫn đơn '(Tác giả, Năm)' đều đúng quy cách.",
+      "CITE-LONGQUOTE-01": "Không có trích dẫn dài (≥40 từ trong ngoặc kép, hoặc khối nghiêng lùi vào) trong thân bài.",
+      "REFLIST-STRUCTURE-01": "Có tiêu đề 'Văn bản quy phạm pháp luật' đứng trước 2 văn bản, không có tài liệu khác xen giữa.",
+      "LEGALDOC-FORMAT-01": "Cả 2 văn bản quy phạm pháp luật đúng khuôn dạng quy định.",
+      "STRUCT13-COVER-01": "Bìa chính (Mẫu 1E) có đủ các dòng cố định. (Chỉ kiểm nội dung dòng cố định, chưa kiểm cỡ chữ/vị trí.)",
+      "STRUCT13-SUBCOVER-01": "Bìa phụ (tr.2, Mẫu 2E) có đủ các dòng cố định. (Chỉ kiểm nội dung dòng cố định.)",
+      "CAP-CONTENT-START": "Trang bắt đầu nội dung: 4.",
+      "CAP-BODY-CLASSIFY": "Phân loại được 5165 ký tự thân bài (ngưỡng 500).",
+      "CAP-REFLIST-PARSE": "Tách được 11 mục bằng parse_references(), không mục nào nghi bị gộp.",
+      "CAP-REFLIST-TYPE": "Nhận dạng loại nguồn cho 9/9 mục.",
+      "CAP-CAPTION-DETECT": "4 caption; có bảng/hình trong bài."
+    }
+  },
+  "font_arial_paragraph": {
+    "fault": "Đoạn thân bài đầu tiên đặt phông Arial 13 thay vì Times New Roman.",
+    "ok": true,
+    "caught": {
+      "FMT-FONT-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "FMT-FONT-01": "cỡ chữ thân bài 13.00–13.00pt (trung vị 13.00), chuẩn 13pt, dung sai ±2% (±0.26pt). Thân bài 5164 ký tự: 4709 (91.19%) Times New Roman 13pt, 455 ký tự sai. Loại khỏi mẫu số: back_matter=1465, front_matter=1190, heading=311, caption=189, table=95, figure_text=10, page_number=6."
+    }
+  },
+  "margin_left_2_5cm": {
+    "fault": "Lề trái 2.5cm thay vì 3.5cm (văn bản lấn vào lề).",
+    "ok": true,
+    "caught": {
+      "FMT-MARGIN-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "FMT-MARGIN-01": "trái [không đạt]: lấn lề (2.50 < 3.5); phải [đạt]: 2.00cm; trên [đạt]: 3.53cm; dưới [không kiểm được]: trang đầy nhất cách đáy 4.30cm — không lấn lề, nhưng trang cuối chương/trang bị hình đẩy làm lề dưới đo được lớn hơn lề thật, và trang đầy cũng chỉ kết thúc trong khoảng 1 dòng (~0.7cm > dung sai 0.15cm) trước lề — không chứng minh được lề dưới đúng 3.0cm. Quy định {'left': 3.5, 'right': 2.0, 'top': 3.5, 'bottom': 3.0}cm, dung sai ±0.15cm."
+    }
+  },
+  "pagenum_bottom": {
+    "fault": "Số trang đặt ở giữa, PHÍA DƯỚI thay vì phía trên.",
+    "ok": true,
+    "caught": {
+      "FMT-PAGENUM-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "FMT-PAGENUM-01": "Có số trang nhưng đặt SAI CHỖ: ở vùng dưới 6/9 trang, quy định là giữa, phía trên. VD: [(4, '1', 0.5), (5, '2', 0.5), (6, '3', 0.5)]"
+    }
+  },
+  "no_intext_citations": {
+    "fault": "Xóa mọi trích dẫn trong thân bài (kể cả trong caption), giữ nguyên Danh mục tham khảo.",
+    "ok": true,
+    "caught": {
+      "CITE-DUTY-01/presence": "không đạt",
+      "CITE-DUTY-01/xref": "không đạt",
+      "TABFIG-CITATION-01": "không kiểm được",
+      "CITE-AUTHOR-COUNT-01": "không áp dụng",
+      "CITE-INTEXT-FORMAT-01": "không áp dụng"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "CITE-DUTY-01/presence": "0 trích dẫn trong thân bài (APA=0, IEEE hợp lệ=0, văn bản pháp luật=0) trong khi Danh mục tham khảo có 11 mục — các nguồn được liệt kê nhưng không được trích ở bất kỳ đâu.",
+      "CITE-DUTY-01/xref": "11 mục (parse_references; 0 mục nghi bị gộp), 0 nguồn được trích trong bài: 11 mục trong danh mục KHÔNG được trích, 0 trích dẫn KHÔNG có trong danh mục.",
+      "TABFIG-CITATION-01": "KHÔNG THỂ tự động kết luận (điều khoản mức nặng, giới hạn cố định của công cụ): 3/4 caption nêu nguồn; 1 hình/bảng KHÔNG nêu nguồn nào và công cụ không phân biệt được hình/bảng đó do tác giả tự làm hay lấy từ nguồn khác. Giảng viên cần tự xem danh sách dưới đây (nếu là hình/bảng của người khác mà không trích dẫn: quy định nêu chế tài).",
+      "CITE-AUTHOR-COUNT-01": "Không có trích dẫn dạng 'Họ (Năm)' trong thân bài (chỉ áp dụng cho cách trích trong câu).",
+      "CITE-INTEXT-FORMAT-01": "Không có trích dẫn dạng ngoặc đơn '(Tác giả, Năm)' trong thân bài."
+    }
+  },
+  "uncited_reference": {
+    "fault": "Thêm 1 mục vào Danh mục tham khảo nhưng không trích ở đâu trong bài.",
+    "ok": true,
+    "caught": {
+      "CITE-DUTY-01/xref": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "CITE-DUTY-01/xref": "12 mục (parse_references; 0 mục nghi bị gộp), 11 nguồn được trích trong bài: 1 mục trong danh mục KHÔNG được trích, 0 trích dẫn KHÔNG có trong danh mục."
+    }
+  },
+  "ieee_reference": {
+    "fault": "1 mục trong Danh mục viết theo khuôn IEEE thay vì APA (vẫn cùng tác giả/năm nên vẫn đối chiếu được).",
+    "ok": true,
+    "caught": {
+      "REFLIST-APA-STYLE-01": "không đạt",
+      "REFLIST-FORMAT-BOOK-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "REFLIST-APA-STYLE-01": "9 mục: 8 APA, 1 IEEE, 0 không khớp khuôn nào, 0 nghi bị gộp (không phân loại được).",
+      "REFLIST-FORMAT-BOOK-01": "1/2 mục sách thiếu trường bắt buộc ((Năm), tên sách, Nơi xuất bản: Nhà xuất bản)."
+    }
+  },
+  "single_subsection": {
+    "fault": "Chương 2 chỉ còn đúng 1 tiểu mục 2.1 (xóa 2.2).",
+    "ok": true,
+    "caught": {
+      "SUBSEC-MINCOUNT-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "SUBSEC-MINCOUNT-01": "7 tiểu mục đánh số, 1 nhóm chỉ có ĐÚNG 1 tiểu mục con."
+    }
+  },
+  "no_abbreviation_list": {
+    "fault": "Xóa mục Danh mục chữ viết tắt (bài có 5 chữ viết tắt được định nghĩa). Kéo theo: đối chiếu và thứ tự không còn danh mục để kiểm.",
+    "ok": true,
+    "caught": {
+      "ABBR-LIST-01": "không đạt",
+      "ABBR-XREF-01/missing": "không áp dụng",
+      "ABBR-XREF-01/unused": "không áp dụng",
+      "ABBR-SORT-01": "không áp dụng"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "ABBR-LIST-01": "KHÔNG có Danh mục chữ viết tắt trong khi có 5 chữ viết tắt chắc chắn (whitelist CNTT hoặc '(XXX)') ≥ ngưỡng 5 (dự án đặt).",
+      "ABBR-XREF-01/missing": "Không có Danh mục chữ viết tắt nên không có gì để đối chiếu (việc vắng danh mục đã tính ở ABBR-LIST-01).",
+      "ABBR-XREF-01/unused": "Không có Danh mục chữ viết tắt nên không có gì để đối chiếu (việc vắng danh mục đã tính ở ABBR-LIST-01).",
+      "ABBR-SORT-01": "Không có danh mục (việc vắng danh mục đã tính ở ABBR-LIST-01) nên không có thứ tự để kiểm."
+    }
+  },
+  "abbr_used_before_definition": {
+    "fault": "Dùng 'PDF' ở đoạn đầu, trước câu định nghĩa 'Portable Document Format (PDF)'.",
+    "ok": true,
+    "caught": {
+      "ABBR-FIRSTDEF-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "ABBR-FIRSTDEF-01": "Kiểm TOÀN BỘ 5 chữ viết tắt chắc chắn: 1 vi phạm. 0 token in hoa khác chưa xác định được có phải viết tắt (không thuộc whitelist CNTT, không có trong danh mục, không có '(XXX)')."
+    }
+  },
+  "figure_not_mentioned": {
+    "fault": "Xóa số hiệu 'Hình 1.1' khỏi câu văn nhắc tới hình (hình chỉ còn caption).",
+    "ok": true,
+    "caught": {
+      "TABFIG-MENTION-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "TABFIG-MENTION-01": "4 hình/bảng có số hiệu, 1 chỉ xuất hiện đúng 1 lần (ở caption) — không được nhắc bằng số trong thân bài."
+    }
+  },
+  "abbr_missing_from_list": {
+    "fault": "Bài định nghĩa và dùng 3 lần 'GPU' nhưng Danh mục chữ viết tắt không có GPU.",
+    "ok": true,
+    "caught": {
+      "ABBR-XREF-01/missing": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "ABBR-XREF-01/missing": "1/6 chữ viết tắt chắc chắn dùng trong bài nhưng THIẾU trong danh mục (5 mục)."
+    }
+  },
+  "abbr_unused_in_list": {
+    "fault": "Danh mục có mục GPU (đặt đúng thứ tự A-B-C) nhưng thân bài không dùng GPU.",
+    "ok": true,
+    "caught": {
+      "ABBR-XREF-01/unused": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "ABBR-XREF-01/unused": "1/6 mục trong danh mục KHÔNG xuất hiện trong bài."
+    }
+  },
+  "abbr_list_unsorted": {
+    "fault": "Danh mục viết tắt đặt CNTT trước API (sai thứ tự A, B, C).",
+    "ok": true,
+    "caught": {
+      "ABBR-SORT-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "ABBR-SORT-01": "Danh mục 5 mục KHÔNG xếp theo thứ tự A, B, C (CNTT đứng trước API)."
+    }
+  },
+  "abbr_rare_acronym": {
+    "fault": "Định nghĩa 'LSTM' (có trong danh mục) nhưng chỉ dùng đúng 1 lần trong cả bài.",
+    "ok": true,
+    "caught": {
+      "ABBR-USAGE-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "ABBR-USAGE-01": "1/6 chữ viết tắt chắc chắn dùng < 3 lần (ngưỡng 'nhiều lần' do dự án đặt; điều khoản mức khuyến nghị)."
+    }
+  },
+  "no_thanks": {
+    "fault": "Xóa mục 'LỜI CẢM ƠN' khỏi phần mở đầu.",
+    "ok": true,
+    "caught": {
+      "STRUCT13-THANKS-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "STRUCT13-THANKS-01": "KHÔNG thấy mục Lời cảm ơn trong phần mở đầu (chỉ xét tiêu đề đứng riêng một dòng, không tính dòng trong Mục lục)."
+    }
+  },
+  "no_declaration": {
+    "fault": "Xóa mục 'LỜI CAM ĐOAN' khỏi phần mở đầu.",
+    "ok": true,
+    "caught": {
+      "STRUCT13-DECLARATION-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "STRUCT13-DECLARATION-01": "KHÔNG thấy mục Lời cam đoan trong phần mở đầu (chỉ xét tiêu đề đứng riêng một dòng, không tính dòng trong Mục lục). Chữ ký không nằm trong phạm vi finding này (không kiểm được từ PDF)."
+    }
+  },
+  "no_abstract_vi": {
+    "fault": "Xóa mục 'TÓM TẮT' khỏi phần mở đầu.",
+    "ok": true,
+    "caught": {
+      "STRUCT13-ABSTRACT-01/vi": "không đạt",
+      "STRUCT13-ABSTRACT-01/length-vi": "không áp dụng"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "STRUCT13-ABSTRACT-01/vi": "KHÔNG thấy mục Tóm tắt (tiếng Việt) trong phần mở đầu (chỉ xét tiêu đề đứng riêng một dòng, không tính dòng trong Mục lục).",
+      "STRUCT13-ABSTRACT-01/length-vi": "Không có mục Tóm tắt (việc vắng mục đã tính ở STRUCT13-ABSTRACT-01) nên không có độ dài để kiểm."
+    }
+  },
+  "no_abstract_en": {
+    "fault": "Xóa mục 'ABSTRACT' khỏi phần mở đầu.",
+    "ok": true,
+    "caught": {
+      "STRUCT13-ABSTRACT-01/en": "không đạt",
+      "STRUCT13-ABSTRACT-01/length-en": "không áp dụng"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "STRUCT13-ABSTRACT-01/en": "KHÔNG thấy mục Abstract (tiếng Anh) trong phần mở đầu (chỉ xét tiêu đề đứng riêng một dòng, không tính dòng trong Mục lục).",
+      "STRUCT13-ABSTRACT-01/length-en": "Không có mục Abstract (việc vắng mục đã tính ở STRUCT13-ABSTRACT-01) nên không có độ dài để kiểm."
+    }
+  },
+  "no_toc": {
+    "fault": "Xóa mục 'MỤC LỤC' khỏi phần mở đầu.",
+    "ok": true,
+    "caught": {
+      "STRUCT13-TOC-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "STRUCT13-TOC-01": "KHÔNG thấy mục Mục lục trong phần mở đầu (chỉ xét tiêu đề đứng riêng một dòng, không tính dòng trong Mục lục)."
+    }
+  },
+  "no_figure_list": {
+    "fault": "Xóa mục 'DANH MỤC HÌNH VẼ' khỏi phần mở đầu.",
+    "ok": true,
+    "caught": {
+      "STRUCT13-FIGLIST-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "STRUCT13-FIGLIST-01": "KHÔNG thấy mục Danh mục hình vẽ trong phần mở đầu (chỉ xét tiêu đề đứng riêng một dòng, không tính dòng trong Mục lục)."
+    }
+  },
+  "no_table_list": {
+    "fault": "Xóa mục 'DANH MỤC BẢNG BIỂU' khỏi phần mở đầu.",
+    "ok": true,
+    "caught": {
+      "STRUCT13-TABLIST-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "STRUCT13-TABLIST-01": "KHÔNG thấy mục Danh mục bảng biểu trong phần mở đầu (chỉ xét tiêu đề đứng riêng một dòng, không tính dòng trong Mục lục)."
+    }
+  },
+  "no_reference_list": {
+    "fault": "Xóa toàn bộ Danh mục tài liệu tham khảo. Kéo theo: không còn danh mục để đối chiếu/xét kiểu APA và không xác định được điểm kết thúc nội dung để đếm trang.",
+    "ok": true,
+    "caught": {
+      "STRUCT13-REFLIST-01": "không đạt",
+      "CITE-DUTY-01/xref": "không áp dụng",
+      "REFLIST-APA-STYLE-01": "không áp dụng",
+      "STRUCT-CONTENT-PAGECOUNT-02": "không kiểm được",
+      "APPENDIX-01": "không kiểm được",
+      "REFLIST-LANG-01": "không áp dụng",
+      "REFLIST-SORT-01": "không áp dụng",
+      "REFLIST-STRUCTURE-01": "không áp dụng",
+      "LEGALDOC-FORMAT-01": "không áp dụng",
+      "CAP-REFLIST-PARSE": "không áp dụng",
+      "CAP-REFLIST-TYPE": "không áp dụng",
+      "REFLIST-FORMAT-BOOK-01": "không áp dụng",
+      "REFLIST-FORMAT-JOURNAL-01": "không áp dụng",
+      "REFLIST-FORMAT-CHAPTER-01": "không áp dụng",
+      "REFLIST-FORMAT-CONFERENCE-01": "không áp dụng",
+      "REFLIST-FORMAT-THESIS-01": "không áp dụng",
+      "REFLIST-FORMAT-ORG-01": "không áp dụng",
+      "REFLIST-FORMAT-INTERNET-01": "không áp dụng"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "STRUCT13-REFLIST-01": "KHÔNG thấy dòng tiêu đề 'REFERENCES'/'DANH MỤC TÀI LIỆU THAM KHẢO'.",
+      "CITE-DUTY-01/xref": "Không áp dụng vì CAP-REFLIST-PARSE: Không có Danh mục tham khảo để tách.",
+      "REFLIST-APA-STYLE-01": "Không áp dụng vì CAP-REFLIST-PARSE: Không có Danh mục tham khảo để tách.",
+      "STRUCT-CONTENT-PAGECOUNT-02": "Không tìm thấy dòng REFERENCES để xác định điểm kết thúc nội dung.",
+      "APPENDIX-01": "Không xác định được phần nội dung chính hoặc dòng REFERENCES.",
+      "REFLIST-LANG-01": "Không áp dụng vì CAP-REFLIST-PARSE: Không có Danh mục tham khảo để tách.",
+      "REFLIST-SORT-01": "Không áp dụng vì CAP-REFLIST-PARSE: Không có Danh mục tham khảo để tách.",
+      "REFLIST-STRUCTURE-01": "Không có Danh mục tham khảo (việc vắng danh mục đã tính ở STRUCT13-REFLIST-01).",
+      "LEGALDOC-FORMAT-01": "Danh mục không có văn bản quy phạm pháp luật nào — không có gì để kiểm.",
+      "CAP-REFLIST-PARSE": "Không có Danh mục tham khảo để tách.",
+      "CAP-REFLIST-TYPE": "Không có Danh mục tham khảo để nhận dạng loại.",
+      "REFLIST-FORMAT-BOOK-01": "Không có Danh mục tham khảo để kiểm (việc vắng danh mục đã tính ở STRUCT13-REFLIST-01).",
+      "REFLIST-FORMAT-JOURNAL-01": "Không có Danh mục tham khảo để kiểm (việc vắng danh mục đã tính ở STRUCT13-REFLIST-01).",
+      "REFLIST-FORMAT-CHAPTER-01": "Không có Danh mục tham khảo để kiểm (việc vắng danh mục đã tính ở STRUCT13-REFLIST-01).",
+      "REFLIST-FORMAT-CONFERENCE-01": "Không có Danh mục tham khảo để kiểm (việc vắng danh mục đã tính ở STRUCT13-REFLIST-01).",
+      "REFLIST-FORMAT-THESIS-01": "Không có Danh mục tham khảo để kiểm (việc vắng danh mục đã tính ở STRUCT13-REFLIST-01).",
+      "REFLIST-FORMAT-ORG-01": "Không có Danh mục tham khảo để kiểm (việc vắng danh mục đã tính ở STRUCT13-REFLIST-01).",
+      "REFLIST-FORMAT-INTERNET-01": "Không có Danh mục tham khảo để kiểm (việc vắng danh mục đã tính ở STRUCT13-REFLIST-01)."
+    }
+  },
+  "missing_conclusion_part": {
+    "fault": "Xóa chương KẾT LUẬN (chỉ còn 5 trong 6 phần chức năng): không tiêu đề nào ở mọi cấp mang từ khóa kết luận, các chương còn lại đều đã có chủ.",
+    "ok": true,
+    "caught": {
+      "STRUCT-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "STRUCT-01": "Thiếu phần chức năng: kết luận. Không có tiêu đề ở BẤT KỲ cấp nào (chương, mục con) chứa từ khóa của phần đó (kể cả từ khóa thành phần), và cả 5 chương đều đã khớp một phần chức năng khác nên không chương nào có thể là phần thiếu dưới tên khác. (Quy định viết 'thông thường bao gồm' nên mức khuyến nghị.)"
+    }
+  },
+  "missing_overview_part": {
+    "fault": "Bỏ chương TỔNG QUAN và các mục con 2.1, 2.2 (giữ nguyên đoạn văn để không mất trích dẫn): không tiêu đề nào còn từ khóa tổng quan.",
+    "ok": true,
+    "caught": {
+      "STRUCT-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "STRUCT-01": "Thiếu phần chức năng: tổng quan. Không có tiêu đề ở BẤT KỲ cấp nào (chương, mục con) chứa từ khóa của phần đó (kể cả từ khóa thành phần), và cả 5 chương đều đã khớp một phần chức năng khác nên không chương nào có thể là phần thiếu dưới tên khác. (Quy định viết 'thông thường bao gồm' nên mức khuyến nghị.)"
+    }
+  },
+  "overview_only_as_subsection": {
+    "fault": "Bỏ tiêu đề chương TỔNG QUAN nhưng mục con 2.1 đổi thành 'Các công trình liên quan' (bằng chứng yếu ở mục con) — không đủ để báo vắng, cũng không đủ để đạt.",
+    "ok": true,
+    "caught": {
+      "STRUCT-01": "không kiểm được"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "STRUCT-01": "Chưa thấy chương mang tên cho 1/6 phần (tổng quan) nhưng có tiêu đề mục con gợi ý phần đó — bằng chứng cấu trúc yếu, chưa chứng minh được phần có mặt (cũng không có cơ sở báo vắng). (Khuyến nghị 'thông thường bao gồm'.)"
+    }
+  },
+  "figure_number_skips": {
+    "fault": "Hình thứ hai mang số 1.3 (nhảy số, không có 1.2); câu nhắc tới hình cũng đổi theo.",
+    "ok": true,
+    "caught": {
+      "TABFIG-NUMBERING-01/figure": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "TABFIG-NUMBERING-01/figure": "1 lỗi đánh số trên 2 hình."
+    }
+  },
+  "figure_duplicate_number": {
+    "fault": "Hai hình cùng mang số 1.1 (trùng số).",
+    "ok": true,
+    "caught": {
+      "TABFIG-NUMBERING-01/figure": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "TABFIG-NUMBERING-01/figure": "1 lỗi đánh số trên 2 hình."
+    }
+  },
+  "figure_without_chapter_number": {
+    "fault": "Hình đánh số đơn (Hình 1, Hình 2) không gắn số chương.",
+    "ok": true,
+    "caught": {
+      "TABFIG-NUMBERING-01/figure": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "TABFIG-NUMBERING-01/figure": "2 lỗi đánh số trên 2 hình."
+    }
+  },
+  "table_number_skips": {
+    "fault": "Bảng thứ hai mang số 1.3 (nhảy số).",
+    "ok": true,
+    "caught": {
+      "TABFIG-NUMBERING-01/table": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "TABFIG-NUMBERING-01/table": "1 lỗi đánh số trên 2 bảng."
+    }
+  },
+  "equation_number_skips": {
+    "fault": "Phương trình duy nhất mang số (1.2) thay vì (1.1).",
+    "ok": true,
+    "caught": {
+      "TABFIG-NUMBERING-01/equation": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "TABFIG-NUMBERING-01/equation": "1 lỗi đánh số trên 1 phương trình."
+    }
+  },
+  "table_caption_below": {
+    "fault": "Đầu đề Bảng 1.1 đặt DƯỚI bảng (quy định: phía trên).",
+    "ok": true,
+    "caught": {
+      "TABFIG-CAPTION-POS-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "TABFIG-CAPTION-POS-01": "1/4 caption có bảng/hình đặt SAI phía (bảng phải ở dưới caption, hình phải ở trên caption); 0 caption không ghép được với bảng/hình nào."
+    }
+  },
+  "figure_caption_above": {
+    "fault": "Đầu đề Hình 1.1 đặt TRÊN hình (quy định: phía dưới).",
+    "ok": true,
+    "caught": {
+      "TABFIG-CAPTION-POS-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "TABFIG-CAPTION-POS-01": "1/4 caption có bảng/hình đặt SAI phía (bảng phải ở dưới caption, hình phải ở trên caption); 0 caption không ghép được với bảng/hình nào."
+    }
+  },
+  "line_spacing_single": {
+    "fault": "Dãn dòng đơn (14.95pt) thay vì 1.5 dòng (22.42pt).",
+    "ok": true,
+    "caught": {
+      "FMT-LINESPACING-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "FMT-LINESPACING-01": "khoảng cách dòng thân bài trung vị 14.95pt (p10–p90: 14.95–14.95), chuẩn 1.5 dòng = 22.42pt (1.5×1.1499×cỡ chữ), dung sai ±0.45pt — 57/57 mẫu NGOÀI dung sai. Dãn dòng suy ra 1.00 lần dòng đơn."
+    }
+  },
+  "no_first_line_indent": {
+    "fault": "Đoạn văn không lùi dòng đầu (0pt thay vì 1 tab = 36pt).",
+    "ok": true,
+    "caught": {
+      "FMT-INDENT-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "FMT-INDENT-01": "độ lùi dòng đầu đoạn trung vị 0.2pt, chuẩn 1 tab = 36pt, dung sai ±2.0pt (lề trái 99.0pt) — 13/13 mẫu NGOÀI dung sai. "
+    }
+  },
+  "subsection_too_deep": {
+    "fault": "Thêm 2 tiểu mục đánh số 5 phần (1.1.2.1.1, 1.1.2.1.2) — sâu 4 cấp dưới chương.",
+    "ok": true,
+    "caught": {
+      "SUBSEC-DEPTH-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "SUBSEC-DEPTH-01": "2 tiểu mục sâu hơn 3 cấp (sâu nhất 4 cấp; quy định tối đa 3, vd 4.1.2.1)."
+    }
+  },
+  "caption_external_source_uncited": {
+    "fault": "Caption Hình 1.2 ghi 'Nguồn: Internet' không kèm trích dẫn đầy đủ.",
+    "ok": true,
+    "caught": {
+      "TABFIG-CITATION-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "TABFIG-CITATION-01": "1/4 caption ghi có nguồn ngoài ('Nguồn:', 'Source:', 'internet'…) nhưng KHÔNG kèm trích dẫn đầy đủ (Tác giả, Năm)/URL."
+    }
+  },
+  "appendix_thicker_than_main": {
+    "fault": "Phụ lục dày hơn phần chính (main + 2 trang).",
+    "ok": true,
+    "caught": {
+      "APPENDIX-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "APPENDIX-01": "Phụ lục 8 trang (từ trang 10) DÀY HƠN phần chính 5 trang."
+    }
+  },
+  "reflist_languages_interleaved": {
+    "fault": "Một mục tiếng Việt (Tran 2019) bị đặt xen giữa khối tiếng nước ngoài.",
+    "ok": true,
+    "caught": {
+      "REFLIST-LANG-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "REFLIST-LANG-01": "Tiếng Việt và tiếng nước ngoài đan xen nhau, không tách khối: 2 mục tiếng Việt, 7 mục nước ngoài, 4 khối liên tiếp (cần 2)."
+    }
+  },
+  "reflist_not_alphabetical": {
+    "fault": "Smith đứng trước Simon (sai thứ tự ABC theo họ tác giả).",
+    "ok": true,
+    "caught": {
+      "REFLIST-SORT-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "REFLIST-SORT-01": "1 cặp mục liên tiếp KHÔNG xếp ABC theo họ tác giả (so sánh bỏ dấu, trong từng khối ngôn ngữ)."
+    }
+  },
+  "ref_book_missing_place": {
+    "fault": "Mục sách thiếu nơi xuất bản.",
+    "ok": true,
+    "caught": {
+      "REFLIST-FORMAT-BOOK-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "REFLIST-FORMAT-BOOK-01": "1/2 mục sách thiếu trường bắt buộc ((Năm), tên sách, Nơi xuất bản: Nhà xuất bản)."
+    }
+  },
+  "ref_journal_missing_pages": {
+    "fault": "Mục bài báo thiếu số trang.",
+    "ok": true,
+    "caught": {
+      "REFLIST-FORMAT-JOURNAL-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "REFLIST-FORMAT-JOURNAL-01": "1/2 mục bài báo tạp chí thiếu trường bắt buộc ((Năm), tên bài, Volume(Số), số trang)."
+    }
+  },
+  "ref_chapter_missing_pages": {
+    "fault": "Mục chương sách thiếu (pp. trang).",
+    "ok": true,
+    "caught": {
+      "REFLIST-FORMAT-CHAPTER-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "REFLIST-FORMAT-CHAPTER-01": "1/1 mục chương sách thiếu trường bắt buộc ((Năm), tên chương, biên tập viên (Ed.), (pp. trang), Nơi xuất bản: Nhà xuất bản)."
+    }
+  },
+  "ref_conference_missing_publisher": {
+    "fault": "Mục kỷ yếu thiếu nơi/nhà xuất bản.",
+    "ok": true,
+    "caught": {
+      "REFLIST-FORMAT-CONFERENCE-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "REFLIST-FORMAT-CONFERENCE-01": "1/1 mục kỷ yếu hội nghị thiếu trường bắt buộc ((Năm), tên bài báo cáo, biên tập viên (Ed.), (pp. trang), Nơi xuất bản: Nhà xuất bản)."
+    }
+  },
+  "ref_thesis_missing_institution": {
+    "fault": "Mục luận văn thiếu cơ sở đào tạo.",
+    "ok": true,
+    "caught": {
+      "REFLIST-FORMAT-THESIS-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "REFLIST-FORMAT-THESIS-01": "1/1 mục khóa luận/luận văn thiếu trường bắt buộc ((Năm), tên luận văn, (Thể loại), cơ sở đào tạo, quốc gia)."
+    }
+  },
+  "ref_org_missing_publisher": {
+    "fault": "Mục tài liệu tổ chức thiếu nơi/nhà xuất bản.",
+    "ok": true,
+    "caught": {
+      "REFLIST-FORMAT-ORG-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "REFLIST-FORMAT-ORG-01": "1/1 mục tổ chức làm tác giả thiếu trường bắt buộc ((Năm), tên tài liệu, Nơi xuất bản: Nhà xuất bản)."
+    }
+  },
+  "ref_internet_missing_access_date": {
+    "fault": "Mục tài liệu internet thiếu thời gian truy cập.",
+    "ok": true,
+    "caught": {
+      "REFLIST-FORMAT-INTERNET-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "REFLIST-FORMAT-INTERNET-01": "1/1 mục tài liệu internet thiếu trường bắt buộc ((Năm), tên tài liệu, thời gian truy cập, đường dẫn)."
+    }
+  },
+  "cover_missing_faculty_line": {
+    "fault": "Bìa chính thiếu dòng 'FACULTY OF …'.",
+    "ok": true,
+    "caught": {
+      "STRUCT13-COVER-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "STRUCT13-COVER-01": "Bìa chính (Mẫu 1E) thiếu 1 dòng cố định: dòng 'FACULTY OF …'. (Chỉ kiểm nội dung dòng cố định, chưa kiểm cỡ chữ/vị trí.)"
+    }
+  },
+  "abstract_vi_3_pages": {
+    "fault": "Mục Tóm tắt (tiếng Việt) chiếm 3 trang liên tiếp thay vì 1-2.",
+    "ok": true,
+    "caught": {
+      "STRUCT13-ABSTRACT-01/length-vi": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "STRUCT13-ABSTRACT-01/length-vi": "Tóm tắt (từ tr.3) chiếm 3 trang liên tiếp, quy định 1-2 trang."
+    }
+  },
+  "abstract_en_2_pages": {
+    "fault": "(đối chứng dương) Abstract chiếm đúng 2 trang — vẫn đạt, không finding nào đổi.",
+    "ok": true,
+    "caught": {},
+    "missed": {},
+    "extra": {},
+    "messages": {}
+  },
+  "cover_labor_spelling": {
+    "fault": "Bìa chính ghi 'LABOR' thay vì 'LABOUR' (lệch chính tả so với dòng cố định của Mẫu 1E) — vẫn ✗ nhưng mức LỆCH NHẸ.",
+    "ok": true,
+    "caught": {
+      "STRUCT13-COVER-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "STRUCT13-COVER-01": "Bìa chính (Mẫu 1E) lệch chính tả/biến thể ngôn ngữ so với dòng cố định của Mẫu (ví dụ 'LABOR' thay vì 'LABOUR'): dòng 'VIETNAM GENERAL CONFEDERATION OF LABOUR'. (Chỉ kiểm nội dung dòng cố định, chưa kiểm cỡ chữ/vị trí.)"
+    }
+  },
+  "subcover_missing_advisor": {
+    "fault": "Bìa phụ thiếu dòng 'Advised by' và tên người hướng dẫn.",
+    "ok": true,
+    "caught": {
+      "STRUCT13-SUBCOVER-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "STRUCT13-SUBCOVER-01": "Bìa phụ (tr.2, Mẫu 2E) thiếu 1 dòng cố định: dòng 'Advised by'. (Chỉ kiểm nội dung dòng cố định.)"
+    }
+  },
+  "subcover_absent": {
+    "fault": "Không có trang bìa phụ (sau bìa chính là Lời cảm ơn).",
+    "ok": true,
+    "caught": {
+      "STRUCT13-SUBCOVER-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "STRUCT13-SUBCOVER-01": "Trang 2-3 có text nhưng không có trang bìa phụ theo Mẫu 2/2E."
+    }
+  },
+  "page_size_short_a4": {
+    "fault": "Khổ giấy 210×279mm (cao 792pt kiểu Letter) thay vì A4 297mm.",
+    "ok": true,
+    "caught": {
+      "FMT-PAGESIZE-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "FMT-PAGESIZE-01": "10 trang sai khổ giấy, 0 trang A4 nằm ngang không chứa bảng/hình (quy định: A4 chiều đứng); A4 = 210×297mm = 595.3×841.9pt, dung sai ±2.0pt."
+    }
+  },
+  "landscape_page_without_table": {
+    "fault": "Một trang A4 nằm ngang chỉ chứa văn bản (không bảng/hình).",
+    "ok": true,
+    "caught": {
+      "FMT-PAGESIZE-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "FMT-PAGESIZE-01": "0 trang sai khổ giấy, 1 trang A4 nằm ngang không chứa bảng/hình (quy định: A4 chiều đứng); A4 = 210×297mm = 595.3×841.9pt, dung sai ±2.0pt."
+    }
+  },
+  "landscape_page_with_table": {
+    "fault": "Trang A4 nằm ngang chứa bảng — PDF không cho biết chiều in, không xác định được đầu bảng.",
+    "ok": true,
+    "caught": {
+      "FMT-TABLE-ORIENT-01": "không kiểm được"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "FMT-TABLE-ORIENT-01": "1 trang khổ ngang có bảng/hình (tr.[10]): PDF không cho biết chiều xoay khi in nên không xác định được đầu bảng ở lề nào."
+    }
+  },
+  "table_rotated_head_left": {
+    "fault": "(đối chứng dương) Trang bảng xoay ngang, đầu bảng ở lề TRÁI.",
+    "ok": true,
+    "caught": {
+      "FMT-TABLE-ORIENT-01": "đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "FMT-TABLE-ORIENT-01": "1 trang có nội dung xoay ngang, đều có đầu bảng ở lề trái (chữ chạy từ dưới lên)."
+    }
+  },
+  "table_rotated_head_right": {
+    "fault": "Trang bảng xoay ngang nhưng đầu bảng ở lề PHẢI.",
+    "ok": true,
+    "caught": {
+      "FMT-TABLE-ORIENT-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "FMT-TABLE-ORIENT-01": "1 trang có bảng/hình xoay ngang nhưng đầu bảng ở lề PHẢI của trang (chữ chạy từ trên xuống; quy định: đầu bảng ở lề trái)."
+    }
+  },
+  "cite_three_authors_listed": {
+    "fault": "'Tran, Nguyen và Le (2019)' liệt kê 3 tác giả thay vì 'Tran và cộng sự (2019)'.",
+    "ok": true,
+    "caught": {
+      "CITE-AUTHOR-COUNT-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "CITE-AUTHOR-COUNT-01": "1/3 trích dẫn dạng 'Họ (Năm)' liệt kê ≥3 tác giả (quy định: ≥3 tác giả viết 'Họ tác giả 1 và cộng sự (Năm)')."
+    }
+  },
+  "cite_group_unordered": {
+    "fault": "Nhóm trích dẫn trong ngoặc đơn không theo thứ tự năm xuất bản.",
+    "ok": true,
+    "caught": {
+      "CITE-INTEXT-FORMAT-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "CITE-INTEXT-FORMAT-01": "1 nhóm trích dẫn nhiều tài liệu trong cùng ngoặc đơn sai quy cách (phải cách nhau dấu chấm phẩy, theo thứ tự năm xuất bản)."
+    }
+  },
+  "cite_group_comma_separated": {
+    "fault": "Hai tài liệu trong cùng ngoặc đơn ngăn bằng dấu phẩy thay vì chấm phẩy.",
+    "ok": true,
+    "caught": {
+      "CITE-INTEXT-FORMAT-01": "không đạt",
+      "CITE-DUTY-01/xref": "đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "CITE-INTEXT-FORMAT-01": "1 nhóm trích dẫn nhiều tài liệu trong cùng ngoặc đơn sai quy cách (phải cách nhau dấu chấm phẩy, theo thứ tự năm xuất bản).",
+      "CITE-DUTY-01/xref": "11 mục (parse_references; 0 mục nghi bị gộp), 11 nguồn được trích trong bài: mọi mục đều được trích, mọi trích dẫn đều có trong danh mục."
+    }
+  },
+  "longquote_inline": {
+    "fault": "Trích dẫn nguyên văn 60+ từ nằm ngay trong đoạn văn, trong ngoặc kép.",
+    "ok": true,
+    "caught": {
+      "CITE-LONGQUOTE-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "CITE-LONGQUOTE-01": "1 trích dẫn dài sai quy cách (ngưỡng 'dài' = 40 từ, dự án đặt theo APA)."
+    }
+  },
+  "longquote_block_correct": {
+    "fault": "(đối chứng dương) Khối trích dài đúng quy cách: đoạn riêng, nghiêng, lùi 2cm, không ngoặc kép.",
+    "ok": true,
+    "caught": {
+      "CITE-LONGQUOTE-01": "đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "CITE-LONGQUOTE-01": "1 khối trích dẫn dài đều tách đoạn riêng, in nghiêng, lùi 2cm ±2.0pt, không có ngoặc kép."
+    }
+  },
+  "longquote_block_indent_1cm": {
+    "fault": "Khối trích dài tách đoạn, nghiêng nhưng chỉ lùi 1cm thay vì 2cm.",
+    "ok": true,
+    "caught": {
+      "CITE-LONGQUOTE-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "CITE-LONGQUOTE-01": "1 trích dẫn dài sai quy cách (ngưỡng 'dài' = 40 từ, dự án đặt theo APA)."
+    }
+  },
+  "longquote_block_quoted": {
+    "fault": "Khối trích dài đúng lùi 2cm, nghiêng nhưng còn dấu ngoặc kép ở đầu và cuối.",
+    "ok": true,
+    "caught": {
+      "CITE-LONGQUOTE-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "CITE-LONGQUOTE-01": "2 trích dẫn dài sai quy cách (ngưỡng 'dài' = 40 từ, dự án đặt theo APA)."
+    }
+  },
+  "legal_section_heading_missing": {
+    "fault": "Bỏ tiêu đề mục 'Văn bản quy phạm pháp luật' (các văn bản vẫn còn trong danh mục).",
+    "ok": true,
+    "caught": {
+      "REFLIST-STRUCTURE-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "REFLIST-STRUCTURE-01": "Có 2 văn bản quy phạm pháp luật trong danh mục nhưng KHÔNG có tiêu đề mục 'Văn bản quy phạm pháp luật' đứng trước chúng."
+    }
+  },
+  "legal_law_missing_date": {
+    "fault": "Đạo luật thiếu ngày ban hành.",
+    "ok": true,
+    "caught": {
+      "LEGALDOC-FORMAT-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "LEGALDOC-FORMAT-01": "1/2 văn bản quy phạm pháp luật sai khuôn dạng quy định (Luật: 'Tên (Luật số …) ngày d/m/yyyy'; dưới luật: 'Loại số … của <cơ quan> ngày d/m/yyyy')."
+    }
+  },
+  "legal_decree_missing_issuer": {
+    "fault": "Văn bản dưới luật thiếu cơ quan ban hành ('của Chính phủ').",
+    "ok": true,
+    "caught": {
+      "LEGALDOC-FORMAT-01": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "LEGALDOC-FORMAT-01": "1/2 văn bản quy phạm pháp luật sai khuôn dạng quy định (Luật: 'Tên (Luật số …) ngày d/m/yyyy'; dưới luật: 'Loại số … của <cơ quan> ngày d/m/yyyy')."
+    }
+  },
+  "no_thesis_source": {
+    "fault": "(đối chứng NA) Danh mục không có luận văn nào — quy tắc định dạng luận văn không có đối tượng.",
+    "ok": true,
+    "caught": {
+      "REFLIST-FORMAT-THESIS-01": "không áp dụng"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "REFLIST-FORMAT-THESIS-01": "Cả 8 mục đều đã nhận dạng loại (book=2, journal=2, org=1, chapter=1, conference=1, internet=1), không mục nào là khóa luận/luận văn — không có đối tượng để kiểm."
+    }
+  },
+  "reflist_unparsable": {
+    "fault": "Danh mục chỉ còn 4 tên sách trần, không theo mẫu nào (như P2P): không tách được mục.",
+    "ok": true,
+    "caught": {
+      "CAP-REFLIST-PARSE": "không kiểm được",
+      "CAP-REFLIST-TYPE": "không kiểm được",
+      "REFLIST-APA-STYLE-01": "không đạt",
+      "REFLIST-LANG-01": "không kiểm được",
+      "REFLIST-SORT-01": "không kiểm được",
+      "REFLIST-STRUCTURE-01": "không áp dụng",
+      "LEGALDOC-FORMAT-01": "không áp dụng",
+      "REFLIST-FORMAT-BOOK-01": "không kiểm được",
+      "REFLIST-FORMAT-JOURNAL-01": "không kiểm được",
+      "REFLIST-FORMAT-CHAPTER-01": "không kiểm được",
+      "REFLIST-FORMAT-CONFERENCE-01": "không kiểm được",
+      "REFLIST-FORMAT-THESIS-01": "không kiểm được",
+      "REFLIST-FORMAT-ORG-01": "không kiểm được",
+      "REFLIST-FORMAT-INTERNET-01": "không kiểm được",
+      "CITE-DUTY-01/xref": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "CAP-REFLIST-PARSE": "Danh mục chỉ tách được theo từng dòng (4 dòng), không theo mục — ranh giới mục không đáng tin.",
+      "CAP-REFLIST-TYPE": "Nhận dạng loại nguồn cho 0/4 mục.",
+      "REFLIST-APA-STYLE-01": "Danh mục có 4 dòng, KHÔNG dòng nào khớp khuôn APA 'Tác giả. (Năm).' (cũng không theo IEEE — danh sách tên tài liệu trần).",
+      "REFLIST-LANG-01": "Chưa kiểm được vì CAP-REFLIST-PARSE (tách Danh mục tham khảo thành từng mục đáng tin (không phải tách theo dòng)): Danh mục chỉ tách được theo từng dòng (4 dòng), không theo mục — ranh giới mục không đáng tin. [Chi tiết: Không xác định được ngôn ngữ (tiêu đề tài liệu) của ≥3 mục.]",
+      "REFLIST-SORT-01": "Chưa kiểm được vì CAP-REFLIST-PARSE (tách Danh mục tham khảo thành từng mục đáng tin (không phải tách theo dòng)): Danh mục chỉ tách được theo từng dòng (4 dòng), không theo mục — ranh giới mục không đáng tin. [Chi tiết: Không thấy cặp nào sai (0 cặp so sánh được) nhưng 4 mục không lấy được họ tác giả (dạng 'Họ, T.' hoặc tên tổ chức) nên chưa chứng minh được cả danh mục đúng thứ tự.]",
+      "REFLIST-STRUCTURE-01": "Danh mục không có văn bản quy phạm pháp luật nào (mục này 'nếu có') — không có gì để kiểm.",
+      "LEGALDOC-FORMAT-01": "Danh mục không có văn bản quy phạm pháp luật nào — không có gì để kiểm.",
+      "REFLIST-FORMAT-BOOK-01": "Chưa kiểm được vì CAP-REFLIST-PARSE (tách Danh mục tham khảo thành từng mục đáng tin (không phải tách theo dòng)): Danh mục chỉ tách được theo từng dòng (4 dòng), không theo mục — ranh giới mục không đáng tin. [Chi tiết: Danh mục chỉ tách được theo từng dòng (line_fallback), ranh giới mục không đáng tin nên không xác định được trường bắt buộc.]",
+      "REFLIST-FORMAT-JOURNAL-01": "Chưa kiểm được vì CAP-REFLIST-PARSE (tách Danh mục tham khảo thành từng mục đáng tin (không phải tách theo dòng)): Danh mục chỉ tách được theo từng dòng (4 dòng), không theo mục — ranh giới mục không đáng tin. [Chi tiết: Danh mục chỉ tách được theo từng dòng (line_fallback), ranh giới mục không đáng tin nên không xác định được trường bắt buộc.]",
+      "REFLIST-FORMAT-CHAPTER-01": "Chưa kiểm được vì CAP-REFLIST-PARSE (tách Danh mục tham khảo thành từng mục đáng tin (không phải tách theo dòng)): Danh mục chỉ tách được theo từng dòng (4 dòng), không theo mục — ranh giới mục không đáng tin. [Chi tiết: Danh mục chỉ tách được theo từng dòng (line_fallback), ranh giới mục không đáng tin nên không xác định được trường bắt buộc.]",
+      "REFLIST-FORMAT-CONFERENCE-01": "Chưa kiểm được vì CAP-REFLIST-PARSE (tách Danh mục tham khảo thành từng mục đáng tin (không phải tách theo dòng)): Danh mục chỉ tách được theo từng dòng (4 dòng), không theo mục — ranh giới mục không đáng tin. [Chi tiết: Danh mục chỉ tách được theo từng dòng (line_fallback), ranh giới mục không đáng tin nên không xác định được trường bắt buộc.]",
+      "REFLIST-FORMAT-THESIS-01": "Chưa kiểm được vì CAP-REFLIST-PARSE (tách Danh mục tham khảo thành từng mục đáng tin (không phải tách theo dòng)): Danh mục chỉ tách được theo từng dòng (4 dòng), không theo mục — ranh giới mục không đáng tin. [Chi tiết: Danh mục chỉ tách được theo từng dòng (line_fallback), ranh giới mục không đáng tin nên không xác định được trường bắt buộc.]",
+      "REFLIST-FORMAT-ORG-01": "Chưa kiểm được vì CAP-REFLIST-PARSE (tách Danh mục tham khảo thành từng mục đáng tin (không phải tách theo dòng)): Danh mục chỉ tách được theo từng dòng (4 dòng), không theo mục — ranh giới mục không đáng tin. [Chi tiết: Danh mục chỉ tách được theo từng dòng (line_fallback), ranh giới mục không đáng tin nên không xác định được trường bắt buộc.]",
+      "REFLIST-FORMAT-INTERNET-01": "Chưa kiểm được vì CAP-REFLIST-PARSE (tách Danh mục tham khảo thành từng mục đáng tin (không phải tách theo dòng)): Danh mục chỉ tách được theo từng dòng (4 dòng), không theo mục — ranh giới mục không đáng tin. [Chi tiết: Danh mục chỉ tách được theo từng dòng (line_fallback), ranh giới mục không đáng tin nên không xác định được trường bắt buộc.]",
+      "CITE-DUTY-01/xref": "4 mục (line_fallback; 0 mục nghi bị gộp), 11 nguồn được trích trong bài: 4 mục trong danh mục KHÔNG được trích, 11 trích dẫn KHÔNG có trong danh mục."
+    }
+  },
+  "pages_40": {
+    "fault": "Nội dung chính đúng 40 trang (đủ tối thiểu).",
+    "ok": true,
+    "caught": {
+      "STRUCT-CONTENT-PAGECOUNT-02": "đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "STRUCT-CONTENT-PAGECOUNT-02": "Nội dung chính 40 trang từ trang 4 (CHƯƠNG 1) đến trước trang 44 (REFERENCES) ≥ 40."
+    }
+  },
+  "pages_39": {
+    "fault": "Nội dung chính 39 trang (thiếu 1 trang so với tối thiểu 40).",
+    "ok": true,
+    "caught": {
+      "STRUCT-CONTENT-PAGECOUNT-02": "không đạt"
+    },
+    "missed": {},
+    "extra": {},
+    "messages": {
+      "STRUCT-CONTENT-PAGECOUNT-02": "Nội dung chính chỉ 39 trang từ trang 4 (CHƯƠNG 1) đến trước trang 43 (REFERENCES) < 40 (quy định: tối thiểu 40 trang, không kể phụ lục)."
+    }
+  }
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"><title>Kết quả kiểm tra — {{ s.report_name }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+.rowtbl{width:100%;border-collapse:collapse;font-size:.92em}.rowtbl td,.rowtbl th{border:1px solid #e5e7eb;padding:6px 8px;vertical-align:top;text-align:left}
+.unsure{background:#fef3c7;color:#92400e;border-radius:4px;padding:1px 6px;font-size:.85em;white-space:nowrap}
+.cnt{white-space:nowrap}.bad{color:#b91c1c}.ok{color:#15803d}.muted{color:#6b7280}.header-box{border:2px solid #2563eb;border-radius:8px;padding:8px 12px;margin:8px 0}
+.editbox form{display:block;margin:4px 0}.cite{border:1px solid #d1d5db;border-radius:6px;padding:6px 10px;margin:6px 0}
+</style></head>
+<body>
+<div class="container wide">
+  <p><a href="{{ url_for('check_index') }}">← Kiểm tra tệp khác</a> · <a href="{{ url_for('rubric_index') }}">chế độ nâng cao</a></p>
+  <h1>{{ s.report_name }}</h1>
+  <p class="muted">Rubric: {{ s.rubric_name }}</p>
+  {% with messages = get_flashed_messages() %}{% for m in messages %}<p class="claim-note" style="color:#b91c1c"><strong>{{ m }}</strong></p>{% endfor %}{% endwith %}
+
+  {% if s.status in ('queued', 'running') %}
+    <p id="step">{{ s.step }}</p>
+    <script>
+    async function poll(){ const r = await fetch("{{ url_for('check_status', job_id=job_id) }}"); const st = await r.json();
+      if (st.status !== 'queued' && st.status !== 'running') { location.reload(); return; }
+      document.getElementById('step').textContent = 'Đang chạy: ' + (st.step || ''); setTimeout(poll, 1500); }
+    poll();
+    </script>
+  {% elif s.status == 'error' %}
+    <p class="bad"><strong>{{ s.message }}</strong></p><pre style="font-size:.75em;white-space:pre-wrap">{{ s.detail }}</pre>
+  {% elif s.status == 'llm_error' %}
+    {% set le = res.llm_error %}
+    <div class="llm-error" style="border:3px solid #b91c1c;background:#fef2f2;border-radius:8px;padding:12px 16px">
+      <p><strong>Lỗi LLM/Ollama — chưa hiểu xong rubric, CHƯA có kết quả.</strong> Đây KHÔNG phải kết quả "không có tiêu
+        chí" hay "không tìm thấy": có đơn vị rubric chưa được xử lý vì LLM/Ollama lỗi (không kết nối được, tiến trình mô
+        hình sập, hết thời hạn hoặc trả rỗng). Không có cách hiểu rubric nào được lưu.</p>
+      <p class="llm-error-count">Chưa xử lý: <strong>{{ le.n_unprocessed }}</strong>{% if le.n_total %} / {{ le.n_total }}{% endif %} đơn vị.</p>
+      <ul>{% for st in le.steps or [] %}<li class="llm-error-step">Bước <strong>{{ st.step }}</strong>: {{ st.n_units }} đơn vị — {{ st.error }}</li>{% endfor %}</ul>
+      <form method="post" action="{{ url_for('check_retry', job_id=job_id) }}"><button class="btn-primary" type="submit">Chạy lại phần lỗi</button></form>
+    </div>
+  {% elif s.status == 'no_text_layer' %}
+    <p class="bad"><strong>Không kiểm tra được: báo cáo PDF không có lớp chữ.</strong> {{ res.message }}</p>
+    <p><em>Không có kết quả “vi phạm” nào được đưa ra cho tệp này.</em></p>
+  {% else %}
+  {% set interp = res.interpretation %}
+  {% if free_text_label %}<p class="free-text-label" style="border:2px solid #b45309;background:#fffbeb;border-radius:6px;padding:6px 10px"><strong>⚠ {{ free_text_label }}</strong></p>{% endif %}
+  <div class="header-box"><strong class="rubric-origin">{{ res.header }}</strong>
+    <div class="muted" style="font-size:.85em">Nguồn cách hiểu: {{ res.how }} · cách hiểu phiên bản {{ interp.version }}
+      {% if res.stacked_qd2020 %}· đã chồng QĐ 2020, CHỈ các nhóm được liên kết: {% for g in res.stacked_groups or [] %}{{ group_names[g] }}{% if not loop.last %}, {% endif %}{% endfor %}{% else %}· không chồng QĐ 2020 (không dòng nào gắn nhóm){% endif %}</div>
+    <details style="font-size:.85em"><summary>Phần nào của tệp rubric được dùng</summary>
+      <ul>{% for p in interp.sheet_selection %}<li>{{ p.sheet or 'toàn bộ tài liệu' }} — <strong>{{ p.role }}</strong>: {{ p.reason }}</li>{% endfor %}</ul>
+    </details>
+  </div>
+
+  {% if res.citations %}
+  <div class="cite citation-numbers"><strong>Điểm trích dẫn</strong> (hai con số luôn đi cùng nhau):
+    {% if res.citations.error %}<span class="muted">{{ res.citations.error }}</span>{% else %}
+    chất lượng danh mục <strong>{{ res.citations.avg_quality_score }}/100</strong> ·
+    được trích trong thân bài <strong>{{ res.citations.n_in_body }}/{{ res.citations.n }}</strong> mục
+    ({{ (res.citations.in_body_rate * 100)|round(0)|int if res.citations.in_body_rate is not none else '—' }}%)
+    {% if not res.citations.use_crossref %}<div class="muted offline-unchecked" style="font-size:.85em">{{ res.citations.offline_unchecked or 'đã tắt tra cứu trực tuyến' }}</div>{% endif %}{% endif %}
+  </div>
+  {% endif %}
+
+  {% set council = res.rows|selectattr('result.council')|list %}
+  {% set scoped = [] %}{% set oos = [] %}
+  {% for it in res.rows %}{% if it.result.out_of_scope %}{% set _ = oos.append(it) %}{% else %}{% set _ = scoped.append(it) %}{% endif %}{% endfor %}
+
+  <table class="rowtbl">
+    <tr><th>Dòng rubric</th><th>Máy hiểu là</th><th>Kết quả</th></tr>
+    {% for it in res.rows %}{% if not it.result.out_of_scope %}
+      {% set idx = loop.index0 %}{% include "check_row.html" %}
+    {% endif %}{% endfor %}
+  </table>
+
+  {% if oos %}
+  <details class="oos" style="margin-top:10px"><summary>Ngoài phạm vi file báo cáo ({{ oos|length }} dòng)</summary>
+    <table class="rowtbl">
+    {% for it in res.rows %}{% if it.result.out_of_scope %}
+      {% set idx = loop.index0 %}{% include "check_row.html" %}
+    {% endif %}{% endfor %}
+    </table>
+  </details>
+  {% endif %}
+
+  {% if council %}
+  <h2>Gợi ý cho hội đồng</h2>
+  <ul class="council">{% for it in council %}<li>{{ it.row.quote }} <span class="muted">({{ it.row.source }} — {{ it.result.reason }})</span></li>{% endfor %}</ul>
+  {% endif %}
+  <p class="muted" style="font-size:.85em">Không chấm điểm theo các mức của rubric. Dòng "nội dung" chỉ cho biết máy có tìm thấy đoạn có thể liên quan hay không — cần người đọc để xác nhận.</p>
+  {% endif %}
+</div>
+</body></html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"><title>Duyệt tiêu chí — {{ filename }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+.crit{border:1px solid #ddd;border-radius:6px;margin:8px 0;padding:8px 12px}.crit.decided{opacity:.55}
+.levels{width:100%;border-collapse:collapse;margin:6px 0;font-size:.92em}
+.levels td,.levels th{border:1px solid #e5e5e5;padding:3px 6px;text-align:left}
+.warn{color:#b45309}.err{color:#b91c1c}.ok{color:#15803d}
+</style></head>
+<body>
+<div class="container wide">
+  <h1>Bước 2/2 — Duyệt tiêu chí máy trích được</h1>
+  {% with messages = get_flashed_messages() %}{% for m in messages %}<p class="err"><strong>{{ m }}</strong></p>{% endfor %}{% endwith %}
+  <p><strong>Tệp:</strong> {{ filename }} · <strong>Luồng:</strong> {{ confirmed_stream }}
+  {% if review_started_at %} · <strong>Bắt đầu duyệt:</strong> {{ review_started_at }}{% endif %}
+  {% if review_finished_at %} · <strong>Kết thúc:</strong> {{ review_finished_at }}{% endif %}</p>
+
+  {% if saved %}
+  {% if rubric_flag %}
+  <p class="legend rubric-flag" style="color:#b91c1c"><strong>⚠ Đã lưu rubric (mã băm <code>{{ rubric_hash }}</code>) — {{ rubric_flag.label }}</strong></p>
+  {% else %}
+  <p class="legend">✓ Đã lưu rubric. Mã băm: <code>{{ rubric_hash }}</code>. Rubric này đã dùng được cho kiểm tra tuân thủ theo luồng {{ confirmed_stream }}.</p>
+  {% endif %}
+  {% if reopened_into_job_id %}
+  <p class="legend" style="color:#0369a1">⚠ Phiên này đã được MỞ LẠI thành phiên mới: <a href="{{ url_for('rubric_view', job_id=reopened_into_job_id) }}">{{ reopened_into_job_id }}</a> — bản ở phiên mới là bản MẶC ĐỊNH hiện hành nếu đã lưu xong, bản này (mã băm <code>{{ rubric_hash }}</code>) vẫn giữ nguyên làm lưu vết.</p>
+  {% else %}
+  <details><summary>Mở lại phiên này để sửa tiếp</summary>
+    <p class="note">Mở lại sẽ tạo 1 PHIÊN MỚI (mã băm mới khi lưu), bản đã lưu hiện tại (mã băm <code>{{ rubric_hash }}</code>) giữ nguyên tuyệt đối — mọi kết quả đã chạy bằng mã băm này vẫn trỏ đúng.</p>
+    <form method="post" action="{{ url_for('rubric_reopen', job_id=job_id) }}">
+      <label><input type="checkbox" name="confirm" value="yes" required> Tôi hiểu việc này tạo 1 phiên bản mới, không sửa bản đã lưu.</label><br>
+      <input name="reviewer" placeholder="Người duyệt" required>
+      <button type="submit">Mở lại để sửa tiếp</button>
+    </form>
+  </details>
+  {% endif %}
+  {% endif %}
+  {% if reopened_from_job_id %}
+  <p class="legend" style="color:#0369a1">ℹ Phiên bản này được MỞ LẠI và sửa từ <a href="{{ url_for('rubric_view', job_id=reopened_from_job_id) }}">phiên đã lưu trước đó</a> (mã băm cũ <code>{{ reopened_from_hash }}</code>).</p>
+  {% endif %}
+
+  {% if not extract_result.ollama_available %}
+  <p class="legend" style="color:#b91c1c">{{ extract_result.error }}</p>
+  {% endif %}
+
+  {% if not saved and extract_result.criteria|selectattr('kind', 'equalto', 'không kiểm được')|list %}
+  <details><summary>Duyệt theo lô — chấp nhận tất cả tiêu chí "không kiểm được" cùng 1 lý do</summary>
+    <form method="post" action="{{ url_for('rubric_batch_accept_reason', job_id=job_id) }}">
+      <input type="hidden" name="reviewer" value="{{ request.form.get('reviewer','') }}">
+      <select name="reason" required>
+        <option value="" disabled selected>-- chọn lý do --</option>
+        {% for r in unsupported_reasons %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
+      </select>
+      <select name="severity"><option value="nặng">nặng</option><option value="bắt buộc" selected>bắt buộc</option><option value="khuyến nghị / lệch nhẹ">khuyến nghị / lệch nhẹ</option></select>
+      <button type="submit">Chấp nhận cả lô (vẫn ghi log từng tiêu chí)</button>
+    </form>
+  </details>
+  {% endif %}
+
+  <h2>Tiêu chí máy trích ({{ extract_result.criteria|length }})</h2>
+  {% for c in extract_result.criteria %}
+  {% set is_approved = approved|selectattr('criterion_key', 'equalto', c.criterion_key)|list %}
+  <div class="crit {% if is_approved %}decided{% endif %}">
+    <div>“{{ c.quote }}”{% if c.group %} <em>(nhóm: {{ c.group }})</em>{% endif %}
+    <em>({{ c.page }})</em>{% if c.weight %} · trọng số {{ c.weight }}{% endif %}{% if c.grader %} · người chấm {{ c.grader }}{% endif %}</div>
+
+    {% if c.levels %}
+    <table class="levels"><tr><th>Mức</th>{% for col, lvl in c.levels.items() %}<th>{{ col }}</th>{% endfor %}</tr>
+      <tr><td>Điểm</td>{% for col, lvl in c.levels.items() %}<td>{{ lvl.value }}</td>{% endfor %}</tr>
+      <tr><td>Mô tả</td>{% for col, lvl in c.levels.items() %}<td>{{ lvl.desc }}</td>{% endfor %}</tr>
+    </table>
+    {% endif %}
+    {% if c.admin_note %}<p class="note" style="color:#6b7280"><em>Ghi chú gốc (không phải yêu cầu): {{ c.admin_note }}</em></p>{% endif %}
+
+    {% if c.short_sentence %}
+    <p class="note"><strong>Câu viết gọn:</strong> {{ c.short_sentence }}
+    {% if c.ungrounded_numbers_list %}<span class="warn">⚠ số liệu không khớp nguyên văn: {{ c.ungrounded_numbers_list|join(', ') }}</span>{% endif %}</p>
+    {% endif %}
+    {% if c.llm_error %}<p class="note warn">⚠ {{ c.llm_error }}</p>{% endif %}
+
+    <div>Loại: {{ c.kind }}{% if c.function %} · phép kiểm: <code>{{ c.function }}</code>{% endif %}
+    {% if c.params %} · tham số: {{ c.params }}{% endif %}
+    {% if c.note %} · <em>{{ c.note }}</em>{% endif %}</div>
+
+    {% set status_color = {'ok': '#15803d', 'missing_params': '#b45309', 'no_check': '#b91c1c', 'linked': '#0369a1', 'content_pending': '#6d28d9'} %}
+    <p class="note" style="color:{{ status_color.get(c.status, '#374151') }};font-weight:600">● {{ c.status_label }}</p>
+    {% if c.function and function_help.get(c.function) %}
+    <p class="note" style="color:#374151">ℹ {{ c.function }}: {{ function_help[c.function] }}</p>
+    {% endif %}
+
+    {% if c.guidance_links %}
+    <p class="note"><strong>Đơn vị hướng dẫn gắn vào:</strong>
+      {% for n in c.guidance_links %}
+        {% set gu = guidance_units|selectattr('n', 'equalto', n)|first %}
+        “{{ gu.text if gu else n }}”
+        {% if not saved %}
+        <form method="post" action="{{ url_for('rubric_remove_guidance_link', job_id=job_id) }}" style="display:inline">
+          <input type="hidden" name="criterion_key" value="{{ c.criterion_key }}">
+          <input type="hidden" name="unit_n" value="{{ n }}">
+          <input type="hidden" name="reviewer" value="{{ request.form.get('reviewer','') }}">
+          <button type="submit" style="font-size:.85em">bỏ</button>
+        </form>
+        {% endif %}
+      {% endfor %}
+    </p>
+    {% endif %}
+
+    {% if c.kind == 'nội dung' %}
+    <div style="margin:6px 0">
+      <strong>Câu hỏi con:</strong>
+      <ol>
+      {% for q in (c.questions or []) %}
+        <li>{{ q }}
+          {% if question_quality_warning(q) %}<span class="warn">⚠ có dấu hiệu đánh giá chất lượng (chủ quan) — người duyệt tự quyết</span>{% endif %}
+          {% if not saved %}
+          <form method="post" action="{{ url_for('rubric_edit_question', job_id=job_id) }}" style="display:inline">
+            <input type="hidden" name="criterion_key" value="{{ c.criterion_key }}">
+            <input type="hidden" name="index" value="{{ loop.index0 }}">
+            <input type="hidden" name="reviewer" value="{{ request.form.get('reviewer','') }}">
+            <input type="text" name="question_text" value="{{ q }}" size="40">
+            <button type="submit">Sửa</button>
+          </form>
+          <form method="post" action="{{ url_for('rubric_delete_question', job_id=job_id) }}" style="display:inline">
+            <input type="hidden" name="criterion_key" value="{{ c.criterion_key }}">
+            <input type="hidden" name="index" value="{{ loop.index0 }}">
+            <input type="hidden" name="reviewer" value="{{ request.form.get('reviewer','') }}">
+            <button type="submit">Xóa</button>
+          </form>
+          {% endif %}
+        </li>
+      {% endfor %}
+      </ol>
+      {% if not saved %}
+      <form method="post" action="{{ url_for('rubric_add_question', job_id=job_id) }}" style="display:inline">
+        <input type="hidden" name="criterion_key" value="{{ c.criterion_key }}">
+        <input type="hidden" name="reviewer" value="{{ request.form.get('reviewer','') }}">
+        <input type="text" name="question_text" placeholder="câu hỏi con mới (có/không)" size="40">
+        <button type="submit">Thêm câu hỏi</button>
+      </form>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% if not saved %}
+    <form method="post" action="{{ url_for('rubric_change_check', job_id=job_id) }}" style="display:inline">
+      <input type="hidden" name="criterion_key" value="{{ c.criterion_key }}">
+      <input type="hidden" name="reviewer" value="{{ request.form.get('reviewer','') }}">
+      <select name="new_function" required>
+        <option value="" disabled selected>-- chọn phép kiểm --</option>
+        {% for fn in all_functions %}<option value="{{ fn }}">{{ fn }} — {{ function_help.get(fn, '')[:60] }}</option>{% endfor %}
+      </select>
+      <button type="submit">Đổi phép kiểm</button>
+    </form>
+    {% endif %}
+
+    {% if c.missing_params and not saved %}
+    <form method="post" action="{{ url_for('rubric_fill_param', job_id=job_id) }}" style="display:inline">
+      <input type="hidden" name="criterion_key" value="{{ c.criterion_key }}">
+      <input type="hidden" name="reviewer" value="{{ request.form.get('reviewer','') }}">
+      <select name="param_name">{% for p in c.missing_params %}<option value="{{ p }}">{{ p }}</option>{% endfor %}</select>
+      <input type="text" name="param_value" placeholder="giá trị (số hoặc JSON cho tham số dạng danh sách/đối tượng)" size="30">
+      <button type="submit">Điền tham số</button>
+    </form>
+    {% endif %}
+    {% if c.params_filled_by_reviewer %}
+    <p class="note" style="color:#374151"><em>người duyệt điền: {{ c.params_filled_by_reviewer|join(', ') }}</em></p>
+    {% endif %}
+    {% if c.unsupported_reason %}
+    <p class="note" style="color:#374151"><em>Lý do không kiểm được: {{ c.unsupported_reason }}
+      {%- if c.unsupported_reason_detail %} ({{ c.unsupported_reason_detail }}){% endif -%}
+      {%- if c.linked_rubric_hash %} · liên kết rubric <code>{{ c.linked_rubric_hash }}</code>{% endif -%}</em></p>
+    {% if c.linked_criteria %}
+    <p class="note" style="color:#374151"><em>Liên kết tới: {% for lc in c.linked_criteria %}{{ lc.rubric_name }} — {{ lc.id }}{% if lc.sub %}/{{ lc.sub }}{% endif %}{% if not loop.last %}; {% endif %}{% endfor %}</em></p>
+    {% elif c.unsupported_reason == 'tham chiếu văn bản khác' %}
+    <p class="warn" style="color:#b91c1c"><strong>⚠ chưa có liên kết thật, tiêu chí này sẽ không được kiểm</strong></p>
+    {% endif %}
+    {% endif %}
+    {% if not saved %}
+    <form method="post" action="{{ url_for('rubric_set_reason', job_id=job_id) }}" style="display:inline" class="set-reason-form"
+          data-confirm-threshold="{{ link_confirm_threshold }}" data-content-group="{{ content_link_group }}">
+      <input type="hidden" name="confirm_links" value="" class="confirm-links">
+      <input type="hidden" name="criterion_key" value="{{ c.criterion_key }}">
+      <input type="hidden" name="reviewer" value="{{ request.form.get('reviewer','') }}">
+      <select name="reason" required>
+        <option value="" disabled selected>-- lý do không kiểm được --</option>
+        {% for r in unsupported_reasons %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
+      </select>
+      <input type="text" name="reason_detail" placeholder="tên văn bản (nếu 'tham chiếu văn bản khác') hoặc ghi chú ('khác')" size="28">
+      <select name="linked_rubric_hash" class="link-rubric">
+        <option value="">-- không liên kết rubric đã duyệt --</option>
+        {% for sr in saved_rubrics %}<option value="{{ sr.hash }}">{{ sr.name }} ({{ sr.hash[:8] }})</option>{% endfor %}
+      </select>
+      <div style="margin:4px 0">
+        <label>Lọc nhóm:
+          <select class="link-group">
+            <option value="">-- tất cả nhóm --</option>
+            {% for group in linkable_by_group.keys() %}<option value="{{ group }}">{{ group }}</option>{% endfor %}
+          </select>
+        </label>
+        <br><small>Tiêu chí liên kết (chọn nhiều bằng Ctrl/Cmd; bắt buộc nếu lý do là "tham chiếu văn bản khác", nếu không tiêu chí sẽ không được kiểm):</small>
+        <select name="link_refs" multiple size="8" style="width:100%" class="link-refs">
+          {% for group, items in linkable_by_group.items() %}
+          <optgroup label="{{ group }}" data-group="{{ group }}">
+            {% for it in items %}
+            {% set ref = it.rubric_hash ~ '|' ~ it.id ~ '|' ~ (it.sub or '') %}
+            {% set is_selected = c.linked_criteria|selectattr('id', 'equalto', it.id)|selectattr('rubric_hash', 'equalto', it.rubric_hash)|list %}
+            <option value="{{ ref }}" data-rubric="{{ it.rubric_hash }}" data-group="{{ group }}" {% if is_selected %}selected{% endif %}>{{ it.rubric_name }} — {{ it.id }}{% if it.sub %}/{{ it.sub }}{% endif %}: {{ it.quote[:70] }}</option>
+            {% endfor %}
+          </optgroup>
+          {% endfor %}
+        </select>
+      </div>
+      <button type="submit">Gán lý do{% if c.kind != 'không kiểm được' %} (đổi loại sang "không kiểm được"){% endif %}</button>
+      <span class="link-count">đã chọn {{ c.linked_criteria|length }} tiêu chí</span>
+      <small class="note">(chọn &gt; {{ link_confirm_threshold }} tiêu chí hoặc có tiêu chí loại nội dung SEM-* sẽ phải xác nhận)</small>
+    </form>
+    {% endif %}
+    {% if not saved %}
+    <form method="post" action="{{ url_for('rubric_decide', job_id=job_id) }}" style="display:inline">
+      <input type="hidden" name="criterion_key" value="{{ c.criterion_key }}">
+      <input type="hidden" name="reviewer" value="{{ request.form.get('reviewer','') }}">
+      <select name="severity"><option value="nặng">nặng</option><option value="bắt buộc" selected>bắt buộc</option><option value="khuyến nghị / lệch nhẹ">khuyến nghị / lệch nhẹ</option></select>
+      <button name="do" value="accept">Chấp nhận</button>
+      <button name="do" value="edit">Sửa (dùng mức độ đã chọn)</button>
+      <button name="do" value="delete">Xóa</button>
+    </form>
+    {% endif %}
+  </div>
+  {% endfor %}
+
+  {% if extract_result.rejected_not_grounded %}
+  <details><summary>Bị loại vì không có trong văn bản ({{ extract_result.rejected_not_grounded|length }})</summary>
+    {% for r in extract_result.rejected_not_grounded %}<div class="crit">“{{ r.quote }}” — {{ r.reason }}</div>{% endfor %}
+  </details>
+  {% endif %}
+  {% if extract_result.rejected_bad_params %}
+  <details><summary>Tham số bị loại ({{ extract_result.rejected_bad_params|length }})</summary>
+    {% for r in extract_result.rejected_bad_params %}<div class="crit">{{ r.function }}.{{ r.param }} — {{ r.reason }}</div>{% endfor %}
+  </details>
+  {% endif %}
+
+  {% if filtered_out_units %}
+  <details><summary>Các câu hệ thống cho là không mang yêu cầu ({{ filtered_out_units|length }}) — xem/thêm lại</summary>
+    {% for u in filtered_out_units %}
+    <div class="crit">“{{ u.text }}” <em>(trang {{ u.page }}, đơn vị #{{ u.n }})</em>
+      {% if not saved %}
+      <form method="post" action="{{ url_for('rubric_reclassify_unit', job_id=job_id) }}" style="display:inline">
+        <input type="hidden" name="unit_n" value="{{ u.n }}">
+        <input type="hidden" name="reviewer" value="{{ request.form.get('reviewer','') }}">
+        <button type="submit">Thêm lại</button>
+      </form>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </details>
+  {% endif %}
+
+  {% if guidance_units %}
+  <details><summary>Đơn vị hướng dẫn/bối cảnh ({{ guidance_units|length }}) — không duyệt từng dòng, chỉ dùng làm ngữ cảnh</summary>
+    {% for u in guidance_units %}<div class="crit">“{{ u.text }}” <em>({{ u.page }})</em></div>{% endfor %}
+  </details>
+  {% endif %}
+
+  <h2>Câu hỏi nội dung (chỉ trích và hiển thị, chưa chấm)</h2>
+  {% for q in extract_result.content_questions %}
+    <div class="crit">{{ q.question }} <em>(trang {{ q.page }}, {{ q.status }})</em><div>“{{ q.quote }}”</div></div>
+  {% endfor %}
+
+  <h2>Tiêu chí đã chấp nhận/sửa ({{ approved|length }}) + đã thêm tay ({{ added|length }})</h2>
+  {% for c in approved + added %}<div class="crit">“{{ c.quote }}” — {{ c.kind }} {{ c.function or '' }}</div>{% endfor %}
+
+  {% if not saved %}
+  <h2>Thêm tiêu chí bị máy bỏ sót</h2>
+  <form method="post" action="{{ url_for('rubric_decide', job_id=job_id) }}">
+    <input type="hidden" name="do" value="add">
+    <input name="reviewer" placeholder="Người duyệt" required><br>
+    <input name="quote" placeholder="Câu nguyên văn trong rubric" size="60" required><br>
+    <input name="manual_id" placeholder="Mã tự đặt (vd CUSTOM-01)"><br>
+    <select name="severity"><option value="nặng">nặng</option><option value="bắt buộc" selected>bắt buộc</option><option value="khuyến nghị / lệch nhẹ">khuyến nghị / lệch nhẹ</option></select><br>
+    <button type="submit">Thêm (dạng "không kiểm được" — hệ thống chưa có phép kiểm cho tiêu chí thêm tay)</button>
+  </form>
+
+  <h2>Lưu rubric</h2>
+  <form method="post" action="{{ url_for('rubric_save', job_id=job_id) }}">
+    <input name="reviewer" placeholder="Người duyệt" required>
+    <button class="btn-primary" type="submit">Duyệt xong — Lưu rubric</button>
+  </form>
+  {% endif %}
+</div>
+<script>
+// Loc o "Tieu chi lien ket" theo rubric dang chon + nhom. Khong JS thi van hien du, form van gui duoc.
+document.querySelectorAll('form.set-reason-form').forEach(function (f) {
+  var rub = f.querySelector('select.link-rubric'), grp = f.querySelector('select.link-group'), refs = f.querySelector('select.link-refs');
+  if (!rub || !grp || !refs) return;
+  function apply() {
+    refs.querySelectorAll('option').forEach(function (o) {
+      var show = (!rub.value || o.dataset.rubric === rub.value) && (!grp.value || o.dataset.group === grp.value);
+      o.hidden = !show && !o.selected;
+    });
+    refs.querySelectorAll('optgroup').forEach(function (g) {
+      g.hidden = !Array.prototype.some.call(g.children, function (o) { return !o.hidden; });
+    });
+  }
+  rub.addEventListener('change', apply); grp.addEventListener('change', apply); apply();
+
+  // "da chon N tieu chi" canh nut + hop xac nhan liet ke cac nhom khi N > nguong hoac co tieu chi noi dung (SEM-*).
+  // Server kiem lai dung dieu kien nay (thieu confirm_links=yes -> tu choi, khong ghi gi).
+  var count = f.querySelector('.link-count'), confirmInput = f.querySelector('input.confirm-links');
+  var reasonSel = f.querySelector('select[name="reason"]');
+  var threshold = parseInt(f.dataset.confirmThreshold, 10), contentGroup = f.dataset.contentGroup;
+  function selected() { return Array.prototype.filter.call(refs.options, function (o) { return o.selected; }); }
+  function updateCount() { count.textContent = 'đã chọn ' + selected().length + ' tiêu chí'; }
+  refs.addEventListener('change', updateCount); updateCount();
+  f.addEventListener('submit', function (ev) {
+    confirmInput.value = '';
+    if (!reasonSel || reasonSel.value !== 'tham chiếu văn bản khác') return;
+    var sel = selected(), groups = {}, hasContent = false;
+    sel.forEach(function (o) {
+      groups[o.dataset.group] = (groups[o.dataset.group] || 0) + 1;
+      if (o.dataset.group === contentGroup) hasContent = true;
+    });
+    if (sel.length <= threshold && !hasContent) return;
+    var lines = Object.keys(groups).map(function (g) { return '  - ' + g + ': ' + groups[g]; }).join('\n');
+    var why = [];
+    if (sel.length > threshold) why.push('nhiều hơn ' + threshold + ' tiêu chí');
+    if (hasContent) why.push('có tiêu chí loại nội dung (SEM-*)');
+    var msg = 'Sắp ghi ' + sel.length + ' tiêu chí liên kết (' + why.join(' và ') + ').\nCác nhóm đã chọn:\n' + lines +
+              '\n\nĐúng ý thì bấm OK để ghi, Cancel để chọn lại.';
+    if (window.confirm(msg)) { confirmInput.value = 'yes'; } else { ev.preventDefault(); }
+  });
+});
+</script>
+</body></html>

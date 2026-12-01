@@ -1,0 +1,206 @@
+{% extends "_unified_base.html" %}
+{% block title %}{{ ui('kq.tieu_de_trang', tep=st.files.pdf) }}{% endblock %}
+{% block body_class %}{% if res.citations %} class="result-v3"{% endif %}{% endblock %}
+{% macro delete_form(label) %}<form method="post" action="{{ url_for('unified_delete', job_id=job_id) }}" id="delete-form">
+  <button type="submit" id="delete-btn">{{ label }}</button></form>{% endmacro %}
+{% macro badge(c) %}<span class="verdict {{ c.cls }}"><svg aria-hidden="true"><use href="#{{ c.icon }}"/></svg>{{ c.label }}</span>{% endmacro %}
+
+{% block content %}
+{# empty page: no reference list / an unreadable essay — keeps the shared page frame #}
+<main class="empty-page" id="no-results">
+  <h1>{{ ui('rong.h1') }}</h1>
+  <p class="secondary">{{ ui('kq.tep', tep=st.files.pdf) }}</p>
+  {% for e in rv.errors %}<div class="notice error" data-step="{{ e.step }}"><strong>{{ e.title }}</strong><p>{{ e.hint }}</p>
+    <p class="secondary">{{ ui('loi.chi_tiet') }} {{ e.detail }}</p></div>{% endfor %}
+  <div class="actions"><a class="btn primary" href="{{ url_for('unified_index') }}">{{ ui('rong.tai_bai_khac') }}</a>
+    <form method="post" action="{{ url_for('unified_delete', job_id=job_id) }}" id="delete-form"><button type="submit" class="btn danger" id="delete-btn">{{ ui('cc.xoa') }}</button></form></div>
+  <p class="secondary" id="ttl-note">{{ ui('cc.nhac_ttl_khong_pdf', gio=ttl_hours) }} {{ ui('cc.luc_xoa', luc=expires) }}</p>
+</main>
+<dialog class="confirm" id="delete-dialog" aria-labelledby="delete-dialog-title">
+  <h2 id="delete-dialog-title">{{ ui('xoa.tieu_de') }}</h2>
+  <p>{{ ui('xoa.noi_dung') }}</p>
+  <div class="actions"><button type="button" class="btn danger" id="delete-confirm">{{ ui('xoa.xac_nhan') }}</button>
+    <button type="button" class="btn" id="delete-cancel">{{ ui('xoa.huy') }}</button></div>
+</dialog>
+{% endblock %}
+
+{% block body %}{% if not res.citations %}{{ super() }}{% else %}{% set ov = res.overview %}
+<header class="topbar">
+  <h1 class="sr">{{ ui('kq.tieu_de_trang', tep=st.files.pdf) }}</h1>
+  <button type="button" class="btn secondary back" id="back">{{ ui('v3.danh_sach') }}</button>
+  <span class="file" title="{{ st.files.pdf }}">{{ st.files.pdf }}</span>
+  <span class="to-review" id="to-review">{% if online %}{{ ui('v3.can_xem', n=rv.n_look, tong=rv.n_refs) }}{% else %}{{ ui('v3.chua_tra', tong=rv.n_refs) }}{% endif %}</span>
+  <span class="score{{ '' if online else ' not-looked-up' }}">{{ ui('kq.diem_nhan') }} <strong id="citation-score" data-checked="{{ 'true' if online else 'false' }}">{{ ov.citation_score if ov.citation_score is not none else '—' }}/100</strong></span>
+  <div class="right">
+    <nav aria-label="{{ ui('chung.chon_ngon_ngu') }}"><ul class="lang-switch">
+      <li><a href="{{ ui_lang_url('vi') }}" lang="vi" hreflang="vi" aria-current="{{ 'true' if ui_lang == 'vi' else 'false' }}">VI</a></li>
+      <li><a href="{{ ui_lang_url('en') }}" lang="en" hreflang="en" aria-current="{{ 'true' if ui_lang == 'en' else 'false' }}">EN</a></li></ul></nav>
+    {% if has_pdf %}<a class="btn primary" id="download-pdf" href="{{ url_for('unified_pdf', job_id=job_id) }}">{{ ui('cc.tai_pdf') }}</a>{% endif %}
+    <div class="menu" id="annotated">
+      <button type="button" id="menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="menu-list" aria-label="{{ ui('v3.them') }}">⋯</button>
+      <ul class="menu-list" id="menu-list" hidden>
+        <li><a id="download-json" href="{{ url_for('unified_json', job_id=job_id) }}">{{ ui('cc.tai_json') }}</a></li>
+        <li><button type="button" id="print-btn">{{ ui('cc.in') }}</button></li>
+        <li><a href="{{ url_for('unified_index') }}">{{ ui('chung.kiem_bai_khac') }}</a></li>
+        <li>{{ delete_form(ui('cc.xoa')) }}</li>
+        <li class="note">
+          {% if has_pdf %}<p class="highlight-count">{{ ui('cc.so_cho_to', tong=ann.annotations or 0, muc=ann.refs_annotated or 0, cau=ann.sentences_annotated or 0, ai=(ui('cc.so_cho_to_ai', n=ann.ai_annotated) if ann.ai_annotated else '')) }}{% if ann.refs_not_located or ann.sentences_not_located %} {{ ui('cc.chua_dinh_vi', muc=ann.refs_not_located or 0, cau=ann.sentences_not_located or 0) }}{% endif %}</p>
+          <p id="ttl-note">{{ ui('cc.nhac_ttl', gio=ttl_hours) }} {{ ui('cc.luc_xoa', luc=expires) }}</p>
+          {% else %}<p id="no-pdf">{{ ui('cc.khong_pdf') }}</p>
+          <p id="ttl-note">{{ ui('cc.nhac_ttl_khong_pdf', gio=ttl_hours) }} {{ ui('cc.luc_xoa', luc=expires) }}</p>{% endif %}
+          <p class="version-menu">citation-checker · {{ ui('chung.phien_ban') }} {{ app_version }}</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<div class="split" data-cite-mode="look">
+  <main class="essay" id="essay" aria-label="{{ ui('v3.bai_ten') }}" tabindex="-1">
+    {% if has_pdf %}<div id="essay-pages" data-pdf="{{ url_for('unified_pdf_view', job_id=job_id) }}" data-pdfjs="{{ url_for('static', filename='vendor/pdfjs/') }}"
+      data-page-label="{{ ui('v3.trang') }}" data-entry-label="{{ ui('v3.muc') }}" data-ai="{{ ui('v3.cho_to_ai') }}" data-cite="{{ ui('tb.cau_trich') }}">
+      <p class="message" id="essay-loading" data-error="{{ ui('v3.khong_mo_duoc_bai') }}">{{ ui('v3.dang_tai_bai') }}</p></div>
+    {% else %}<p class="message" id="no-essay">{{ ui('v3.khong_co_bai') }}</p>{% endif %}
+  </main>
+
+  <aside class="sources" id="refs" aria-label="{{ ui('v3.bang_ten') }}">
+    {% if not online %}<p class="sources-note" id="unchecked-note">{{ ui('kq.chua_tra_ghi_chu') }}</p>{% endif %}
+    {% for e in rv.errors %}<div class="sources-note" data-step="{{ e.step }}"><strong>{{ e.title }}</strong><p>{{ e.hint }}</p>
+      <p>{{ ui('loi.chi_tiet') }} {{ e.detail }}</p></div>{% endfor %}
+    <details class="about-score" id="overview"><summary>{{ ui('v3.ve_diem') }}</summary>
+      {% if rv.summary %}<p>{{ rv.summary }}</p>{% endif %}
+      <p>{{ ui('kq.diem_nhan') }} {{ ov.citation_score if ov.citation_score is not none else '—' }}/100: {{ ui('kq.diem_giai_thich') }}
+        {% if ov.in_body_rate is not none %}<span id="in-body-rate">{{ ui('kq.trich_trong_bai', pct=(ov.in_body_rate * 100)|round(0)|int) }}</span>{% endif %}</p>
+      <p>{{ ui('v3.so_tren_cho_to') }}</p>
+    </details>
+    {# 3F round 2: the citing sentences of matched citations — links only, no flags (in_text.display = "links_only") #}
+    {% if rv.n_sentences %}<fieldset class="cite-mode" id="cite-mode"><legend>{{ ui('tb.che_do') }}</legend>
+      <label><input type="radio" name="cite-mode" value="look" checked> {{ ui('tb.chi_can_xem') }}</label>
+      <label><input type="radio" name="cite-mode" value="all"> {{ ui('tb.moi_cau') }}</label></fieldset>{% endif %}
+
+    {% for g in rv.groups %}
+    <details class="group" data-group="{{ g.key }}"{% if g.open %} open{% endif %}>
+      <summary>{{ g.label }} <span class="count">{{ g['items']|length }}</span></summary>
+      <ul class="list">{% for c in g['items'] %}<li class="source" data-verdict="{{ c.cls }}">
+        <button type="button" class="row" id="row-{{ c.n }}" data-n="{{ c.n }}" aria-expanded="false" aria-controls="detail-{{ c.n }}">
+          <span class="num-badge {{ c.cls }}">{{ c.n }}</span>{{ badge(c) }}<span class="title">{{ c.short }}</span></button>
+        <div class="details" id="detail-{{ c.n }}" hidden>
+          <p class="reason">{{ c.reason }}</p>
+          {% if c.collation %}<div class="collation" aria-label="{{ c.collation.title }}">{% for r in c.collation.rows %}
+            <div class="field"><div class="field-label">{{ r.label }}<span class="{{ 'mismatch' if r.state == 'khac' else '' }}">{{ r.state_label }}</span></div>
+              <div class="field-values"><span>{{ ui('dc.trong_bai') }}</span><span class="value">{{ r.cited }}</span>
+                <span>{{ ui('dc.tim_thay') }}</span><span class="value{{ ' empty' if r.found_muted else '' }}">{{ r.found }}</span></div></div>{% endfor %}
+          </div>{% endif %}
+          {% if c.links %}<div class="check-links"><span>{{ ui('kq.kiem_o_dau') }}</span>{% for l in c.links %}
+            <a href="{{ l.href }}" target="_blank" rel="noopener noreferrer">{{ l.text }}<span class="sr"> {{ ui('chung.mo_tab_moi') }}</span></a>{% endfor %}</div>{% endif %}
+          {% if c.score is not none %}<details class="source-score"><summary>{{ ui('v3.diem_nguon', diem=c.score) }}</summary>
+            <dl>{% for p in c.score_parts %}<dt>{{ p.label }} ({{ ui('kq.trong_so', pct=p.weight) }})</dt>
+              <dd{% if not p.counted %} class="not-counted"{% endif %}>{% if p.counted %}{{ p.value }}/100{% else %}{{ ui('v3.khong_tinh') }}{% endif %}</dd>
+              {% if p.sentence %}<dd class="used-sentence">{{ ui('tb.cau_da_so') }} <q>{{ p.sentence }}</q></dd>{% endif %}{% endfor %}</dl>
+            {% if c.not_counted %}<p class="muted">{{ ui('v3.khong_tinh_ghi_chu', ds=c.not_counted|join(', ')) }}</p>{% endif %}</details>{% endif %}
+          {% if c.cites %}<div class="cites"><p class="cites-title">{{ ui('tb.trich_trong_bai', n=c.cites|length) }}</p>
+            {% if c.support_compared %}<p class="support-caption">{{ ui('ht.chu_thich') }}</p>{% endif %}
+            <ol class="cite-list" id="cites-{{ c.n }}">{% for x in c.cites %}{% set s = x.support %}<li class="cite-card{{ ' more' if not loop.first }}"{% if not loop.first %} hidden{% endif %}>
+              <div class="cc-part cc-essay"><span class="cc-label">{{ ui('ht.trong_bai') }}</span>
+              {% if x.located %}<button type="button" class="cite-link" data-sid="{{ x.sid }}" data-n="{{ c.n }}"><span class="cite-text">{{ x.sentence }}</span>
+                {% if x.page %}<span class="cite-page">{{ ui('tb.trang', trang=x.page) }}</span>{% endif %}<span class="sr"> {{ ui('tb.xem_cau') }}</span></button>
+              {% else %}<span class="cite-text">{{ x.sentence }}</span>{% if x.page %} <span class="cite-page">{{ ui('tb.trang', trang=x.page) }}</span>{% endif %}{% endif %}</div>
+              {% if s and s.compared and s.basis == 'title' %}
+              {# 1.2.0: against the title alone the content is not compared: the title, no score, no bar (the JSON keeps the score) #}
+              <div class="cc-part cc-source" data-basis="title"><span class="cc-label">{{ ui('ht.ten_bai') }}</span><span class="cc-span">{{ s.best_span }}</span></div>
+              <p class="cc-note cc-title-only">{{ ui('ht.ly_do.title_only') }}</p>
+              {% if s.record_may_differ %}<p class="cc-note">{{ ui('ht.ban_ghi_khac') }}</p>{% endif %}
+              {% elif s and s.compared %}
+              <div class="cc-part cc-source" data-basis="{{ s.basis }}"><span class="cc-label">{{ ui('ht.doan_scholar') if s.basis == 'snippet' else ui('ht.gan_nhat_tom_tat') }}</span>
+                <span class="cc-span">{{ s.best_span }}</span></div>
+              <div class="cc-part cc-score" data-level="{{ s.level or 'none' }}"><span class="cc-label">{{ ui('ht.muc', diem=s.score) }}{% if s.level %} · {{ ui('ht.muc.' ~ s.level) }}{% endif %}</span>
+                <span class="support-bar" role="img" aria-label="{{ ui('ht.muc', diem=s.score) }}"><span class="support-fill" style="width: {{ s.score }}%"></span></span>
+                {% if s.basis == 'abstract' and rv.support_ref %}<span class="cc-ref">{{ ui('ht.tham_chieu', ngau_nhien=rv.support_ref.swapped_median, that=rv.support_ref.true_median, so_bai=rv.support_ref.papers) }}</span>{% endif %}</div>
+              {% if s.basis == 'snippet' %}<p class="cc-note cc-snippet">{{ ui('ht.ghi_chu_scholar') }}</p>{% endif %}
+              {% if s.record_may_differ %}<p class="cc-note">{{ ui('ht.ban_ghi_khac') }}</p>{% endif %}
+              {% elif s %}<p class="cc-note cc-not-compared">{{ ui('ht.ly_do.' ~ s.reason_not_compared) }}</p>{% endif %}
+              {% if s and s.multi_source %}<p class="cc-note">{{ ui('ht.nhieu_nguon') }}</p>{% endif %}
+              {% if x.raw %}<span class="cite-raw">{{ ui('tb.ghep_van_ban') }}</span>{% endif %}</li>{% endfor %}</ol>
+            {% if c.cites|length > 1 %}<button type="button" class="link-btn cite-more" aria-expanded="false" aria-controls="cites-{{ c.n }}"
+              data-less="{{ ui('tb.thu_gon') }}">{{ ui('tb.them_cau', n=c.cites|length - 1) }}</button>{% endif %}</div>
+          {% elif c.sentence %}<blockquote class="citing-sentence">{{ c.sentence }}</blockquote>{% endif %}
+          <button type="button" class="btn secondary view-in-essay" data-view="{{ c.n }}">{{ ui('v3.xem_trong_bai') }}</button>
+        </div></li>{% endfor %}</ul>
+    </details>
+    {% endfor %}
+
+    {# 3F round 2: citations not matched to the list — neutral, hidden by default, never counted as errors #}
+    {% if rv.unmatched %}<div class="unmatched-switch"><label><input type="checkbox" id="show-unmatched" aria-controls="unmatched">
+      {{ ui('tb.hien_chua_ghep', n=rv.unmatched|length) }}</label></div>
+    <details class="group neutral" data-group="unmatched" id="unmatched" hidden>
+      <summary>{{ ui('tb.chua_ghep') }} <span class="count">{{ rv.unmatched|length }}</span></summary>
+      <p class="unmatched-note">{{ ui('tb.chua_ghep_giai_thich') }}</p>
+      <ul class="unmatched-list">{% for u in rv.unmatched %}<li><span class="u-item">{{ u.item }}</span>{% if u.page %} <span class="cite-page">{{ ui('tb.trang', trang=u.page) }}</span>{% endif %}
+        {% if u.sentence %}<span class="u-sentence">{{ u.sentence }}</span>{% endif %}</li>{% endfor %}</ul>
+    </details>{% endif %}
+
+    {% set ai = res.ai_comment %}
+    <details class="group" data-group="other">
+      <summary>{{ ui('v3.nhom.khac') if res.content.rubric_used else ui('v3.nhom.ai') }}{% if ai['items'] %} <span class="count">{{ ai['items']|length }}</span>{% endif %}</summary>
+      <div class="other-content">
+      {% if res.content.rubric_used %}{% set ct = rv.content %}
+      <section id="content"><h3>{{ ui('nd.tieu_de') }}</h3>
+        {% if ct.header %}<p><strong>{{ ct.header }}</strong><br><span class="muted">{{ ui('nd.nguon_cach_hieu', how=ct.how) }}</span></p>{% endif %}
+        {% if ct.status != 'done' %}<p class="bad">{{ ui('nd.khong_chay', msg=(ct.message or ct.status)) }}</p>{% endif %}
+        {% for r in ct.rows %}{% set x = r.evaluation %}
+        <div class="content-row" data-row-id="{{ r.row_id }}">
+          <div><strong class="rubric-text" lang="vi">{{ r.criterion.quote[:200] }}</strong> <span class="muted">{{ r.criterion.source }}</span></div>
+          {% if x.type == 'group' %}
+            {% if x.error %}<div class="muted">{{ x.error }}</div>{% else %}
+            <div><span class="ok">{{ ui('nd.dat', n=x.counts['đạt']) }}</span>, <span class="bad">{{ ui('nd.khong_dat', n=x.counts['không đạt']) }}</span>, {{ ui('nd.khong_kiem', n=x.counts['không kiểm được']) }}</div>
+            {% for i in x.issues %}<div class="bad">{{ i.clause_id }}{% if i.sub %}/{{ i.sub }}{% endif %}: {{ i.message }}</div>{% endfor %}
+            {% for cid, rs in (x.reference_only or [])|groupby('clause_id') %}<div class="muted reference-only" data-clause="{{ cid }}">{{ ui('nd.tham_khao', ma=cid) }} {{ ui('nd.tham_khao_ly_do.' ~ rs[0].reason) }}</div>{% endfor %}{% endif %}
+          {% elif x.type == 'unsupported' %}
+            <div class="muted">{{ ui('nd.khong_kiem_ly_do', ly_do=x.reason) }}{% if x.reason_detail %} (<span class="rubric-text" lang="vi">{{ x.reason_detail }}</span>){% endif %}</div>
+          {% else %}
+            <div class="muted">{{ ui('nd.chua_xac_minh', note=x.note) }}</div>
+            {% for q in x.questions %}<div><span class="rubric-text" lang="vi">{{ q.question }}</span>: {% if q.result == 'có bằng chứng' %}<strong>{{ ui('nd.co_doan', trang=q.page) }}</strong>
+                {% if q.excerpt %}<blockquote class="essay-text">{{ q.excerpt }}</blockquote>{% endif %}
+              {% elif q.result == 'không tìm thấy' %}<strong>{{ ui('nd.khong_doan') }}</strong>{% else %}<strong>{{ ui('nd.khong_kiem_duoc') }}</strong>{% if q.reason %} <span class="muted">({{ q.reason }})</span>{% endif %}{% endif %}
+            </div>{% endfor %}
+          {% endif %}
+        </div>{% endfor %}
+      </section>{% endif %}
+      <section id="ai-comment" data-status="{{ ai.status }}"><h3>{{ ui('ai.tieu_de') }}</h3>
+        {% if ai.status == 'off' %}<span class="pill pill-unverifiable">{{ ui('ai.tat') }}</span> <span class="muted">{{ ui('ai.tat_mo_ta') }}</span>
+        {% elif ai.status == 'skipped' %}<span class="pill pill-unverifiable">{{ ui('ai.bo_qua') }}</span> <span class="muted" id="ai-skip-reason">{{ ui('ai.ly_do_bo_qua', ly_do=(message_en(ai.note) if ui_lang == 'en' else ai.note)) }}</span>
+        {% else %}
+          {% if ai.replayed %}<p id="ai-replayed">{{ ui('ai.phat_lai', model=ai.model) }}</p>
+          {% else %}<p id="ai-sent">{{ ui('ai.da_gui', model=ai.model, luc=ai.sent_at|replace('T', ' ')) }}</p>{% endif %}
+          <p class="ai-warn" id="ai-disclaimer">{{ ui('ai.canh_bao') }}</p>
+          {% if ai.status == 'error' %}<p class="bad">{{ ui('ai.loi', ly_do=(message_en(ai.note) if ui_lang == 'en' else ai.note)) }}</p>
+          {% else %}
+            <p class="muted">{% if ai.usage and ai.usage.truncated %}{{ ui('ai.ghi_chu_cat', sent=ai.usage.sent_chars, total=ai.usage.total_chars) }} {% endif %}{{ ui('ai.ghi_chu') }}</p>
+            {% if ai['items'] %}<ol class="ai-items" id="ai-items">
+              {% for it in ai['items'] %}<li><details>
+                <summary><span class="ai-sent-text">{{ it.sentence }}</span> <span class="muted">({{ ui('ai.trang', trang=(it.page if it.page else '?')) }})</span>
+                  <span class="muted ai-reason"><br><strong>{{ ui('ai.ly_do') }}</strong> {{ (it.reason or it.reason_vi) if ui_lang == 'en' else (it.reason_vi or it.reason) }}</span>
+                  <span class="muted ai-more">{{ ui('ai.xem_ngu_canh') }}</span></summary>
+                <blockquote class="ai-context">{{ it.context_before }} <mark class="ai-mark">{{ it.sentence }}</mark> {{ it.context_after }}</blockquote>
+              </details></li>{% endfor %}
+            </ol>{% else %}<p class="muted">{{ ui('ai.khong_co') }}</p>{% endif %}
+          {% endif %}
+        {% endif %}
+      </section>
+      </div>
+    </details>
+  </aside>
+</div>
+
+<dialog class="confirm" id="delete-dialog" aria-labelledby="delete-dialog-title">
+  <h2 id="delete-dialog-title">{{ ui('xoa.tieu_de') }}</h2>
+  <p>{{ ui('xoa.noi_dung') }}</p>
+  <div class="actions"><button type="button" class="btn danger" id="delete-confirm">{{ ui('xoa.xac_nhan') }}</button>
+    <button type="button" class="btn" id="delete-cancel">{{ ui('xoa.huy') }}</button></div>
+</dialog>
+<script type="application/json" id="highlight-data">{{ rv.marks|tojson }}</script>
+{% endif %}{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='result.js') }}"></script>
+{% if res.citations and has_pdf %}<script type="module" src="{{ url_for('static', filename='result_pdf.mjs') }}"></script>{% endif %}
+{% endblock %}

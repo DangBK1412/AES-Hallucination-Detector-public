@@ -1,0 +1,6 @@
+# Only used for development / UI evaluation (3C), NOT needed to run the app.
+# Screenshots + UI tests (run with the Microsoft Edge or Chrome already on the machine: channel «msedge» / «chrome»)
+playwright==1.64.1
+# Font subsetting, woff2 export (eval/ui/build_fonts.py)
+fonttools==4.68.0
+brotli==1.2.1

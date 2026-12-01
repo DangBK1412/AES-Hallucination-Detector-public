@@ -1,0 +1,74 @@
+{% extends "_unified_base.html" %}
+{% block title %}{{ ui('nhap.tieu_de_trang') }}{% endblock %}
+{% block content %}
+<main class="upload-page">
+  <h1>{{ ui('nhap.h1') }}</h1>
+  <p class="lead">{{ ui('nhap.dan') }}</p>
+  <form method="post" action="{{ url_for('unified_run_job') }}" enctype="multipart/form-data" id="upload-form">
+    <label class="drop-zone" id="drop-zone">
+      <svg aria-hidden="true"><use href="#i-upload"/></svg>
+      <strong><span class="mouse">{{ ui('nhap.keo_tha') }}</span><span class="touch">{{ ui('nhap.cham_chon') }}</span></strong>
+      <span class="mouse">{{ ui('nhap.hoac_chon') }}</span>
+      <span class="secondary" id="file-hint">{{ ui('nhap.goi_y_tep') }}</span>
+      <span class="file-name" id="file-name" aria-live="polite"></span>
+      <input type="file" name="pdf" id="pdf-file" accept=".pdf,application/pdf" required aria-describedby="file-hint">
+    </label>
+    <p class="privacy-note" id="privacy-info"><strong>{{ ui('nhap.du_lieu_tieu_de') }}.</strong> {{ ui('nhap.du_lieu_1') }}
+      {{ ui('nhap.du_lieu_2') }} {{ ui('nhap.du_lieu_3', gio=ttl_hours) }}</p>
+    <details class="advanced" id="advanced">
+      <summary>{{ ui('nhap.nang_cao') }}</summary>
+      <div class="option">
+        <input type="checkbox" name="online_lookup" id="online-lookup" checked aria-describedby="online-lookup-desc">
+        <label for="online-lookup">{{ ui('nhap.tra_cuu') }}</label>
+        <p id="online-lookup-desc">{{ ui('nhap.tra_cuu_mo_ta') }}</p>
+        {% if not feat.google_scholar[0] %}<p class="secondary" id="scholar-off">{{ ui('nhap.scholar_tat') }}</p>{% endif %}
+      </div>
+      <div class="option">
+        <span aria-hidden="true"></span>
+        <label for="rubric-file">{{ ui('nhap.rubric') }}</label>
+        <p id="rubric-desc">{{ ui('nhap.rubric_mo_ta') }}</p>
+        <input class="file-extra" type="file" name="rubric" id="rubric-file" accept=".pdf,.xlsx,.docx" aria-describedby="rubric-desc">
+      </div>
+      {% if feat.ai_comment[0] %}
+      <div class="option">
+        <input type="checkbox" name="external_ai" id="external-ai" aria-describedby="ai-consent-text">
+        <label for="external-ai">{{ ui('nhap.ai') }}</label>
+        <p id="ai-consent-text">{{ ui('nhap.ai_mo_ta') }}</p>
+        <div class="consent" id="ai-consent-box" hidden>
+          <label><input type="checkbox" name="ai_consent" id="ai-consent"><span>{{ ui('nhap.ai_dong_y') }}</span></label>
+          <p class="secondary">{{ ui('nhap.ai_dong_y_goi_y') }}</p>
+        </div>
+      </div>
+      {% else %}
+      <div class="option">
+        <span aria-hidden="true"></span>
+        <span>{{ ui('nhap.ai') }}</span>
+        <p id="ai-off">{{ ui('nhap.ai_tat') }}</p>
+      </div>
+      {% endif %}
+    </details>
+    <button class="btn primary" type="submit">{{ ui('nhap.nut_kiem_tra') }}</button>
+  </form>
+  {% if lab_mode %}<p class="footer-links">{{ ui('nhap.che_do_phat_trien') }} <a href="{{ url_for('index') }}">/scan</a>,
+    <a href="{{ url_for('check_index') }}">/check</a>, <a href="{{ url_for('rubric_index') }}">/rubric</a></p>
+  {% else %}<p class="footer-links"><a href="{{ url_for('rubric_index') }}">{{ ui('nhap.lien_ket_rubric') }}</a></p>{% endif %}
+</main>
+{% endblock %}
+{% block scripts %}
+<script>
+// Selected filename + drag-and-drop (still a real <input type=file>, usable from the keyboard).
+// Turning on "Use AI…" -> shows the consent checkbox and makes it required (the server still checks both flags, not just this).
+(function () {
+  var inp = document.getElementById("pdf-file"), zone = document.getElementById("drop-zone"),
+      name = document.getElementById("file-name");
+  function show() { var f = inp.files && inp.files[0]; name.textContent = f ? f.name : ""; zone.classList.toggle("has-file", !!f); }
+  inp.addEventListener("change", show);
+  ["dragenter", "dragover"].forEach(function (ev) { zone.addEventListener(ev, function () { zone.classList.add("drag-over"); }); });
+  ["dragleave", "drop"].forEach(function (ev) { zone.addEventListener(ev, function () { zone.classList.remove("drag-over"); }); });
+  var t = document.getElementById("external-ai"), c = document.getElementById("ai-consent"),
+      box = document.getElementById("ai-consent-box"), adv = document.getElementById("advanced");
+  function sync() { c.required = t.checked; box.hidden = !t.checked; if (!t.checked) c.checked = false; if (t.checked) adv.open = true; }
+  if (t) { t.addEventListener("change", sync); sync(); }   // 1.0.0: the AI checkbox is absent when OPENAI_API_KEY is missing
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Strips Claude attribution lines from every commit message in this repo,
+# as a backstop in case the attribution setting in ~/.claude/settings.json
+# isn't honored. GNU sed only (this repo's dev environment is Git for
+# Windows / MSYS2, confirmed via `sed --version` -> GNU sed 4.9) -- if you
+# run this on macOS/BSD sed, change `sed -i` to `sed -i ''` below.
+#
+# NOTE: the "Generated with [Claude Code]" pattern is matched WITHOUT
+# anchoring on the leading 🤖 emoji on purpose -- when this hook is
+# spawned by git.exe on Windows (Git for Windows / MSYS2), a `^<emoji>`
+# anchored pattern silently fails to match that multi-byte UTF-8 character
+# at the very start of a sed regex, even though the identical command
+# works fine run directly / manually on identical bytes. Root cause not
+# fully isolated (env, sed binary, and LC_CTYPE all confirmed identical
+# between the two invocation contexts) -- matching on the trailing ASCII
+# text instead sidesteps it entirely and is more robust regardless.
+sed -i '/Generated with \[Claude Code\]/d' "$1"
+sed -i '/^Co-Authored-By: Claude/d' "$1"
+sed -i '/^Claude-Session:/d' "$1"

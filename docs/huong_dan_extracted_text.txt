@@ -1,0 +1,940 @@
+DANH MỤC HÌNH
+Hình 0.1 Các sinh viên đang làm việc ở phòng lab	5
+HÌNH 0.2 Giới thiệu chương trình thạc sĩ	8
+
+
+DANH MỤC BẢNG
+Bảng 0.1 Số liệu	11
+
+HƯỚNG DẪN TRÌNH BÀY
+KHÓA LUẬN, ĐỒ ÁN TỐT NGHIỆP
+(Ban hành kèm theo Quyết định số ……/2020/QĐ-TĐT, ngày ….tháng….năm 2020)
+	
+VỀ BỐ CỤC NỘI DUNG KHÓA LUẬN, ĐỒ ÁN TỐT NGHIỆP
+Số chương của mỗi Khóa luận tốt nghiệp, Đồ án tốt nghiệp (viết tắt là Khóa luận/Đồ án) tùy thuộc vào đặc tính, quy định của từng ngành/chuyên ngành và đề tài cụ thể; nhưng thông thường bao gồm những phần và chương sau đây:
+Mở đầu: trình bày lý do chọn đề tài, mục đích, đối tượng và phạm vi nghiên cứu, ý nghĩa khoa học và thực tiễn của đề tài; cơ sở khoa học của việc chọn đề tài...;
+Tổng quan: phân tích, đánh giá các công trình nghiên cứu đã có của tác giả, các tác giả khác trong và ngoài nước liên quan mật thiết đến đề tài; nêu những vấn đề còn tồn tại; chỉ ra những vấn đề mà đề tài cần tập trung nghiên cứu, giải quyết;
+Những nghiên cứu thực nghiệm hoặc lý thuyết: trình bày các cơ sở lý thuyết, lý luận, giả thuyết khoa học và phương pháp nghiên cứu sẽ sử dụng trong Khóa luận/Đồ án;
+Trình bày, đánh giá, bàn luận các kết quả: mô tả ngắn gọn công việc nghiên cứu khoa học đã tiến hành, các số liệu nghiên cứu khoa học hoặc số liệu thực nghiệm. Phần bàn luận phải căn cứ vào các dữ liệu khoa học thu được trong quá trình nghiên cứu của đề tài hoặc đối chiếu với kết quả nghiên cứu của các tác giả khác thông qua các tài liệu tham khảo;
+Kết luận: trình bày những kết quả mới của Khóa luận/Đồ án một cách ngắn gọn không có lời bàn và bình luận thêm;
+Kiến nghị những nghiên cứu tiếp theo (nếu có);
+Danh mục các công trình công bố của tác giả: liệt kê các bài báo, công trình đã công bố của tác giả có liên quan đến nội dung của đề tài (sắp theo trình tự thời gian công bố) (nếu có);
+Danh mục tài liệu tham khảo: chỉ bao gồm văn bản quy phạm pháp luật và các tài liệu (sách chuyên khảo, tham khảo, tài liệu trên mạng, giáo trình, tài liệu hội thảo, hội nghị, bài báo...) được trích dẫn, sử dụng và đề cập tới để sử dụng trong Khóa luận/Đồ án;
+Phụ lục (nếu có).
+VỀ CÁCH TRÌNH BÀY KHÓA LUẬN, ĐỒ ÁN TỐT NGHIỆP
+Soạn thảo văn bản
+Sử dụng kiểu chữ Times New Roman (Unicode) cỡ 13 của hệ soạn thảo Winword; mật độ chữ bình thường; không được nén hoặc kéo dãn khoảng cách giữa các chữ; dãn dòng đặt ở chế độ 1.5 lines; lề trên 3.5 cm; lề dưới 3cm; lề trái 3.5 cm; lề phải 2cm. Số trang được đánh ở giữa, phía trên đầu mỗi trang giấy. Dòng đầu tiên mỗi đoạn văn cách lề trái 1 tab. Nếu có bảng, biểu, hình vẽ trình bày theo chiều ngang khổ giấy thì đầu bảng là lề trái của trang, nhưng nên hạn chế trình bày theo cách này.
+Ngoại trừ các Đồ án tốt nghiệp có tính đặc thù được quy định ở mục 5, các Khóa luận/Đồ án được in trên một mặt giấy trắng, theo chiều đứng (portrait), khổ A4 (210 x 297mm). Nội dung trình bày đối với Khóa luận/Đồ án tối thiểu là 30 trang và không quá 80 trang (không bao gồm các trang bìa, bảng biểu, từ viết tắt, mục lục, tài liệu tham khảo, phụ lục).
+Tiểu mục
+Tiểu mục chỉ nên trình bày tối đa 3 cấp độ. Các tiểu mục được trình bày bằng số và nhóm chữ số, với số thứ nhất chỉ số chương (Thí dụ: 4.1.2.1 chỉ tiểu mục 1, nhóm tiểu mục 2, mục 1, Chương 4). Tại mỗi nhóm tiểu mục phải có ít nhất 02 tiểu mục, nghĩa là không thể có tiểu mục 2.1.1 mà không có tiểu mục 2.1.2 tiếp theo.
+Thí dụ: Chương 4
+4.1. Mục 1
+4.1.1. Nhóm tiểu mục 1
+4.1.1.1. Tiểu mục 1
+4.1.1.2. Tiểu mục 2
+4.1.2. Nhóm tiểu mục 2
+4.1.3. Nhóm tiểu mục 3
+            2.2. Mục 2
+Bảng biểu, hình vẽ, phương trình
+Việc đánh số các bảng biểu, hình vẽ, phương trình phải gắn với số chương và được đánh số theo thứ tự xuất hiện của Bảng biểu, hình vẽ, phương trình trong nội dung.
+Ví dụ: Hình 3.1, Hình 3.2, Hình 3.3 tương ứng là hình thứ 1, 2, 3 trong Chương 3;                 Phương trình (2.1), Phương trình (2.2) có nghĩa là phương trình thứ 1, 2 trong Chương 2.
+	Mọi bảng biểu, hình vẽ lấy từ các nguồn khác phải được trích dẫn đầy đủ (theo hướng dẫn mục 2.5). Nguồn được trích dẫn phải được liệt kê chính xác trong Danh mục tài liệu tham khảo. Đầu đề của bảng, biểu ghi phía trên bảng, biểu; đầu đề của hình vẽ ghi phía dưới hình. Đầu đề phải ngắn gọn, dễ hiểu mà không cần tham chiếu đến nội dung. Bất cứ ký hiệu, viết tắt hay đơn vị đều phải được định nghĩa. Thông thường những bảng ngắn và đồ thị nhỏ phải đi liền với phần nội dung đề cập tới các bảng và đồ thị này ở lần thứ nhất. Các bảng dài có thể để ở những trang riêng nhưng cũng phải tiếp ngay theo phần nội dung đề cập tới bảng này ở lần đầu tiên. Khi đề cập đến các bảng biểu và hình vẽ phải nêu rõ số của hình và bảng biểu đó, ví dụ “… được nêu trong Bảng 4.1” hoặc “xem Hình 3.4”.
+
+Hình 0.1 Các sinh viên đang làm việc ở phòng lab
+
+Các bảng rộng vẫn nên trình bày theo chiều đứng dài 297 mm của trang giấy, chiều rộng của trang giấy có thể hơn 210 mm. Chú ý gấp trang giấy như gấp hình vẽ để giữ nguyên tờ giấy. Cách làm này cũng giúp để tránh bị đóng vào gáy của phần mép gấp bên trong hoặc xén rời mất phần mép gấp bên ngoài. Tuy nhiên nên hạn chế sử dụng các bảng quá rộng này.
+Đối với những trang giấy có chiều đứng lớn hơn 297 mm (bản đồ, bản vẽ...) có thể để trong một phong bì cứng đính bên trong bìa sau Khóa luận/Đồ án hoặc trong ống nhựa chuyên dụng để đựng bản vẽ.
+Các hình vẽ phải được vẽ sạch sẽ có thể sao chụp lại nhưng phải giữ nguyên tỷ lệ giữa 2 kích thước giống như hình ảnh gốc. Khi sao chụp hình ảnh có bản quyền, cần ghi rõ nguồn phía dưới chú thích ảnh; có đánh số và ghi đầy đủ đầu đề; cỡ chữ phải bằng cỡ chữ sử dụng trong văn bản Khóa luận/Đồ án. Khi đề cập đến các bảng biểu và hình vẽ phải nêu rõ số của hình và bảng biểu đó, ví dụ “… được nêu trong Bảng 4.1” hoặc “xem Hình 3.4”.
+Việc trình bày phương trình toán học trên một dòng đơn hoặc dòng kép là tùy ý, tuy nhiên phải thống nhất trong toàn Khóa luận/Đồ án. Khi có ký hiệu mới xuất hiện lần đầu tiên thì phải có giải thích và đơn vị tính đi kèm ngay trong phương trình có ký hiệu đó. Nếu cần thiết, danh mục của tất cả các ký hiệu, chữ viết tắt và nghĩa của chúng cần được liệt kê và để ở phần đầu của Khóa luận/Đồ án. Tất cả các phương trình cần được đánh số và để trong ngoặc đơn đặt bên phía lề phải. Nếu một nhóm phương trình mang cùng một số thì những số này cũng được để trong ngoặc, hoặc mỗi phương trình trong nhóm phương trình (5.1) có thể được đánh số là (5.1.1), (5.1.2).
+Viết tắt
+Không lạm dụng việc viết tắt. Chỉ viết tắt những từ, cụm từ hoặc thuật ngữ được sử dụng nhiều lần trong Khóa luận/Đồ án. Không viết tắt những cụm từ dài, những mệnh đề hoặc những cụm từ ít xuất hiện. Nếu cần viết tắt những từ, thuật ngữ, tên các cơ quan, tổ chức... thì được viết tắt sau lần viết thứ nhất có kèm theo chữ viết tắt trong ngoặc đơn. Nếu có quá nhiều chữ viết tắt thì phải có bảng danh mục các chữ viết tắt (xếp theo thứ tự A, B, C) ở phần đầu Khóa luận/Đồ án.
+Tài liệu tham khảo và cách trích dẫn
+Ý kiến, khái niệm, phân tích, phát biểu, diễn đạt... có ý nghĩa, mang tính chất gợi ý không phải của riêng tác giả và các tham khảo khác được sử dụng trong Khóa luận/Đồ án (bao gồm cả các công bố trước đó của chính tác giả) phải được trích dẫn và chỉ rõ nguồn trong Danh mục tài liệu tham khảo của Khóa luận/Đồ án. Nếu sử dụng tài liệu của người khác và của đồng tác giả (bảng biểu, hình vẽ, công thức, đồ thị, phương trình, ý tưởng...) mà không trích dẫn tác giả và nguồn tài liệu thì Khóa luận/Đồ án không được duyệt để bảo vệ.
+Không trích dẫn những kiến thức phổ biến, mọi người đều biết tránh làm nặng nề phần tham khảo trích dẫn.
+Nếu tác giả không có điều kiện tiếp cận được một tài liệu gốc mà phải trích dẫn thông qua một tài liệu khác của một tác giả khác, thì phải nêu rõ cách trích dẫn (lưu ý phải ghi đúng nguyên văn từ chính tài liệu tham khảo và hạn chế tối đa hình thức này). Nếu cần trích dẫn dài hơn thì phải tách phần này thành một đoạn riêng khỏi phần nội dung đang trình bày, in nghiêng, với lề trái lùi vào thêm 2 cm. Khi mở đầu và kết thúc đoạn trích này không phải sử dụng dấu ngoặc kép. 
+Việc trích dẫn các tài liệu ở Danh mục tài liệu tham khảo thường được đặt trong ngoặc đơn gồm tác giả và năm xuất bản, ví dụ: (Smith, 2010). Đối với phần trích dẫn từ nhiều tài liệu khác nhau, tài liệu được đặt trong cùng ngoặc đơn và cách nhau dấu chấm phẩy, theo thứ tự năm xuất bản, ví dụ: (Richards, 1997; Duddle, 2009; Simon, Smith & West, 2009)
+Một số ví dụ cách trích dẫn tài liệu tham khảo:
+Với tài liệu tham khảo có 1 tác giả, cách trình bày là Họ (Năm xuất bản). Ví dụ: “ Tran (2016) cho thấy trong những năm gần đây sự tiến bộ vượt bậc của khoa học kỹ thuật đã định hình lại phương thức vận hành của các doanh nghiệp”. Hoặc: “Trong những năm gần đây sự tiến bộ vượt bậc của khoa học kỹ thuật đã định hình lại phương thức vận hành của các doanh nghiệp (Tran, 2016).” 
+Với tài liệu tham khảo có 2 tác giả, cách trình bày là Họ tác giả 1 và Họ tác giả 2 (Năm xuất bản). Ví dụ: “ Zhang và Hanks (2018) cho biết chủ nghĩa thế giới thể hiện mức độ của sự sẵn sàng tham gia vào các nền văn hóa khác, tiếp thu và chấp nhận sự khác biệt, và thể hiện những năng lực cá nhân đối với các nền văn hóa khác.” Hoặc: “Chủ nghĩa thế giới thể hiện mức độ của sự sẵn sàng tham gia vào các nền văn hóa khác, tiếp thu và chấp nhận sự khác biệt, và thể hiện những năng lực cá nhân đối với các nền văn hóa khác (Zhang và Hanks, 2018).” 
+
+HÌNH 0.2 Giới thiệu chương trình thạc sĩ
+Với TLTK có 3 tác giả trở lên, cách trình bày là Họ tác giả 1 và cộng sự (Năm xuất bản). Ví dụ: “ Tran và cộng sự (2019) cũng nêu bật tính chiến lược của ĐGTT trong việc thúc đẩy tích cực mối quan hệ giữa hài lòng và ý định tiếp tục của khách hàng.” Hoặc: “Tính chiến lược của ĐGTT thúc đẩy tích cực mối quan hệ giữa hài lòng và ý định tiếp tục của khách hàng (Tran và cộng sự, 2019)”
+Cách trình bày Danh mục tài liệu tham khảo
+Danh mục tài liệu tham khảo được chia thành các mục sau:
+Văn bản quy phạm pháp luật (nếu có);
+Tài liệu tham khảo (trích dẫn theo kiểu APA (American Psychological Association)).
+2.6.1. Trình bày Văn bản quy phạm pháp luật
+Tại đây chỉ liệt kê các văn bản thuộc hệ thống văn bản quy phạm pháp luật theo
+quy định tại Luật Ban hành văn bản quy phạm pháp luật hiện hành. Không liệt kê các văn bản không phải là văn bản quy phạm pháp luật như thông báo, công văn của các cơ quan nhà nước.
+Văn bản quy phạm pháp luật được liệt kê theo trật tự như quy định về hệ thống văn bản quy phạm pháp luật tại Luật Ban hành văn bản quy phạm pháp luật hiện hành.
+Tên văn bản quy phạm pháp luật phải được ghi đúng, đầy đủ và theo trật tự như sau:
+Đối với đạo luật/bộ luật:
+Tên đạo luật/bộ luật – (số hiệu đạo luật/bộ luật) – ngày ban hành.
+Ví dụ: Luật Doanh nghiệp (Luật số 68/2014/QH13) ngày 26/12/2014.
+Đối với văn bản quy phạm pháp luật dưới luật:
+Loại văn bản – số hiệu văn bản – cơ quan ban hành – ngày ban hành – tiêu đề văn bản.
+Ví dụ: Nghị định số 23/2015/NĐ-CP của Chính phủ ngày 16/02/2015 về cấp bản sao từ sổ gốc, chứng thực bản sao từ bản chính, chứng thực chữ ký, chứng thực hợp đồng và giao dịch.
+2.6.2. Trình bày Tài liệu tham khảo
+Tài liệu tham khảo được trích dẫn theo kiểu APA (American Psychological Association) sử dụng từ phiên bản thứ 6 trở đi. Những hướng dẫn dưới đây được biên soạn dựa trên quy định quốc tế, một số điều chỉnh nhất định để phù hợp với đặc thù và ngôn ngữ của Việt Nam. Trường hợp tác giả trích dẫn những tài liệu không thuộc thể loại trong hướng dẫn này có thể tham khảo các hướng dẫn quốc tế chính thống về trích dẫn theo kiểu APA từ phiên bản thứ 6 trở đi.
+Tài liệu tham khảo được xếp riêng theo từng ngôn ngữ (Việt, Anh, Pháp, Đức, Nga, Trung, Nhật…); hoặc chia thành hai phần: Tiếng Việt, Tiếng nước ngoài. Nếu tác giả là người Việt nhưng tài liệu viết bằng tiếng nước ngoài, thì liệt kê tài liệu trong khối tiếng nước ngoài. Tên các tài liệu bằng tiếng nước ngoài phải giữ nguyên văn, không phiên âm, không dịch.
+Tài liệu tham khảo xếp theo thứ tự ABC họ tên tác giả:
+Sắp xếp theo thứ tự ABC họ của tác giả.
+Tài liệu không có tên tác giả, thì xếp theo thứ tự ABC theo chữ đầu của tên cơ quan chịu trách nhiệm ban hành báo cáo hay ấn phẩm, ví dụ: Tổng cục thống kê xếp vào vần T, Bộ giáo dục và đào tạo xếp vào vần B,…
+Cách viết tài liệu tham khảo:
+Tài liệu tham khảo là sách phải ghi đầy đủ các thông tin sau:
+Tác giả A, Tác giả B. (Năm xuất bản). Tên sách. Nơi xuất bản: Nhà xuất bản.
+Tên các tác giả hoặc cơ quan ban hành (dấu phẩy ngăn cách, dấu chấm kết thúc);
+Năm xuất bản (đặt trong dấu ngoặc đơn, dấu chấm sau ngoặc đơn);
+Tên sách (in nghiêng, dấu chấm cuối tên);
+Nơi xuất bản: Nhà xuất bản (dấu chấm kết thúc tài liệu tham khảo).
+Ví dụ: Smith, R. (2010). Rethinking teacher education: Teacher education in the knowledge age. Sydney, Australia: AACLM Press.
+Tài liệu tham khảo là bài báo đăng trên tạp chí khoa học phải ghi đầy đủ các thông tin sau:
+Tác giả A, Tác giả B. (Năm công bố). Tên bài báo. Tên tạp chí, Volume (Số tạp chí), số trang bắt đầu – số trang kết thúc. DOI: (nếu có)
+Tên các tác giả (dấu phẩy ngăn cách, dấu chấm kết thúc);
+Năm công bố (đặt trong dấu ngoặc đơn, dấu chấm sau ngoặc đơn);
+Tên bài báo (in thường, dấu chấm cuối tên bài báo);
+Tên tạp chí, Volume (in nghiêng, dấu phẩy ngăn cách); 
+Số tạp chí (đặt trong dấu ngoặc đơn, dấu phẩy sau ngoặc đơn);
+Số trang được tham khảo (dấu chấm kết thúc);
+DOI (nếu có).
+Ví dụ: Dempsey, I. (2012). The use of individual education programs for children in Australian Schools. Australasian Journal of Special Education, 36(1), 21-31. DOI: 10.1017/jse.2012.5
+Tài liệu tham khảo là một chương trong một quyển sách phải ghi đầy đủ các thông tin sau:      
+Bảng 0.1 Số liệu
+Tác giả chương sách A, Tác giả chương sách B. (Năm xuất bản). Tên chương tham khảo. In Biên tập viên (Ed(s).), Tên sách (số trang bắt đầu – số trang kết thúc). Nơi xuất bản: Nhà xuất bản.
+Tên các tác giả của chương đó (dấu phẩy ngăn cách, dấu chấm kết thúc);
+Năm xuất bản (đặt trong dấu ngoặc đơn, dấu chấm sau ngoặc đơn);
+Tên chương được tham khảo (in thường, dấu chấm cuối tên);
+Biên tập viên (in thường, dấu phẩy kết thúc);
+Tên sách (in nghiêng);
+Số trang được tham khảo (đặt trong dấu ngoặc đơn, dấu chấm kết thúc);
+Nơi xuất bản: Nhà xuất bản (dấu chấm kết thúc tài liệu tham khảo).
+Ví dụ: Richards, K. C. (1997). Views on globalization. In H. L. Vivaldi (Ed.), Australia in a global world (pp. 29-43). Sydney, Australia: Century.
+Tài liệu tham khảo là báo cáo khoa học được đăng tải trên Kỷ yếu của Hội nghị khoa học phải ghi đầy đủ các thông tin sau:
+Tác giả A, Tác giả B. (Năm công bố). Tên bài báo cáo. In Biên tập viên (Ed(s).), Tên kỷ yếu hội nghị (số trang bắt đầu – số trang kết thúc). Nơi xuất bản: Nhà xuất bản.
+Tên các tác giả (dấu phẩy ngăn cách, dấu chấm kết thúc);
+Năm công bố (đặt trong dấu ngoặc đơn, dấu chấm sau ngoặc đơn);
+Tên bài báo cáo (in thường, dấu chấm kết thúc);
+Biên tập viên (in thường, dấu phẩy kết thúc);
+Tên kỷ yếu hội nghị (in nghiêng);
+Số trang được tham khảo (đặt trong dấu ngoặc đơn, dấu chấm kết thúc);
+Nơi xuất bản: Nhà xuất bản (dấu chấm kết thúc tài liệu tham khảo).
+Ví dụ: Scheinin, P. (2009). Using student assessment to improve teaching and educational policy. In M. O'Keefe, E. Webb, & K. Hoad (Eds.), Assessment and student learning: Collecting, interpreting and using data to inform teaching (pp. 12-14). Melbourne, Australia: Australian Council for Educational Research.
+Tài liệu tham khảo là Khóa luận/Đồ án, Khóa luận/Đồ án phải ghi đầy đủ các thông tin sau:
+	Tác giả. (Năm công bố). Tên Khóa luận/Đồ án/Khóa luận/Đồ án (Thể loại). Tên cơ sở đào tạo, Quốc gia.
+Tên tác giả (dấu phẩy ngăn cách, dấu chấm kết thúc);
+Năm hoàn thành (đặt trong dấu ngoặc đơn, dấu chấm sau ngoặc đơn);
+Tên Khóa luận/Đồ án/Khóa luận/Đồ án (in nghiêng);
+Thể loại (đặt trong dấu ngoặc đơn, dấu phẩy phía sau ngoặc đơn);
+Tên cơ sở đào tạo, Quốc gia (dấu phẩy ngăn cách, dấu chấm kết thúc tài liệu tham khảo).
+Ví dụ: Duddle, M. (2009). Intraprofessional relations in nursing: A case study (Unpublished doctoral thesis). University of Sydney, Australia.
+Tài liệu tham khảo có tác giả là các hiệp hội hoặc tổ chức phải ghi đầy đủ các thông tin sau:
+Tên hiệp hội hoặc tổ chức. (Năm xuất bản). Tên tài liệu. Nơi xuất bản: Nhà xuất bản.
+Tên hiệp hội hoặc tổ chức;
+Năm xuất bản (đặt trong dấu ngoặc đơn, dấu chấm sau ngoặc đơn);
+Tên tài liệu (in nghiêng, dấu chấm cuối tên tài liệu);
+Nơi xuất bản: Nhà xuất bản (dấu chấm kết thúc tài liệu tham khảo);
+Ví dụ: Department of Finance and Administration. (2006). Delivering Australian Government services: Managing multiple channels. Canberra, Australia: Author.
+Tài liệu tham khảo từ hệ thống internet phải ghi đầy đủ các thông tin sau:
+         Tác giả A, Tác giả B. (Năm tài liệu). Tên tài liệu. Thời gian truy cập, đường dẫn.
+Tên tác giả (dấu phẩy ngăn cách, dấu chấm kết thúc);
+Năm tài liệu (đặt dấu ngoặc đơn, dấu chấm sau ngoặc đơn);
+Tên tài liệu (in nghiêng, dấu chấm kết thúc);
+Tháng, năm nơi đã tiếp cận (dấy phẩy phía sau);
+Đường dẫn khi truy xuất. 
+Ví dụ: Simon, J., Smith, K., & West, T. (2009). Price incentives and consumer payment behaviour. Retrieved March 21, 2011, from the Reserve Bank of Australia website: http://www.rba.gov.au/ PublicationsAndResearch/RDP/RDP2009-04.html
+2.6.3. Ví dụ về cách trình bày Danh mục tài liệu tham khảo
+Văn bản quy phạm pháp luật 
+ Hiến pháp 2013.
+ Luật Doanh nghiệp (Luật số 68/2014/QH13) ngày 26/12/2014.
+Tài liệu tham khảo
+Tiếng Việt	
+Bộ nông nghiệp & PTNT (1996). Báo cáo tổng kết 5 năm (1992-1996) phát triển lúa lai. Hà Nội, Việt Nam.
+Hương, N. T. L., & Quân, T. T. (2017). Nhận thức của du khách về hình ảnh điểm đến du
+lịch Huế. Tạp chí Khoa học Đại học Huế: Kinh tế và Phát triển, 126(5D), 79–94.
+DOI: 10.26459/hueuni-jed.v126i5D.4555.
+Mỹ, L. V. (2007). Ngoại giao Cộng hòa Nhân dân Trung Hoa 30 năm cải cách mở cửa
+(1978-2008). Hà Nội, Việt Nam: Nxb Khoa học Xã hội.
+…
+Trí, N. C. (2011). Nâng cao năng lực cạnh tranh của các doanh nghiệp du lịch thành phố
+Hồ Chí Minh đến năm 2020 (Luận án Tiến sĩ kinh tế), Trường Đại học Kinh tế Tp.
+HCM, Việt Nam.
+Tử, D. (2015). Nuôi tôm thẻ chân trắng trải bạt nền đáy. Truy cập 21/7/2016, từ
+http://thuysanvietnam.com.vn/nuoi-tom-the-chan-trang-trai-bat-nen-day-article-6651.tsvn.
+Tiếng Anh
+Carr, W., & Kemmis, S. (1986). Becoming critical: Education knowledge and action research. London,United Kingdom: Falmer Press.
+Dempsey, I. (2012). The use of individual education programs for children in Australian Schools. Australasian Journal of Special Education, 36(1), 21-31. DOI: 10.1017/jse.2012.5
+Department of Finance and Administration. (2006). Delivering Australian Government services: Managing multiple channels. Canberra, Australia: Author.
+Scheinin, P. (2009). Using student assessment to improve teaching and educational policy. In M. O'Keefe, E. Webb, & K. Hoad (Eds.), Assessment and student learning: Collecting, interpreting and using data to inform teaching (pp. 12-14). Melbourne, Australia: Australian Council for Educational Research.
+…
+Simon, J., Smith, K., & West, T. (2009). Price incentives and consumer payment behaviour. Retrieved March 21, 2011, from the Reserve Bank of Australia website: http://www.rba.gov.au/ PublicationsAndResearch/RDP/RDP2009-04.html
+Smith, R. (2010). Rethinking teacher education: Teacher education in the knowledge age. Sydney, Australia: AACLM Press.
+Richards, K. C. (1997). Views on globalization. In H. L. Vivaldi (Ed.), Australia in a global world (pp. 29-43). Sydney, Australia: Century.
+
+
+ Phụ lục
+Phần này bao gồm những nội dung cần thiết nhằm minh họa hoặc hỗ trợ cho nội dung Khóa luận/Đồ án như số liệu, biểu mẫu, tranh ảnh,…; nếu sử dụng những câu trả lời cho một bảng câu hỏi thì bảng câu hỏi mẫu này phải được đưa vào phần Phụ lục ở dạng nguyên bản đã dùng để điều tra, thăm dò ý kiến (không được tóm tắt hoặc sửa đổi). Các tính toán mẫu trình bày tóm tắt trong các biểu mẫu cũng cần nêu trong Phụ lục của Khóa luận/Đồ án. Phụ lục không được dày hơn phần chính của Khóa luận/Đồ án.
+VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN
+Quyển Khóa luận/Đồ án bao gồm các phần như sau (ký hiệu E: phiên bản trình bày bằng tiếng Anh):
+Trang bìa chính: nội dung ghi theo Mẫu 1, Mẫu 1E.
+Trang bìa phụ: nội dung ghi theo Mẫu 2, Mẫu 2E.
+Trang Lời cảm ơn: viết ngắn gọn, thể hiện sự biết ơn của mình đối với những người đã giúp mình hoàn thành Khóa luận/Đồ án (có chữ ký tác giả) theo Mẫu 3, Mẫu 3E.
+Trang Lời cam đoan: nội dung ghi theo Mẫu 4-1, Mẫu 4-1E  và Mẫu 4-2, Mẫu 4-2E (có đủ chữ ký).
+Phiếu giao nhiệm vụ (các ngành Khoa Khoa học Ứng dụng, Khoa Kỹ thuật công trình, Khoa Dược, Khoa Điện – điện tử,…) có đầy đủ chữ ký của Giảng viên hướng dẫn và Trưởng bộ môn/Lãnh đạo Khoa;
+Tóm tắt/Abstract: trình bày tóm tắt vấn đề nghiên cứu, các hướng tiếp cận, cách giải quyết vấn đề và một số kết quả đạt được, những phát hiện cơ bản trong vòng 1-2 trang Mẫu 5 (viết bằng tiếng Anh và tiếng Việt).
+Mục lục: đưa đầy đủ tiêu đề chương, mục của nội dung Khóa luận/Đồ án bắt đầu từ Lời nói đầu đến Danh mục tài liệu tham khảo Mẫu 6, Mẫu 6E.
+Danh mục các hình vẽ (nếu có) Mẫu 7, Mẫu 7E.
+Danh mục các bảng biểu (nếu có) Mẫu 8, Mẫu 8E.
+Danh mục các ký hiệu, các chữ viết tắt (nếu có) Mẫu 9, Mẫu 9E.
+Nội dung Khóa luận/Đồ án: nội dung tối thiểu 40 trang đối với Khóa luận/Đồ  án, trừ quy định riêng của từng ngành đào tạo (không bao gồm phụ lục).
+Danh mục tài liệu tham khảo
+Phụ lục (nếu có).
+
+HƯỚNG DẪN ĐÓNG BÌA, GHI ĐĨA CD 
+Đóng bìa simili và in chữ nhũ vàng
+Bìa simili màu xanh dương đậm + chữ nhũ vàng.
+Gáy của quyển Khóa luận/Đồ án ghi họ và tên tác giả, niên khóa đào tạo và năm  hoàn thành quyển Khóa luận/Đồ án.
+Lưu ý: Khóa luận/Đồ án chỉ được đóng bìa simili khi đã chỉnh sửa theo đúng yêu cầu của Hội đồng đánh giá Khóa luận/Đồ án và có xác nhận thông qua của Hội đồng về việc cho phép sinh viên đóng quyển và nộp cho Thư viện trường.
+Nội dung Khóa luận/Đồ án trong Thư mực/Đĩa CD
+	Nội dung Khóa Luận/Đồ án (dạng file điện tử) của mỗi sinh viên được tập hợp thành một Thư mục đặt tên theo quy ước MSSV_Họ tên SV. Tùy theo thống nhất của Khoa, sinh viên sẽ nộp file Thư mục Khóa luận/Đồ án hoặc nộp Đĩa CD có chứa Thư mục Khóa luận/Đồ án. Các file điện tử trong Thư mục Khóa luận/Đồ án gồm các phần chi tiết sau:
+File Readme: giới thiệu về tác giả và các hướng dẫn cần thiết khi sử dụng Thư mục/CD.
+Thư mục Word: chứa các file định dạng .docx của Khóa luận/Đồ án (toàn văn của Khóa luận/Đồ án phải được tổng hợp thành một file chung). 
+Thư mục Pdf: chứa các file định dạng .pdf của Khóa luận/Đồ án (toàn văn của Khóa luận/Đồ án phải được tổng hợp thành một file chung).
+Thư mục Resource: các tài liệu tham khảo, các file bản vẽ, theo định dạng .pdf, .jpg, .png…; phần mềm sử dụng cho Khóa luận/Đồ án (nếu có); 
+Thư mục Source: các kết quả là chương trình, bản vẽ ... thực hiện Khóa luận/Đồ án.
+Lưu ý: 
+Trường hợp Khoa yêu cầu mỗi sinh viên nộp đĩa CD, thì Bìa đĩa gồm các thông tin: logo Trường - Đại học Tôn Đức Thắng – Khoa - Tên đề tài – Ngành – tên tác giả – Mã số sinh viên – Người hướng dẫn - năm tốt nghiệp (Mẫu 10), (Mẫu 10E). Tất cả đều trình bày bằng chữ in hoa (Capital Letter).
+Trường hợp Khoa yêu cầu sinh viên nộp file Thư mục Khóa luận/Đồ án cho Khoa, sau đó Khoa sẽ tập hợp các Khóa luận/Đồ án chép vào một đĩa CD để gửi cho Thư viện, thì bìa Đĩa CD gồm có thông tin: logo Trường - Đại học Tôn Đức Thắng – Khoa - năm tốt nghiệp.
+
+
+5. MỘT SỐ QUY ĐỊNH RIÊNG VỀ TRÌNH BÀY ĐỒ ÁN TỐT NGHIỆP 
+5.1. Quy định trình bày Đồ án tốt nghiệp Khoa Mỹ thuật công nghiệp
+ Cuốn Thuyết minh đồ án tốt nghiệp bao gồm các phần sau:
+1. Trang bìa chính: Nội dung phải theo quy định (Mẫu 11, Mẫu 11E).  Hình thức trình bày theo chuyên ngành quy định.
+2. Trang bìa phụ: Nội dung phải theo quy định (Mẫu 12, Mẫu 12E). Hình thức trình bày theo chuyên ngành quy định.
+3. Trang Lời cảm ơn (Mẫu 3, Mẫu 3E)
+4. Trang Lời cam đoan (Mẫu 4-1, Mẫu 4-2, Mẫu 4-1E, Mẫu 4-2E)
+5. Tóm tắt/Abstract 
+6. Mục lục: Đưa đầy đủ tiêu đề các phần, mục chính của nội dung cuốn Thuyết minh đồ án bắt đầu từ Phần giới thiệu đề tài đến Tài liệu tham khảo (Sinh viên tự lựa chọn hình thức thiết kế, tạo tính phù hợp với phong cách của cuốn Thuyết minh).
+7. Phần nội dung:  Được thiết lập trên các phần, cách viết và trình bày theo gợi ý sau.
+PHẦN 1: Đây là Phần tổng quan về thiết kế, giới thiệu đề tài, mục tiêu và đối tượng, phạm vi thiết kế của Đồ án.
+Ví dụ:
+PHẦN I: TỔNG  QUAN VỀ THIẾT KẾ BỘ NHẬN DIỆN THƯƠNG HIỆU...
+– Giới thiệu về đồ án
+Mục tiêu và đối tượng của đồ án
++ Mục tiêu
++ Đối tượng
+Phạm vi đồ án
+Phương pháp
+PHẦN  II: Đây là Phần giới thiệu các phương pháp nghiên cứu (hiện trạng công trình kiến trúc): phân tích yếu tố văn hóa, tâm lý, thị trường, đối thủ cạnh tranh, khách hàng, người tiêu dùng và những vấn đề tồn tại cần giải quyết.
+	Ví dụ: 
+PHẦN II: NGHIÊN CỨU KHẢO SÁT HIỆN TRẠNG THƯƠNG HIỆU ...
+Nghiên cứu bối cảnh văn hóa (phong cách thiết kế)
+Nghiên cứu bối cảnh thị trường (xu hướng thiết kế các hạng mục công trình)
+Phân tích đối thủ cạnh tranh 
+Phân tích khách hàng và người tiêu dùng (sử dụng công trình)
+PHẦN  III: Đây là Phần giới thiệu các phương án thiết kế: quá trình phát triển ý tưởng, phác thảo, xác định hình thức, kỹ thuật, chất liệu...
+Ví dụ: 
+PHẦN III: PHƯƠNG ÁN PHÁT TRIỂN Ý TƯỞNG THIẾT KẾ THƯƠNG HIỆU...
+Các phương án pháp triển ý tưởng thiết kế
+Các hình thức và nội dung sản phẩm thiết kế
+Các phương án xử lí chất liệu
+Các phương án xử lí kỹ thuật
+PHẦN IV: Đây là phần triển khai thiết kế sản phẩm (hạng mục) mà đối tượng và mục đích của đồ án đặt ra.
+Ví dụ:
+PHẦN IV: TRIỂN KHAI THIẾT KẾ 
+Hệ thống logo
+Hệ thống hình ảnh thương hiệu
+Ấn phẩm văn phòng
+Hệ thống bao bì
+Ứng dụng thương mại điện tử và công nghệ truyền thông
+PHẦN V: Đây là phần tác giả đề tài tiến hành khảo sát khách hàng, phỏng vấn chuyên gia trong lĩnh vực thiết kế, phỏng vấn các các doanh nghiệp liên quan.
+Ghi chú: Khảo sát khách hàng tối thiểu từ 100-200 người. Phỏng vấn chuyên gia từ 15-20 người. Phỏng vấn doanh nghiệp từ 10-12 công ty.
+Ví dụ:
+Phần V: PHÂN TÍCH DỮ LIỆU 
+Phân tích số liệu từ khảo sát khách hàng và phương án điều chỉnh đồ án thiết kế 
+Phân tích và thảo luận ý kiến đánh giá từ các chuyên gia và phương án điều chỉnh đồ án thiết kế 
+Phân tích và thảo luận ý kiến đánh giá từ doanh nghiệp và phương án điều chỉnh đồ án thiết kế 
+PHẦN VI: Đây là phần tác giả đề tài thể hiện sự biết ơn với người hướng dẫn Đồ án nêu lên thời gian thực hiện, thông tin về tác giả thực hiện đồ án, chí phí thực hiện cho đồ án...
+
+Ví dụ: 
+PHẦN VI: THÔNG TIN VỀ ĐỒ ÁN
+Lời cảm ơn
+Thời gian thực hiện (Kèm theo Phiếu theo dõi tiến độ thực hiện, để rời bên ngoài, không đóng trong cuốn Thuyết minh, có đầy đủ chữ ký của người hướng dẫn)
+Thông tin tác giả
+Tờ cam đoan
+7. Tài liệu tham khảo (ít nhất phải có 10 tài liệu tham khảo bằng sách hoặc tạp chí khoa học về lĩnh vực thiết kế, tất cả tài liệu liệt kê trong tài liệu tham khảo đều phải được sử dụng trong thuyết minh đồ án), trình bày theo quy định ở mục 2.6
+Lưu ý: Toàn cuốn Thuyết minh đồ án tốt nghiệp phải đạt tối thiểu 3000–3500 từ; Kích thước cuốn Thuyết minh đồ án tốt nghiệp đóng bìa cứng, kích thước 21cmx24cm. Sau khi bảo vệ thành công, sinh viên sửa chữa theo góp ý của Hội đồng và nộp 01 cuốn Thuyết minh đồ án và 1 đĩa CD về Khoa, Khoa tập hợp gửi cho Thư viện.
+5.2. Quy định trình bày  Đồ án tốt nghiệp/Đồ án tổng hợp Khoa Kỹ thuật công trình 
+5.2.1. Ngành Kỹ thuật xây dựng
+Thuyết minh: 
+- Đánh máy trên khổ giấy A4, dọc, có độ dài không quá 150 trang A4.
+- Phần thuyết minh đồ án được trình bày theo quy định tại phần 3. Riêng nội dung chính của đồ án tốt nghiệp phải thể hiện đầy đủ các phần về kiến trúc, kết cấu, nền móng và thi công. Phần Phụ lục (nếu có) được đóng tập riêng, không yêu cầu phải đóng bìa như đối với quyển thuyết minh. 
+Bản vẽ: 
+Theo quy định bản vẽ kỹ thuật, với số lượng không quá 18 bản vẽ khổ A1 (yêu cầu này không áp dụng đối với sinh viên đặc biệt có thực hiện các chuyên đề tốt nghiệp).
+Không dùng bản vẽ photocopy, hay bản vẽ giấy can.
+Không dùng màu sắc trong bản vẽ (trừ các trường hợp ngoại lệ khi được sự đồng ý của Giảng viên hướng dẫn). 
+Khung tên bản vẽ: theo quy định tại mục 5.2.5
+Ngành Kỹ thuật xây dựng công trình giao thông
+Thuyết minh: 
+- Đánh máy trên khổ giấy A4, dọc, có độ dài không quá 150 trang A4.
+- Phần thuyết minh Đồ án được trình bày theo quy định tại phần 3. Riêng nội dung chính của đồ án tốt nghiệp phải thể hiện đầy đủ các phần về thiết kế cơ sở, thiết kế bản vẽ thi công và thiết kế tổ chức thi công. Phần Phụ lục (nếu có) được đóng tập riêng, không yêu cầu phải đóng bìa như đối với quyển thuyết minh.
+Bản vẽ: 
+Theo quy định bản vẽ với số lượng không quá 15 bản vẽ khổ A1
+Không dùng bản vẽ photocopy, hay bản vẽ giấy can
+Không dùng màu sắc trong bản vẽ (trừ các trường hợp ngoại lệ khi được sự đồng ý của Giảng viên hướng dẫn) 
+Khung tên bản vẽ: theo quy định tại mục 5.2.5
+Ngành Quy hoạch vùng và đô thị
+Thuyết minh:
+- Đánh máy trên khổ giấy A4, dọc, có độ dài không quá 60 trang A4.
+- Phần thuyết minh Đồ án được trình bày theo quy định tại phần 3. Riêng nội dung chính của đồ án tốt nghiệp phải thể hiện đầy đủ các phần về Quy hoạch vùng và đô thị, kiến trúc cảnh quan, và vấn đề kỹ thuật khác. 
+- Đính kèm cuốn thuyết minh là Phụ lục các bản vẽ khổ A3 (in màu, vẽ bằng máy, thể hiện theo quy định hiện hành từ khổ A0 in sang A3).
+Bản vẽ: 
+Bản vẽ trình bày theo khổ A1, số lượng tùy theo đề tài đồ án không quá 7 tờ 
+Bản vẽ được vẽ bằng máy, in màu, thể hiện theo qui định hiện hành 
+Khung tên bản vẽ: theo quy định tại mục 5.2.5
+Ngành Kiến trúc
+Thuyết minh:
+- Đánh máy trên khổ giấy A4, dọc, có độ dài không quá 60 trang A4.
+- Phần thuyết minh Đồ án được trình bày theo quy định tại phần 3. Riêng nội dung chính của đồ án tốt nghiệp phải thể hiện đầy đủ các phần về Kiến trúc công trình, quy hoạch - kiến trúc cảnh quan, và vấn đề kỹ thuật khác. 
+Bản vẽ: 
+Theo quy định bản vẽ kỹ thuật, với số lượng không quá 12 bản vẽ khổ A0
+Bản vẽ được vẽ bằng máy, in màu theo qui định của đồ án kiến trúc
+Không vẽ theo hình thức trang trí poster, quảng cáo, không dùng bản vẽ photocopy
+Khung tên bản vẽ: theo quy định tại mục 5.2.5.
+Nội dung và qui cách chi tiết Bản vẽ theo quy định Khoa chuyên môn.
+Đóng hộp bản vẽ: Toàn bộ bản vẽ được đặt trong hộp Carton, bên ngoài có dán bảng thông tin: Họ tên sinh viên, MSSV, Tên đồ án, Số tờ bản vẽ.
+Qui định về khung tên bản vẽ 
+Nội dung khung tên trên bản vẽ Đồ án tốt nghiệp bao gồm các nội dung sau:
+Họ tên Sinh viên thực hiện, Mã số SV + Ô chữ ký của SV
+Họ tên Giảng viên hướng dẫn chính + Ô chữ ký của GVHD
+Họ tên Giảng viên hướng dẫn phụ (nếu có)+ Ô chữ ký của GVHD
+Tên trường đầy đủ
+Tên đề tài (viết chữ hoa, in đậm, không nghiêng, cỡ chữ cao 6 mm)
+Ngày tháng hoàn thành đồ án.
+
+
+Mẫu Khung tên bản vẽ
+
+
+
+
+
+
+
+
+
+
+
+Mẫu 1: TRANG BÌA
+
+TỔNG LIÊN ĐOÀN LAO ĐỘNG VIỆT NAM (size 14)
+TRƯỜNG ĐẠI HỌC TÔN ĐỨC THẮNG (Bold, size 14)
+KHOA … (Bold, size 14)
+
+
+
+
+
+
+
+
+
+HỌ VÀ TÊN SINH VIÊN
+(BOLD, size 14)
+
+
+
+
+TÊN ĐỀ TÀI 
+(BOLD, size 24)
+
+
+
+KHÓA LUẬN/ĐỒ ÁN TỐT NGHIỆP
+(BOLD, size 22)
+TÊN CHUYÊN NGÀNH
+	(BOLD, size 22)
+
+
+
+
+
+
+
+
+THÀNH PHỐ HỒ CHÍ MINH, NĂM … (BOLD, size 14)
+
+(Mẫu 1E: TRANG BÌA - BẢN TIẾNG ANH)
+
+VIETNAM GENERAL CONFEDERATION OF LABOUR (size 14)
+TON DUC THANG UNIVERSITY (Bold, size 14)
+FACULTY OF … (BOLD, size 14)
+
+
+
+
+
+
+FULL NAME 
+(BOLD, size 14)
+
+
+
+TITLE
+(BOLD, size 24)
+
+UNDERGRADUATE THESIS OF
+(BOLD, size 22)
+MAJOR
+(BOLD, size 22)
+
+
+
+
+
+
+
+
+HO CHI MINH CITY, YEAR … (BOLD, size 14)
+
+
+
+(Mẫu 2: TRANG PHỤ BÌA)
+
+TỔNG LIÊN ĐOÀN LAO ĐỘNG VIỆT NAM (size 14)
+TRƯỜNG ĐẠI HỌC TÔN ĐỨC THẮNG (Bold, size 14)
+KHOA … (BOLD, size 14)
+
+
+
+
+
+HỌ VÀ TÊN SINH VIÊN – MÃ SỐ SINH VIÊN
+(BOLD, size 14)
+
+
+
+TÊN ĐỀ TÀI 
+(BOLD, size 22)
+
+
+KHÓA LUẬN/ĐỒ ÁN TỐT NGHIỆP
+(BOLD, size 20)
+TÊN CHUYÊN NGÀNH
+	(BOLD, size 20)
+
+               Người hướng dẫn   (size 14)
+                                       TS. Nguyễn Văn A            (BOLD, size 14)
+
+
+
+
+
+	THÀNH PHỐ HỒ CHÍ MINH, NĂM … (BOLD, size 14)
+
+
+(Mẫu 2E: TRANG PHỤ BÌA - BẢN TIẾNG ANH)
+
+VIETNAM GENERAL CONFEDERATION OF LABOUR (size 14)
+TON DUC THANG UNIVERSITY (Bold, size 14)
+FACULTY OF … (BOLD, size 14)
+
+
+
+
+
+
+FULL NAME – STUDENT ID
+(BOLD, size 14)
+
+
+
+TITLE
+(BOLD, size 22)
+
+
+UNDERGRADUATE THESIS OF
+(BOLD, size 20)
+MAJOR
+(BOLD, size 20)
+
+Advised by  (size 14)
+Prof., Dr. Nguyen Van A   (Bold, size 14)
+
+
+
+
+HO CHI MINH CITY, YEAR … (BOLD, size 14)
+
+(Mẫu 3: LỜI CẢM ƠN)
+
+LỜI CẢM ƠN
+(BOLD, size 16)
+Tôi xin chân thành cảm ơn 			
+						
+
+
+
+
+TP. Hồ Chí Minh, ngày        tháng        năm 20     
+Tác giả
+(Ký tên và ghi rõ họ tên)
+
+(Mẫu 3E: LỜI CẢM ƠN – BẢN TIẾNG ANH)
+
+ACKNOWLEDGMENT
+(BOLD, size 16)
+I sincerely thank			
+						
+
+
+Ho Chi Minh City, day        month        year 20     
+Author
+(Signature and full name)
+
+(Mẫu 4-1: LỜI CAM ĐOAN KHÓA LUẬN/ĐỒ ÁN TỐT NGHIỆP)
+
+
+Công trình được hoàn thành tại Trường Đại học Tôn Đức Thắng
+Cán bộ hướng dẫn khoa học: ............................................................................................
+    ............................................................................................
+(Ghi rõ học hàm, học vị, họ tên và chữ ký)
+                                                   
+Khóa luận/Đồ án tốt nghiệp được bảo vệ tại Hội đồng đánh giá Khóa luận/Đồ án tốt nghiệp của Trường Đại học Tôn Đức Thắng vào ngày… /…/……
+	
+Xác nhận của Chủ tịch Hội đồng đánh giá Khóa luận/Đồ án tốt nghiệp và Trưởng khoa quản lý chuyên ngành sau khi nhận Khóa luận/Đồ án tốt nghiệp đã được sửa chữa (nếu có).
+
+
+	CHỦ TỊCH HỘI ĐỒNG	TRƯỞNG KHOA
+
+
+     ………………………….			         ……………………………… 
+
+(Mẫu 4-1E: LỜI CAM ĐOAN KHÓA LUẬN/ĐỒ ÁN TỐT NGHIỆP – BẢN TIẾNG ANH)
+
+
+This thesis was carried out at Ton Duc Thang University.
+Advisor: 	............................................................................................
+............................................................................................
+(Title, full name and signature)
+                                                   
+This thesis is defended at the Undergraduate Thesis Examination Committee was hold at Ton Duc Thang University on … /…/……
+	
+Confirmation of the Chairman of the Undergraduate Thesis Examination Committee and the Dean of the faculty after receiving the modified thesis (if any).
+
+	CHAIRMAN	DEAN OF FACULTY
+
+
+	………………………….	………………………………
+
+(Mẫu 4-2: LỜI CAM ĐOAN)
+
+CÔNG TRÌNH ĐƯỢC HOÀN THÀNH 
+TẠI TRƯỜNG ĐẠI HỌC TÔN ĐỨC THẮNG
+(Bold, size 16)
+
+Tôi xin cam đoan đây là công trình nghiên cứu của riêng tôi và được sự hướng dẫn khoa học của ………….………………………………………. Các nội dung nghiên cứu, kết quả trong đề tài này là trung thực và chưa công bố dưới bất kỳ hình thức nào trước đây. Những số liệu trong các bảng biểu phục vụ cho việc phân tích, nhận xét, đánh giá được chính tác giả thu thập từ các nguồn khác nhau có ghi rõ trong phần tài liệu tham khảo.
+Ngoài ra, trong Khóa luận/Đồ án tốt nghiệp còn sử dụng một số nhận xét, đánh giá cũng như số liệu của các tác giả khác, cơ quan tổ chức khác đều có trích dẫn và chú thích nguồn gốc. 
+Nếu phát hiện có bất kỳ sự gian lận nào tôi xin hoàn toàn chịu trách nhiệm về nội dung Khóa luận/Đồ án tốt nghiệp của mình. Trường Đại học Tôn Đức Thắng không liên quan đến những vi phạm tác quyền, bản quyền do tôi gây ra trong quá trình thực hiện (nếu có).
+TP. Hồ Chí Minh, ngày    tháng     năm
+           Tác giả
+           (Ký tên và ghi rõ họ tên)
+
+
+
+(Mẫu 4-2E: LỜI CAM ĐOAN – BẢN TIẾNG ANH)
+
+DECLARATION OF AUTHORSHIP
+(Bold, size 16)
+
+I hereby declare that this thesis was carried out by myself under the guidance and supervision of ………………………………………..; and that the work and the results contained in it are original and have not been submitted anywhere for any previous purposes. The data and figures presented in this thesis are for analysis, comments, and evaluations from various resources by my own work and have been duly acknowledged in the reference part.
+In addition, other comments, reviews and data used by other authors, and organizations have been acknowledged, and explicitly cited.
+I will take full responsibility for any fraud detected in my thesis. Ton Duc Thang University is unrelated to any copyright infringement caused on my work (if any).
+Ho Chi Minh City, day   month   year
+Author
+(signature and full name)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(Mẫu 5: TÓM TẮT/ABSTRACT)
+
+TÊN ĐỀ TÀI 
+TÓM TẮT
+(BOLD, size 16)
+
+(Time New Romans – 13)	
+	
+	
+
+
+
+
+TITLE
+ABSTRACT
+(BOLD, size 16)
+
+(Time New Romans – 13)	
+	
+		
+
+(Mẫu 6: MỤC LỤC)
+MỤC LỤC
+(BOLD, size 16)
+
+DANH MỤC HÌNH VẼ	x
+DANH MỤC BẢNG BIỂU	xi
+DANH MỤC CÁC CHỮ VIẾT TẮT	xii
+CHƯƠNG 1. MỞ ĐẦU	1
+1.1	Lý do chọn đề tài	1
+1.2	Mục tiêu thực hiện đề tài	1
+1.3	Đối tượng và phạm vi nghiên cứu	1
+1.4	Phương pháp nghiên cứu	1
+1.5	Ý nghĩa thực tiễn của đề tài	1
+CHƯƠNG 2. TỔNG QUAN	2
+2.1	Giới thiệu	2
+2.1.1	Tiểu mục	3
+2.1.2	Footer	3
+2.1.3	Hình trong luận văn	3
+2.2	Nguyên lý chung	5
+2.2.1	Bảng trong luận văn	5
+2.2.1.1     Bảng 1	5
+2.2.1.2     Bảng 2	5
+2.2.2	Lỗi chính tả	5
+2.2.3	Số chương trong luận văn	5
+CHƯƠNG 3. CƠ SỞ LÝ THUYẾT	6
+3.1	Cơ sở lý thuyết 1	6
+3.2	Cơ sở lý thuyết 2	6
+CHƯƠNG 4. PHƯƠNG PHÁP NGHIÊN CỨU	7
+4.1	Mô hình mô phỏng	7
+4.2	Kết quả mô phỏng	7
+CHƯƠNG 5. PHÂN TÍCH DỮ LIỆU	8
+5.1	Nhận xét 1	8
+5.2	Nhận xét 2	8
+CHƯƠNG 6. KẾT LUẬN	9
+6.1	Kết luận	9
+6.1.1	Kết luận 1	9
+6.1.2	Kết luận 2	9
+6.1.3	Kết luận 3	9
+6.2	Hướng phát triển	9
+DANH MỤC CÁC CÔNG TRÌNH CÔNG BỐ CỦA TÁC GIẢ	10
+DANH MỤC TÀI LIỆU THAM KHẢO	11
+PHỤ LỤC
+(Mẫu 6E: MỤC LỤC – BẢN TIẾNG ANH)
+
+CONTENTS
+(BOLD, size 16)
+
+LIST OF FIGURES	x
+LIST OF TABLES	xi
+ABBREVIATIONS	xii
+CHAPTER 1. INTRODUCTION	1
+1.1	Reason for choosing topic	1
+1.2	Target implementation	1
+1.3	Object and scope of the study	1
+1.4	Research method	1
+1.5	Practical significance	1
+CHAPTER 2. OVERVIEW	2
+2.1	Introduction	2
+2.1.1	Subsection	3
+2.1.2	Footer	3
+2.1.3	Figures	3
+2.2	General principles	5
+2.2.1	List of Tables	5
+2.2.1.1     Table 1	5
+2.2.1.2     Table 2	5
+2.2.2	Spelling errors	5
+2.2.3	Number of chapters	5
+CHAPTER 3. THEORETICAL BASIS	6
+3.1	Theoretical basis 1	6
+3.2	Theoretical basis 2	6
+CHAPTER 4. RESEARCH METHOD	7
+4.1	Simulation modeling	7
+4.2	Simulation results	7
+CHAPTER 5. DATA ANALYSIS	8
+5.1	Comment 1	8
+5.2	Comment 2	8
+CHAPTER 6. CONCLUSION	9
+6.1	Conclusion	9
+6.1.1	Conclusion 1	9
+6.1.2	Conclusion 2	9
+6.1.3	Conclusion 3	9
+6.2	Thesis development	9
+LIST OF PUBLISHED PAPERS BY AUTHOR	10
+REFERENCES	11
+APPENDIX
+
+(Mẫu 7: DANH MỤC HÌNH VẼ)
+
+DANH MỤC HÌNH VẼ
+(BOLD, size 16)
+
+Hình 1.1: Mạch khuếch đại E chung	4
+Hình 1.2: Mạch khuếch đại E riêng	4
+
+
+(Mẫu 7E: DANH MỤC HÌNH VẼ - BẢN TIẾNG ANH)
+
+LIST OF FIGURES
+(BOLD, size 16)
+
+Figure 1.1: General amplifier circuit E	4
+Figure 1.2: Separate amplifier circuit E	4
+
+(Mẫu 8: DANH MỤC BẢNG BIỂU)
+
+DANH MỤC BẢNG BIỂU
+(BOLD, size 16)
+
+Bảng 1.1: Biến đo lường	5
+Bảng 1.2: Ví dụ	5
+
+
+(Mẫu 8E: DANH MỤC BẢNG BIỂU – BẢN TIẾNG ANH)
+
+LIST OF TABLES
+(BOLD, size 16)
+
+Table 1.1: Variable measurement	5
+Table 1.2: Example	5
+
+
+(Mẫu 9: DANH MỤC CÁC CHỮ VIẾT TẮT)
+
+DANH MỤC CÁC CHỮ VIẾT TẮT
+(BOLD, size 16)
+
+(Sắp xếp theo thứ tự ABC)
+
+
+
+			
+			
+		
+			
+(Mẫu 9E: DANH MỤC CÁC CHỮ VIẾT TẮT – BẢN TIẾNG ANH)
+	
+ABBREVIATIONS
+(Bold, size 16)
+
+(Sorted in alphabet order)
+
+
+
+(Mẫu 10: MẪU NHÃN ĐĨA CD)
+Nhãn CD Khóa luận/Đồ án tốt nghiệp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(Mẫu 10E: MẪU NHÃN ĐĨA CD – BẢN TIẾNG ANH)
+Nhãn CD Khóa luận/Đồ án tốt nghiệp cho bản tiếng Anh
+
+
+
+
+
+(MẪU 11 – TRANG BÌA CHÍNH ĐỒ ÁN TỐT NGHIỆP 
+KHOA MỸ THUẬT CÔNG NGHIỆP, Kích thước trang là 21 cm x 24 cm)
+TỔNG LIÊN ĐOÀN LAO ĐỘNG VIỆT NAM
+TRƯỜNG ĐẠI HỌC TÔN ĐỨC THẮNG 
+KHOA MỸ THUẬT CÔNG NGHIỆP 
+ 
+
+
+
+
+
+NGUYỄN THỊ B  
+
+
+
+THUYẾT MINH ĐỒ ÁN TỐT NGHIỆP 
+TÊN ĐỀ TÀI 
+
+  
+ 
+  
+
+
+
+
+
+
+
+
+
+THÀNH PHỐ HỒ CHÍ MINH, NĂM … 
+[LƯU HÀNH NỘI BỘ]
+(MẪU 11 E– TRANG BÌA CHÍNH ĐỒ ÁN TỐT NGHIỆP 
+KHOA MỸ THUẬT CÔNG NGHIỆP 
+bằng tiếng Anh, Kích thước trang là 21 cm x 24 cm)
+VIETNAM GENERAL CONFEDERATION OF LABOUR
+TON DUC THANG UNIVERSITY 
+FACULTY OF … 
+ 
+
+
+
+
+
+NGUYEN THI B  
+
+
+
+MAJOR PROJECT PROPOSAL 
+TITLE
+
+  
+ 
+  
+
+
+
+
+
+
+
+HO CHI MINH CITY, YEAR … 
+[INTERNAL CIRCULATION ]
+
+
+
+
+(MẪU 12 – TRANG BÌA PHỤ ĐỒ ÁN TỐT NGHIỆP 
+KHOA MỸ THUẬT CÔNG NGHIỆP, Kích thước trang là 21 cm x 24 cm )
+
+TỔNG LIÊN ĐOÀN LAO ĐỘNG VIỆT NAM
+TRƯỜNG ĐẠI HỌC TÔN ĐỨC THẮNG 
+KHOA MỸ THUẬT CÔNG NGHIỆP 
+ 
+
+
+
+
+
+NGUYỄN THỊ B  - MSSV
+
+THUYẾT MINH ĐỒ ÁN TỐT NGHIỆP 
+TÊN ĐỀ TÀI 
+
+ 
+ 
+ 
+ 
+ 
+ 
+Người hướng dẫn
+ GS.TS NGUYỄN VĂN A
+
+ 
+
+
+
+THÀNH PHỐ HỒ CHÍ MINH, NĂM … 
+[LƯU HÀNH NỘI BỘ]
+
+(MẪU 12E– TRANG BÌA PHỤ ĐỒ ÁN TỐT NGHIỆP 
+KHOA MỸ THUẬT CÔNG NGHIỆP 
+bằng tiếng Anh, Kích thước trang là 21 cm x 24 cm)
+VIETNAM GENERAL CONFEDERATION OF LABOUR
+TON DUC THANG UNIVERSITY 
+FACULTY OF … 
+ 
+
+
+
+
+
+NGUYEN THI B  
+
+
+
+MAJOR PROJECT PROPOSAL 
+TITLE
+
+  
+ 
+  
+
+
+Under the supervision of  
+Prof., Dr. Nguyen Van A   
+
+
+
+
+HO CHI MINH CITY, YEAR … 
+[INTERNAL CIRCULATION ]
+  TỔNG LIÊN ĐOÀN LAO ĐỘNG VIỆT NAM TRƯỜNG ĐẠI HỌC TÔN ĐỨC THẮNG | CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập - Tự do - Hạnh phúc
+
+sTT | a | b | c | d
+ |  |  |  | 
+ |  |  |  | 
+ |  |  |  | 
+ |  |  |  | 
+ |  |  |  | 
+ |  |  |  | 
+ |  |  |  | 
+ |  |  |  | 
+ |  |  |  | 
+ |  |  |  | 
+ |  |  |  | 
+ |  |  |  | 
+ |  |  |  | 
+ |  |  |  | 
+ |  |  |  | 
+ |  |  |  | 
+ |  |  |  | 
+ |  |  |  | 
+ |  |  |  | 
+ |  |  |  | 
+BDT | Broadband Digital Terminal
+ĐH TĐT | Trường Đại học Tôn Đức Thắng
+FFT | Fast Fourier Transform
+MIMO | Multi-Input Multi-Output
+SGS | School of Graduate Studies
+BDT | Broadband Digital Terminal
+FFT | Fast Fourier Transform
+MIMO | Multi-Input Multi-Output
+SGS | School of Graduate Studies
+TDTU	 | Ton Duc Thang University

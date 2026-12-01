@@ -1,0 +1,51 @@
+{% macro evidence(g) %}
+  <div class="evid">
+    {% if g.page %}<div class="note"><strong>Trang {{ g.page }}</strong> · Mục: {{ g.section }} ·
+      <a href="{{ url_for('review_pdf', job_id=review_id) }}#page={{ g.page }}" target="_blank">Mở PDF đúng trang {{ g.page }}</a></div>
+      {% if g.para %}<div class="para">{{ g.para[0] }} <mark>{{ g.para[1] }}</mark> {{ g.para[2] }}</div>{% endif %}
+      <details><summary>Xem ảnh trang {{ g.page }}</summary><img src="{{ url_for('review_page_png', job_id=review_id, n=g.page) }}" style="max-width:100%" loading="lazy"></details>
+    {% else %}<div class="note">Mục: {{ g.section }} · <em>Không định vị được câu này trong PDF (chưa biết trang/đoạn).</em></div>{% endif %}
+  </div>
+{% endmacro %}
+{% macro gitem(g, t) %}
+<div class="item s-est">
+  <span class="badge b-est">Ước lượng</span> <span class="st">độ ưu tiên {{ g.severity_vi }}</span>
+  {% if g.count > 1 %}<span class="badge b-unk">{{ g.count }} phát hiện cùng loại, cùng mục, cùng trang</span>{% endif %}
+  {{ evidence(g) }}
+  {% if g.count == 1 %}
+    <div><strong>Câu bị nêu:</strong> {{ g.claims[0].claim }}</div><div class="note"><strong>Lý do máy nêu:</strong> {{ g.claims[0].reason }}</div>
+  {% else %}
+    {% if g.reasons_identical %}<div class="note"><strong>Lý do máy nêu (giống hệt ở cả {{ g.count }} phát hiện — lý do chung chung, không mang thông tin riêng):</strong> {{ g.claims[0].reason }}</div>{% endif %}
+    <details><summary>Danh sách {{ g.count }} phát hiện trong nhóm</summary>
+      {% for c in g.claims %}<div class="sub"><div><strong>Câu:</strong> {{ c.claim }}</div>{% if not g.reasons_identical %}<div class="note"><strong>Lý do:</strong> {{ c.reason }}</div>{% endif %}</div>{% endfor %}
+    </details>
+  {% endif %}
+</div>
+{% endmacro %}
+{% macro type_block(t) %}
+<details class="ctype"><summary><strong>{{ t.label }}</strong> — {{ t.total }} nhóm ({{ t.raw_total }} phát hiện{% if t.raw_total != t.total %} sau khi gộp trùng mục/trang{% endif %})
+  {% if mode == 'thường' and t.precision_text %}<span class="note">· {{ t.precision_text }}</span>{% endif %}</summary>
+  {% for g in t.shown %}{{ gitem(g, t) }}{% endfor %}
+  {% if t.rest %}<details><summary>Xem thêm {{ t.rest }} nhóm ({{ t.rest_claims }} phát hiện) — đang hiện {{ t.shown|length }}/{{ t.total }} nhóm</summary>{% for g in t.hidden %}{{ gitem(g, t) }}{% endfor %}</details>{% endif %}
+</details>
+{% endmacro %}
+{% if cont is none %}<p class="note">Không có dữ liệu nội dung.</p>
+{% elif cont.status in ('queued', 'running') %}
+<div class="wait" data-pending="1"><strong>Đang xử lý làn nội dung.</strong> {{ eta }}
+  <div class="bar"><div style="width: {{ (100 * cont.done / cont.total)|round|int if cont.total else 0 }}%"></div></div></div>
+{% elif cont.status == 'done' %}
+{% set c = content_v.counts %}
+<p class="note"><span class="badge b-est">Ước lượng</span> {{ badges['uoc_luong'][1] }}.
+  <strong>Danh sách vấn đề: {{ content_v.total }} nhóm ({{ c.raw_main }} phát hiện gốc; gộp cùng loại/mục/trang).</strong>
+  Máy còn ghi nhận {{ c.raw_noted }} mục thuộc loại «không cần hành động» — đã tách ra khỏi danh sách vấn đề (xem cuối làn).
+  {% if content_v.excluded %}Đã loại thêm {{ content_v.excluded }} đặc tả thiết kế không phải claim.{% endif %}
+  {% if cont.audit.failed_chunks %}<strong>Lưu ý: {{ cont.audit.failed_chunks }} đoạn bị lỗi khi phân tích nên kết quả có thể THIẾU claim.</strong>{% endif %}</p>
+{% for t in content_v.types %}{{ type_block(t) }}{% endfor %}
+{% if content_v.noted %}
+<h3>Ghi nhận, không cần sửa</h3>
+<p class="note">Các mục máy nhận ra nhưng theo bảng hành động của pipeline5 là <em>no_action_needed</em> (ví dụ đặc tả thiết kế). Không phải vấn đề; để bạn xem lại nếu muốn.</p>
+{% for t in content_v.noted %}{{ type_block(t) }}{% endfor %}
+{% endif %}
+{% else %}
+<div class="stop"><strong>Không có kết quả làn nội dung.</strong> {{ cont.message }}</div>
+{% endif %}

@@ -1,0 +1,14 @@
+{
+  "_readme": "Layer-2 template — copy this to config/local.json (gitignored), then keep only the keys you want to change. Never put secrets here: OPENAI_API_KEY, SERPAPI_KEY, APP_SECRET_KEY can only be set via environment variables / .env. An unknown key or wrong type -> the application reports a clear error at startup.",
+  "app": {
+    "host": "127.0.0.1",
+    "result_ttl_hours": 24
+  },
+  "lookup": {
+    "contact_email": "your_name@example.edu"
+  },
+  "ollama": {
+    "host": "http://127.0.0.1:11434",
+    "model": "qwen3:4b-instruct"
+  }
+}

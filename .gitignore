@@ -1,0 +1,72 @@
+# Secrets -- never commit real API keys/credentials
+.env
+
+# Claude Code local config/session state -- machine-specific, not project source
+.claude/
+
+# VS Code editor settings -- machine-specific, not project source
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Downloaded model weights (hallucination_checker/check_minicheck.py) --
+# large binary files, re-downloaded automatically on first run
+ckpts/
+hallucination_checker/ckpts/
+
+# MongoDB data dir (knowledge_base.py) -- binary DB files, not source;
+# see mongo-data/README.md for why this isn't bind-mounted as the live
+# data dir anymore
+mongo-data/
+
+# User-uploaded essays and generated scan output -- real (often
+# student-identifying) content, not project source
+uploads/
+output/
+
+# Self-authored fixture PDFs generated while running tests + rubric measurement reports (round 33 "2A-2") -- reproducible
+# with tests/build_rubric_fixtures.py, not source files
+eval_scratch/
+# rubrics users saved on the /rubric page
+checker/rubrics/uploaded/
+
+# run_pipeline_5.py LLM result cache (chunk/candidate -> raw LLM response) --
+# local disk cache, regenerable, may contain snippets of uploaded essays
+.audit_cache/
+
+#logs
+logs/
+
+# training datas
+training_data/
+
+# Citation search cache -- da chuyen sang MongoDB (collection
+# citation_search_cache, xem verifier.py + migrate_citation_cache_to_mongo.py).
+# File nay chi con la fallback/export cuc bo, khong phai nguon du lieu song --
+# truoc day bi lo commit (commit 1d26319), gio loai han khoi git tracking.
+citation_search_cache.json
+
+# user feedback with identities (do NOT commit; see checker/feedback_store.py)
+feedback/
+
+# release/1.0: the eval/ folder (thesis evaluation) is no longer on this branch — see the archive/thesis-2026-11-10 branch and
+# the thesis-results-v1 tag. Local files left on the machine (real data, untracked) must never be committed.
+/eval/
+/test_log_2026-09-06.md
+# Pre-commit check: python tests/check_staged_private.py (see README, "Privacy" section). The probe-sentence file only lives on the machine.
+/tests/private_probes.local.json
+
+# 1.0.0: layer-2 config (per machine) and exported images — do not commit
+/config/local.json
+/dist/
+
+# frontend skills
+skills-lock.json

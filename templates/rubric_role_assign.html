@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"><title>Gán vai trò — {{ filename }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="container wide">
+  <h1>Bước 1/3 — Chọn phần nào là rubric chấm</h1>
+  <p><strong>Tệp:</strong> {{ filename }} · <strong>Dạng:</strong> {{ classify.kind }}</p>
+  {% with messages = get_flashed_messages() %}{% for m in messages %}<p class="claim-note" style="color:#b91c1c">{{ m }}</p>{% endfor %}{% endwith %}
+
+  {% if role_preview.unit == "sheet" %}
+  <p>File có nhiều sheet. Gán vai trò cho TỪNG sheet — sheet "bỏ qua" sẽ không được đọc gì cả.</p>
+  <form method="post" action="{{ url_for('rubric_confirm_roles', job_id=job_id) }}">
+    <label>Người duyệt: <input name="reviewer" required></label><br><br>
+    {% for item in role_preview.sheets %}
+    <div class="side-card" style="margin:10px 0">
+      <strong>{{ item.label }}</strong>
+      <ul style="font-size:.9em;color:#555">{% for line in item.preview %}<li>{{ line }}</li>{% endfor %}</ul>
+      {% for r in roles %}
+      <label><input type="radio" name="role__{{ item.key }}" value="{{ r }}" {% if r == item.suggested %}checked{% endif %} required> {{ r }}</label>
+      {% endfor %}
+      <span style="color:#6b7280;font-size:.85em">(gợi ý: {{ item.suggested }})</span>
+    </div>
+    {% endfor %}
+    <button class="btn-primary" type="submit">Xác nhận vai trò và tiếp tục</button>
+  </form>
+  {% else %}
+  <p>Chọn khoảng trang (PDF) hoặc khoảng đoạn (DOCX) là "rubric chấm". Phần còn lại là "hướng dẫn/bối cảnh" hoặc "bỏ qua".
+  Tổng số: {{ role_preview.n_locations }}.</p>
+  <form method="post" action="{{ url_for('rubric_confirm_roles', job_id=job_id) }}">
+    <label>Người duyệt: <input name="reviewer" required></label><br><br>
+    <label>Rubric chấm từ: <input type="number" name="range_start" value="1" min="1" required></label>
+    <label>đến: <input type="number" name="range_end" value="{{ role_preview.n_locations }}" min="1" required></label><br><br>
+    <label>Phần còn lại là:
+      <select name="rest_role">
+        <option value="bỏ qua" selected>bỏ qua</option>
+        <option value="hướng dẫn/bối cảnh">hướng dẫn/bối cảnh</option>
+      </select>
+    </label><br><br>
+    <button class="btn-primary" type="submit">Xác nhận và tiếp tục</button>
+  </form>
+  {% endif %}
+</div>
+</body></html>

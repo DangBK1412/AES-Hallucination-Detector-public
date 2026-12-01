@@ -1,0 +1,11 @@
+# 3F author-year sample, seed 20261125, window 202611010000-202611202359, groups ['econ', 'stat', 'q-bio', 'astro-ph']
+2611.08031	econ
+2611.10383	econ
+2611.33187	econ
+2611.04157	stat
+2611.08113	stat
+2611.08238	stat
+2611.12472	q-bio
+2611.06648	astro-ph
+2611.06190	astro-ph
+2611.05496	astro-ph

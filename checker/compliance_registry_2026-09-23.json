@@ -1,0 +1,1628 @@
+{
+ "_readme": "Registry dieu khoan tuan thu, trich TU VAN BAN GOC docs/Huong_dan_trinh_bay_khoa_luan_TN.docx (QD 2020/QD-TDT), khong tu suy dien. Pham vi: chi Khoa CNTT -- da bo TOAN BO muc 5 (Quy dinh rieng Khoa My thuat cong nghiep / Khoa Ky thuat cong trinh). 'Phieu giao nhiem vu' duoc GIU trong registry nhung danh dau muc_do='TAT (khong ap dung Khoa CNTT)' de tuong minh, khong xoa am tham. Nguon: eval/build_compliance_registry.py -- doc lai file docx, KHONG hardcode text trong script de tranh sai lech khi van ban goc doi.",
+ "source_document": "docs/Huong_dan_trinh_bay_khoa_luan_TN.docx (Huong dan trinh bay Khoa luan, Do an tot nghiep, ban hanh kem QD .../2020/QD-TDT)",
+ "extracted_text_file": "docs/huong_dan_extracted_text.txt",
+ "scope": "Khoa CNTT (Cong nghe Thong tin) only -- muc 5 (My thuat cong nghiep, Ky thuat cong trinh) EXCLUDED entirely.",
+ "generated": "2026-09-23",
+ "clauses": [
+  {
+   "id": "STRUCT-01",
+   "quote": "Số chương của mỗi Khóa luận tốt nghiệp, Đồ án tốt nghiệp (viết tắt là Khóa luận/Đồ án) tùy thuộc vào đặc tính, quy định của từng ngành/chuyên ngành và đề tài cụ thể; nhưng thông thường bao gồm những phần và chương sau đây: Mở đầu...; Tổng quan...; Những nghiên cứu thực nghiệm hoặc lý thuyết...; Trình bày, đánh giá, bàn luận các kết quả...; Kết luận...; Kiến nghị những nghiên cứu tiếp theo (nếu có); Danh mục các công trình công bố của tác giả (nếu có); Danh mục tài liệu tham khảo; Phụ lục (nếu có).",
+   "location": "VỀ BỐ CỤC NỘI DUNG KHÓA LUẬN, ĐỒ ÁN TỐT NGHIỆP (mục mở đầu văn bản, trước mục 2.1)",
+   "level": "khuyến nghị",
+   "level_note": "Văn bản viết 'thông thường bao gồm', KHÔNG dùng từ 'phải'/'bắt buộc' như các mục khác -- đây là gợi ý cấu trúc, không phải điều kiện đạt/không đạt cứng.",
+   "data_source": "văn bản đã parse (section headings)",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "Văn bản liệt kê 9 phần theo TÊN CHỨC NĂNG (Mở đầu/Tổng quan/...), không theo số chương cố định -- không thể đếm 'đủ N chương' như D3 cũ làm (facts['n_chapters']>=6 không có căn cứ trong văn bản này). Có thể kiểm SỰ HIỆN DIỆN của từng phần chức năng qua tiêu đề (heading semantic match), không kiểm được NỘI DUNG có đúng ý nghĩa mục đó hay không.",
+   "note": "ĐỀ XUẤT CỦA NGƯỜI REVIEW (chưa duyệt): thay vì đếm chương, kiểm sự hiện diện của 6 phần chức năng (mở đầu/tổng quan/cơ sở lý thuyết/phương pháp/kết quả & bàn luận/kết luận). LƯU Ý: văn bản gốc liệt kê 'Những nghiên cứu thực nghiệm hoặc lý thuyết' và 'Trình bày, đánh giá, bàn luận các kết quả' như 2 MỤC RIÊNG nhưng KHÔNG tách 'cơ sở lý thuyết' và 'phương pháp' thành 2 mục như đề xuất 6 phần -- đề xuất 6 phần là một DIỄN GIẢI LẠI hợp lý (phổ biến trong thực hành CNTT: cơ sở lý thuyết và phương pháp thường là 2 chương khác nhau), không phải trích nguyên văn. Cần người review xác nhận trước khi coi là chính thức. ĐÃ CÀI 2026-09-24 (check_functional_parts): khớp từ khóa (dự án đặt) trên tiêu đề CHƯƠNG cấp cao nhất; đủ 6 phần → ✓, thiếu → '?' (không bao giờ ✗ vì khớp từ khóa không chứng minh phần đó thật sự vắng). Bảng từ khóa: checker/compliance_checks_v1.py::FUNCTIONAL_PARTS.",
+   "depends_on": {
+    "*": [
+     "CAP-CONTENT-START"
+    ]
+   },
+   "severity": {
+    "level": "khuyến nghị / lệch nhẹ",
+    "basis": "từ ngữ: nên/hạn chế",
+    "trigger_quote": "thông thường bao gồm những phần và chương sau đây",
+    "source": "docs/huong_dan_extracted_text.txt dòng 14",
+    "note": ""
+   }
+  },
+  {
+   "id": "FMT-FONT-01",
+   "quote": "Sử dụng kiểu chữ Times New Roman (Unicode) cỡ 13 của hệ soạn thảo Winword; mật độ chữ bình thường; không được nén hoặc kéo dãn khoảng cách giữa các chữ;",
+   "location": "2.1 Soạn thảo văn bản",
+   "level": "bắt buộc",
+   "data_source": "PDF layout (PyMuPDF span font/size)",
+   "feasibility": "kiểm được",
+   "feasibility_reason": "Đã đo trực tiếp (Việc 2, 2026-09-23): font chính + % văn bản đo được tin cậy cao trên cả 3 tài liệu thật.",
+   "note": "'Mật độ chữ bình thường, không nén/kéo dãn' (character spacing/kerning) KHÔNG kiểm được bằng cách đo hiện tại -- PyMuPDF không phơi bày trực tiếp thuộc tính character-spacing đã áp dụng trong Word; chỉ có thể suy diễn gián tiếp qua khoảng cách trung bình giữa các ký tự, độ tin cậy thấp, CHƯA thử.",
+   "tolerance_policy": {
+    "a_do_nhieu": "0.31% (P2P đo 12.96pt) đến 0.77% (WPS đo 12.9pt); 3 luận văn Word: 13.0pt",
+    "b_khac_biet_that_nho_nhat": "12pt so với 13pt = 7.7%",
+    "c_dung_sai_chon": "±0.02 % của 13pt",
+    "d_quy_tac": "nhiễu >= khác biệt nhỏ nhất => 'không kiểm được'; dung sai < nửa khác biệt và > nhiễu (assert trong compliance_checks_v1.py)",
+    "ly_do": "±2% (0.26pt): rộng hơn nhiễu lớn nhất 2.6 lần, hẹp hơn nửa (3.85%) khác biệt 12pt/13pt."
+   },
+   "depends_on": {
+    "*": [
+     "CAP-CONTENT-START",
+     "CAP-BODY-CLASSIFY"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "từ ngữ: mệnh lệnh",
+    "trigger_quote": "Sử dụng kiểu chữ Times New Roman (Unicode) cỡ 13",
+    "source": "docs/huong_dan_extracted_text.txt dòng 26",
+    "note": "Câu mệnh lệnh \"Sử dụng…\" kèm \"không được nén hoặc kéo dãn\"."
+   }
+  },
+  {
+   "id": "FMT-LINESPACING-01",
+   "quote": "dãn dòng đặt ở chế độ 1.5 lines;",
+   "location": "2.1 Soạn thảo văn bản",
+   "level": "bắt buộc",
+   "data_source": "PDF layout (khoảng cách baseline)",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "Đo được qua khoảng cách baseline (Việc 2 khảo sát ban đầu), nhưng lẫn cả dòng trong bảng/đề mục -- cần lọc riêng 'dòng trong đoạn văn thường' trước khi tính median mới đạt độ tin cậy cao. File mẫu vàng (Việc 5) sẽ dùng để hiệu chỉnh ngưỡng tỷ lệ dãn dòng chính xác hơn ước lượng hiện tại.",
+   "tolerance_policy": {
+    "a_do_nhieu": "độ tản trong bài p10-p90 ≤0.14pt (bai_B), MAD ≤0.01pt; giữa 4 nguồn 22.42-22.44pt (0.02pt)",
+    "b_khac_biet_that_nho_nhat": "dãn 1.4 thay vì 1.5 lần = 1.495pt",
+    "c_dung_sai_chon": "±0.45 pt",
+    "d_quy_tac": "nhiễu >= khác biệt nhỏ nhất => 'không kiểm được'; dung sai < nửa khác biệt và > nhiễu (assert trong compliance_checks_v1.py)",
+    "ly_do": "±0.45pt: rộng hơn nhiễu 0.14pt gần 3.2 lần, hẹp hơn nửa (0.75pt) khác biệt 1.4 vs 1.5."
+   },
+   "depends_on": {
+    "*": [
+     "CAP-CONTENT-START",
+     "CAP-BODY-CLASSIFY"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "từ ngữ: mệnh lệnh",
+    "trigger_quote": "Sử dụng kiểu chữ Times New Roman (Unicode) cỡ 13",
+    "source": "docs/huong_dan_extracted_text.txt dòng 26",
+    "note": "Cùng câu mệnh lệnh \"Sử dụng…; dãn dòng đặt ở chế độ 1.5 lines\"."
+   }
+  },
+  {
+   "id": "FMT-MARGIN-01",
+   "quote": "lề trên 3.5 cm; lề dưới 3cm; lề trái 3.5 cm; lề phải 2cm.",
+   "location": "2.1 Soạn thảo văn bản",
+   "level": "bắt buộc",
+   "data_source": "PDF layout (PyMuPDF, đã lọc header/footer + chỉ trang nội dung)",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "CẬP NHẬT 2026-09-24 (xem eval/changes/2026-09-24_confidence-in-status.md): lề trái/trên kiểm được 2 chiều; lề phải kiểm được khi văn bản căn đều 2 bên; lấn lề ở BẤT KỲ cạnh nào luôn phát hiện được (✗). Lề DƯỚI không bao giờ chứng minh được 'đạt' từ PDF: trang cuối chương/trang bị hình đẩy làm lề dưới đo được lớn hơn lề thật, và ngay trang đầy cũng chỉ kết thúc trong khoảng 1 dòng (~0.7cm > dung sai 0.3cm) trước lề -- nên điều khoản trả '?' khi không có vi phạm nào, không bao giờ '✓'. Muốn '✓' cần đọc thiết lập trang từ .docx gốc (chưa làm).",
+   "tolerance_policy": {
+    "a_do_nhieu": "trái/trên ≤0.04cm (3 luận văn Word), phải ≤0.12cm (mép phải không đều), WPS ≤0.06cm",
+    "b_khac_biet_that_nho_nhat": "0.5cm (vd lề 3.0 thay vì 3.5)",
+    "c_dung_sai_chon": "±0.15 cm",
+    "d_quy_tac": "nhiễu >= khác biệt nhỏ nhất => 'không kiểm được'; dung sai < nửa khác biệt và > nhiễu (assert trong compliance_checks_v1.py)",
+    "ly_do": "±0.15cm: rộng hơn nhiễu 0.12cm, hẹp hơn nửa (0.25cm) khác biệt 0.5cm. Lề dưới vẫn '?' vì lý do khác (chỉ trang đầy mới lộ lề dưới; sai số phương pháp ~0.7cm > dung sai), không phải do dung sai."
+   },
+   "depends_on": {
+    "*": [
+     "CAP-CONTENT-START",
+     "CAP-BODY-CLASSIFY"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "từ ngữ: mệnh lệnh",
+    "trigger_quote": "Sử dụng kiểu chữ Times New Roman (Unicode) cỡ 13",
+    "source": "docs/huong_dan_extracted_text.txt dòng 26",
+    "note": "Cùng câu mệnh lệnh \"Sử dụng…; lề trên 3.5 cm…\"."
+   }
+  },
+  {
+   "id": "FMT-PAGENUM-01",
+   "quote": "Số trang được đánh ở giữa, phía trên đầu mỗi trang giấy.",
+   "location": "2.1 Soạn thảo văn bản",
+   "level": "bắt buộc",
+   "data_source": "PDF layout (PyMuPDF, quét cả 2 vùng trên/dưới)",
+   "feasibility": "kiểm được",
+   "feasibility_reason": "Đã đo Việc 2 (2026-09-23) trên cả 3 tài liệu: phân biệt được rõ 3 kết luận (không có / có nhưng sai vị trí / có và đúng vị trí) -- xem eval/page_number_position_2026-09-23.json.",
+   "note": "Điều khoản MỚI được thêm vào registry theo yêu cầu (đã có sẵn từ trước trong FMT-MARGIN nhưng tách riêng cho rõ vì đây là điều khoản người review yêu cầu bổ sung tường minh).",
+   "depends_on": {
+    "*": [
+     "CAP-CONTENT-START"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "Số trang được đánh ở giữa, phía trên đầu mỗi trang giấy",
+    "source": "docs/huong_dan_extracted_text.txt dòng 26",
+    "note": "câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "FMT-INDENT-01",
+   "quote": "Dòng đầu tiên mỗi đoạn văn cách lề trái 1 tab.",
+   "location": "2.1 Soạn thảo văn bản",
+   "level": "bắt buộc",
+   "data_source": "PDF layout (so sánh x0 dòng đầu đoạn với x0 các dòng sau)",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "Việc 2 khảo sát ban đầu: baocao2 = 0 mẫu đo được trong 30 trang đầu (khả năng do 30 trang đầu là bìa/mục lục, chưa vào nội dung), bai_B chỉ 6 mẫu -- cỡ mẫu quá nhỏ để tin. Cần đo lại TỪ trang nội dung thật (dùng content_start_page đã xác định ở Việc 3) và với file mẫu vàng (Việc 5) để hiệu chỉnh giá trị '1 tab' ra bao nhiêu pt thực tế.",
+   "tolerance_policy": {
+    "a_do_nhieu": "0pt: cả 3 luận văn + WPS đo đúng 36.0pt (MAD 0)",
+    "b_khac_biet_that_nho_nhat": "lùi 1cm (28.35pt) thay vì 1 tab (36pt) = 7.65pt",
+    "c_dung_sai_chon": "±2.0 pt",
+    "d_quy_tac": "nhiễu >= khác biệt nhỏ nhất => 'không kiểm được'; dung sai < nửa khác biệt và > nhiễu (assert trong compliance_checks_v1.py)",
+    "ly_do": "±2pt: nhiễu đo bằng 0; hẹp hơn nửa (3.8pt) khác biệt 1cm vs 1 tab."
+   },
+   "depends_on": {
+    "*": [
+     "CAP-CONTENT-START",
+     "CAP-BODY-CLASSIFY"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "Dòng đầu tiên mỗi đoạn văn cách lề trái 1 tab",
+    "source": "docs/huong_dan_extracted_text.txt dòng 26",
+    "note": "câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "FMT-TABLE-ORIENT-01",
+   "quote": "Nếu có bảng, biểu, hình vẽ trình bày theo chiều ngang khổ giấy thì đầu bảng là lề trái của trang, nhưng nên hạn chế trình bày theo cách này.",
+   "location": "2.1 Soạn thảo văn bản",
+   "level": "khuyến nghị (\"nên hạn chế\")",
+   "data_source": "cả văn bản đã parse và layout PDF",
+   "feasibility": "không kiểm được",
+   "feasibility_reason": "Đòi hỏi phát hiện VÙNG bảng/hình xoay ngang trong 1 trang portrait tổng thể và xác định 'đầu bảng' của riêng vùng đó -- vượt quá khả năng phân tích layout hiện có (chỉ đọc span/dòng văn bản, không phân đoạn bảng/hình theo vùng xoay).",
+   "depends_on": {
+    "*": [
+     "CAP-CONTENT-START"
+    ]
+   },
+   "severity": {
+    "level": "khuyến nghị / lệch nhẹ",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "nhưng nên hạn chế trình bày theo cách này",
+    "source": "docs/huong_dan_extracted_text.txt dòng 26",
+    "note": "Cả câu bị \"nên hạn chế\" chi phối; phần \"đầu bảng là lề trái\" là khẳng định có thể được hiểu là bắt buộc khi đã dùng trang ngang. Dự án chọn mức thấp hơn (KHUYẾN NGHỊ) vì không tách được hai vế."
+   }
+  },
+  {
+   "id": "FMT-PAGESIZE-01",
+   "quote": "Ngoại trừ các Đồ án tốt nghiệp có tính đặc thù được quy định ở mục 5, các Khóa luận/Đồ án được in trên một mặt giấy trắng, theo chiều đứng (portrait), khổ A4 (210 x 297mm).",
+   "location": "2.1 Soạn thảo văn bản",
+   "level": "bắt buộc",
+   "level_note": "Mục 5 (ngoại lệ) đã bị loại khỏi phạm vi registry này (không phải CNTT) -- với CNTT, điều khoản này áp dụng KHÔNG NGOẠI LỆ.",
+   "data_source": "PDF layout",
+   "feasibility": "kiểm được",
+   "feasibility_reason": "Đã đo Việc 2: khổ giấy A4 đứng, đồng nhất 100% số trang trên cả 3 tài liệu thật -- độ tin cậy cao.",
+   "tolerance_policy": {
+    "a_do_nhieu": "baocao2 596×842 so với A4 595.28×841.89 lệch 0.73pt; bai_B/P2P/WPS lệch ≤0.05pt",
+    "b_khac_biet_that_nho_nhat": "Letter 612×792 lệch 16.7pt chiều rộng (và 49.9pt chiều cao)",
+    "c_dung_sai_chon": "±2.0 pt",
+    "d_quy_tac": "nhiễu >= khác biệt nhỏ nhất => 'không kiểm được'; dung sai < nửa khác biệt và > nhiễu (assert)",
+    "ly_do": "±2pt: rộng hơn nhiễu 0.73pt gần 3 lần, hẹp hơn nửa (8.35pt) khác biệt A4/Letter."
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "theo chiều đứng (portrait), khổ A4 (210 x 297mm)",
+    "source": "docs/huong_dan_extracted_text.txt dòng 27",
+    "note": "câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "FMT-PAGECOUNT-01",
+   "quote": "Nội dung trình bày đối với Khóa luận/Đồ án tối thiểu là 30 trang và không quá 80 trang (không bao gồm các trang bìa, bảng biểu, từ viết tắt, mục lục, tài liệu tham khảo, phụ lục).",
+   "location": "2.1 Soạn thảo văn bản",
+   "level": "bắt buộc",
+   "data_source": "văn bản đã parse (đếm trang loại trừ phần đầu/TLTK/phụ lục)",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "Đếm tổng số trang PDF thì dễ; loại trừ ĐÚNG các phần không tính (bìa/bảng biểu/từ viết tắt/mục lục/TLTK/phụ lục) đòi hỏi xác định ranh giới các phần đó chính xác -- có sẵn 1 phần cơ chế trong check_format_tool (content_start_index) nhưng chưa xác định điểm KẾT THÚC nội dung chính (trước TLTK/Phụ lục).",
+   "note": "MÂU THUẪN NỘI TẠI VĂN BẢN, CẦN GHI RÕ: mục này ghi 'tối thiểu 30 trang, không quá 80 trang', nhưng mục 'VỀ HÌNH THỨC TOÀN BỘ QUYỂN' (xem FMT-PAGECOUNT-02) lại ghi 'nội dung tối thiểu 40 trang'. Hai con số 30 và 40 KHÔNG khớp nhau trong CHÍNH văn bản gốc -- không phải lỗi trích dẫn của registry này.",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "tối thiểu là 30 trang và không quá 80 trang",
+    "source": "docs/huong_dan_extracted_text.txt dòng 27",
+    "note": "Con số tối thiểu/tối đa là ràng buộc định lượng nhưng không có \"phải\"; câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản. Không cài (trùng -02)."
+   }
+  },
+  {
+   "id": "STRUCT-CONTENT-PAGECOUNT-02",
+   "quote": "Nội dung Khóa luận/Đồ án: nội dung tối thiểu 40 trang đối với Khóa luận/Đồ án, trừ quy định riêng của từng ngành đào tạo (không bao gồm phụ lục).",
+   "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN (danh sách 13 phần cấu trúc quyển)",
+   "level": "bắt buộc",
+   "data_source": "văn bản đã parse",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "Cùng giới hạn kỹ thuật như FMT-PAGECOUNT-01 (cần xác định ranh giới nội dung chính vs phụ lục).",
+   "note": "SỬA LẠI GHI CHÚ TRƯỚC ĐÂY (eval/compliance_registry_STATUS_2026-09-23.md): ngưỡng '40 trang' KHÔNG PHẢI do dự án tự đặt -- nó CÓ THẬT trong văn bản, nguyên văn như trên. Quyết định CỦA DỰ ÁN chỉ là: DÙNG con số 40 này (thay vì 30 ở FMT-PAGECOUNT-01) làm ngưỡng sàn duy nhất, và KHÔNG kiểm trần 80 (vì trần chỉ xuất hiện ở mục 30-trang, không lặp lại ở mục 40-trang) -- tức dự án chọn áp dụng câu quy định Ở VỊ TRÍ THỨ 2 (mục cấu trúc quyển) làm chuẩn, bỏ qua ràng buộc trần của câu Ở VỊ TRÍ THỨ 1 (mục soạn thảo văn bản). Đây là 1 lựa chọn diễn giải hợp lý khi văn bản mâu thuẫn nội bộ, không phải bịa số. ĐÃ CÀI 2026-09-24: đếm từ trang CHƯƠNG 1 đến trang có dòng REFERENCES (trang REFERENCES tính 1 nếu phía trên còn nội dung). Ngưỡng 40 là câu quy định thật; dự án bỏ qua trần 80 (chỉ có ở câu 30 trang).",
+   "depends_on": {
+    "*": [
+     "CAP-CONTENT-START"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "nội dung tối thiểu 40 trang",
+    "source": "docs/huong_dan_extracted_text.txt dòng 188",
+    "note": "câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "SUBSEC-DEPTH-01",
+   "quote": "Tiểu mục chỉ nên trình bày tối đa 3 cấp độ. Các tiểu mục được trình bày bằng số và nhóm chữ số, với số thứ nhất chỉ số chương (Thí dụ: 4.1.2.1 chỉ tiểu mục 1, nhóm tiểu mục 2, mục 1, Chương 4).",
+   "location": "2.2 Tiểu mục",
+   "level": "khuyến nghị (\"chỉ nên\")",
+   "data_source": "văn bản đã parse (heading numbering)",
+   "feasibility": "kiểm được",
+   "feasibility_reason": "Regex đếm số cấp (đếm dấu chấm trong numbering \"N.N.N.N\") trực tiếp trên tiêu đề mục -- tất định, không cần layout.",
+   "depends_on": {
+    "*": [
+     "CAP-CONTENT-START"
+    ]
+   },
+   "severity": {
+    "level": "khuyến nghị / lệch nhẹ",
+    "basis": "từ ngữ: nên/hạn chế",
+    "trigger_quote": "Tiểu mục chỉ nên trình bày tối đa 3 cấp độ",
+    "source": "docs/huong_dan_extracted_text.txt dòng 29",
+    "note": "Lưu ý: lô 3 từng ghi \"bắt buộc\"; theo từ ngữ \"chỉ nên\" đây là KHUYẾN NGHỊ."
+   }
+  },
+  {
+   "id": "SUBSEC-MINCOUNT-01",
+   "quote": "Tại mỗi nhóm tiểu mục phải có ít nhất 02 tiểu mục, nghĩa là không thể có tiểu mục 2.1.1 mà không có tiểu mục 2.1.2 tiếp theo.",
+   "location": "2.2 Tiểu mục",
+   "level": "bắt buộc",
+   "data_source": "văn bản đã parse (heading numbering)",
+   "feasibility": "kiểm được",
+   "feasibility_reason": "Với danh sách số hiệu mục đã trích, kiểm tất định: mỗi tiền tố N.M có >=2 con trực tiếp hoặc 0 con -- không có trường hợp đúng 1 con.",
+   "depends_on": {
+    "*": [
+     "CAP-CONTENT-START"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "từ ngữ: phải/không được",
+    "trigger_quote": "Tại mỗi nhóm tiểu mục phải có ít nhất 02 tiểu mục",
+    "source": "docs/huong_dan_extracted_text.txt dòng 29",
+    "note": ""
+   }
+  },
+  {
+   "id": "TABFIG-NUMBERING-01",
+   "quote": "Việc đánh số các bảng biểu, hình vẽ, phương trình phải gắn với số chương và được đánh số theo thứ tự xuất hiện của Bảng biểu, hình vẽ, phương trình trong nội dung. Ví dụ: Hình 3.1, Hình 3.2, Hình 3.3 tương ứng là hình thứ 1, 2, 3 trong Chương 3; Phương trình (2.1), Phương trình (2.2)...",
+   "location": "2.3 Bảng biểu, hình vẽ, phương trình",
+   "level": "bắt buộc",
+   "data_source": "văn bản đã parse (regex Hình/Bảng/phương trình N.M)",
+   "feasibility": "kiểm được",
+   "feasibility_reason": "check_format_tool đã có cơ chế đếm/so khớp 'Hình x.y'/'Bảng x.y' (check_lists_vs_actual) -- mở rộng thêm kiểm tính LIÊN TỤC trong từng chương (1,2,3... không nhảy số) tương tự check_chapter_numbering đã có.",
+   "depends_on": {
+    "*": [
+     "CAP-CONTENT-START",
+     "CAP-CAPTION-DETECT"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "từ ngữ: phải/không được",
+    "trigger_quote": "phải gắn với số chương và được đánh số theo thứ tự xuất hiện",
+    "source": "docs/huong_dan_extracted_text.txt dòng 39",
+    "note": ""
+   }
+  },
+  {
+   "id": "TABFIG-CITATION-01",
+   "quote": "Mọi bảng biểu, hình vẽ lấy từ các nguồn khác phải được trích dẫn đầy đủ (theo hướng dẫn mục 2.5). Nguồn được trích dẫn phải được liệt kê chính xác trong Danh mục tài liệu tham khảo.",
+   "location": "2.3 Bảng biểu, hình vẽ, phương trình",
+   "level": "bắt buộc",
+   "data_source": "cả văn bản đã parse và layout (chú thích hình/bảng)",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "Có thể kiểm 'chú thích Hình/Bảng có xuất hiện mẫu trích dẫn (Tác giả, Năm) hay không' (áp dụng citation_presence_check.py cho riêng câu chú thích) -- nhưng KHÔNG thể tự động biết hình/bảng đó có THỰC SỰ lấy từ nguồn khác hay do sinh viên tự vẽ/tự đo (chỉ kiểm được điều kiện CẦN khi có trích dẫn, không kiểm được điều kiện ĐỦ khi thiếu).",
+   "depends_on": {
+    "*": [
+     "CAP-CONTENT-START",
+     "CAP-CAPTION-DETECT"
+    ]
+   },
+   "severity": {
+    "level": "nặng",
+    "basis": "chế tài",
+    "trigger_quote": "không được duyệt để bảo vệ",
+    "source": "docs/huong_dan_extracted_text.txt dòng 52",
+    "note": "Câu chế tài liệt kê rõ \"bảng biểu, hình vẽ, công thức, đồ thị, phương trình\" lấy của người khác mà không trích dẫn."
+   }
+  },
+  {
+   "id": "TABFIG-CAPTION-POS-01",
+   "quote": "Đầu đề của bảng, biểu ghi phía trên bảng, biểu; đầu đề của hình vẽ ghi phía dưới hình.",
+   "location": "2.3 Bảng biểu, hình vẽ, phương trình",
+   "level": "bắt buộc",
+   "data_source": "layout PDF (vị trí caption so với vùng bảng/hình)",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "CẬP NHẬT 2026-09-24: kiểm bằng hình học (bảng từ find_tables(), hình từ ảnh nhúng + cụm nét vẽ vector). Chỉ xét caption KHÔNG MƠ HỒ (đúng 1 bảng/hình trong 45pt và không caption khác tranh chấp trong 90pt) — luận văn thật dàn hình/bảng cách nhau ~45pt nên ~40% caption bị bỏ qua; bảng không kẻ ô không tìm được. ✗ khi có caption không mơ hồ đặt sai phía; ✓ chỉ khi mọi caption đều ghép được và đúng; còn lại '?'.",
+   "tolerance_policy": {
+    "a_do_nhieu": "không đo thấy chồng lấn nào trên 235 cặp caption-đối tượng (khe hở nhỏ nhất 0.68pt); làm tròn bbox ≤1pt",
+    "b_khac_biet_that_nho_nhat": "caption ở phía đối diện: khoảng cách ≥ chiều cao dòng caption ≈14pt",
+    "c_dung_sai_chon": "±2.0 pt",
+    "d_quy_tac": "nhiễu >= khác biệt nhỏ nhất => 'không kiểm được'; dung sai < nửa khác biệt và > nhiễu (assert trong compliance_checks_v1.py)",
+    "ly_do": "cho phép chồng lấn ≤2pt khi xác định phía; hẹp hơn nửa (7pt) khác biệt phía trên/dưới."
+   },
+   "depends_on": {
+    "*": [
+     "CAP-CONTENT-START",
+     "CAP-CAPTION-DETECT"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "Đầu đề của bảng, biểu ghi phía trên bảng, biểu",
+    "source": "docs/huong_dan_extracted_text.txt dòng 41",
+    "note": "câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "TABFIG-MENTION-01",
+   "quote": "Khi đề cập đến các bảng biểu và hình vẽ phải nêu rõ số của hình và bảng biểu đó, ví dụ \"… được nêu trong Bảng 4.1\" hoặc \"xem Hình 3.4\".",
+   "location": "2.3 Bảng biểu, hình vẽ, phương trình (xuất hiện lặp lại 2 lần trong mục này, dòng 41 và dòng 47 của văn bản trích)",
+   "level": "bắt buộc",
+   "data_source": "văn bản đã parse (đối chiếu số hiệu Hình/Bảng xuất hiện trong caption với số hiệu được nhắc trong đoạn văn thân bài)",
+   "feasibility": "kiểm được",
+   "feasibility_reason": "Với mỗi caption 'Hình N.M'/'Bảng N.M' tìm được, kiểm tra CHUỖI 'Hình N.M'/'Bảng N.M' đó có xuất hiện ở BẤT KỲ vị trí nào khác ngoài chính caption hay không (regex tất định) -- không cần hiểu ngữ nghĩa, chỉ cần đối chiếu chuỗi.",
+   "note": "Điều khoản mới thêm khi cài đặt (lần góp ý thứ 12) -- nguyên văn đã có sẵn trong bản trích Việc 1 nhưng chưa được tách thành entry riêng ở registry ban đầu.",
+   "depends_on": {
+    "*": [
+     "CAP-CONTENT-START",
+     "CAP-CAPTION-DETECT"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "từ ngữ: phải/không được",
+    "trigger_quote": "phải nêu rõ số của hình và bảng biểu đó",
+    "source": "docs/huong_dan_extracted_text.txt dòng 41",
+    "note": ""
+   }
+  },
+  {
+   "id": "ABBR-USAGE-01",
+   "quote": "Không lạm dụng việc viết tắt. Chỉ viết tắt những từ, cụm từ hoặc thuật ngữ được sử dụng nhiều lần trong Khóa luận/Đồ án. Không viết tắt những cụm từ dài, những mệnh đề hoặc những cụm từ ít xuất hiện.",
+   "location": "2.4 Viết tắt",
+   "level": "khuyến nghị",
+   "data_source": "văn bản đã parse",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "CẬP NHẬT 2026-09-24: quy định chỉ ghi định tính ('nhiều lần', 'ít xuất hiện') — dự án ĐẶT ngưỡng: chữ viết tắt CHẮC CHẮN (thuộc whitelist CNTT eval/it_acronym_whitelist.txt, hoặc có trong danh mục viết tắt của bài, hoặc có dạng '(XXX)') dùng < 3 lần trong thân bài bị flag (✗, mức khuyến nghị). Token in hoa không xác định được có phải viết tắt → '?'. Phần 'không viết tắt cụm từ dài/mệnh đề' vẫn không kiểm được.",
+   "depends_on": {
+    "*": [
+     "CAP-CONTENT-START"
+    ]
+   },
+   "severity": {
+    "level": "khuyến nghị / lệch nhẹ",
+    "basis": "từ ngữ: nên/hạn chế",
+    "trigger_quote": "Không lạm dụng việc viết tắt",
+    "source": "docs/huong_dan_extracted_text.txt dòng 50",
+    "note": ""
+   }
+  },
+  {
+   "id": "ABBR-FIRSTDEF-01",
+   "quote": "Nếu cần viết tắt những từ, thuật ngữ, tên các cơ quan, tổ chức... thì được viết tắt sau lần viết thứ nhất có kèm theo chữ viết tắt trong ngoặc đơn.",
+   "location": "2.4 Viết tắt",
+   "level": "bắt buộc",
+   "data_source": "văn bản đã parse (NLP phát hiện định nghĩa lần đầu)",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "Có thể dò mẫu 'Cụm từ đầy đủ (VIẾT TẮT)' xuất hiện trước lần dùng viết tắt trần đầu tiên -- độ chính xác phụ thuộc cách viết của từng sinh viên, dễ báo sai (false positive/negative) hơn các điều khoản định dạng thuần túy.",
+   "depends_on": {
+    "*": [
+     "CAP-CONTENT-START"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "được viết tắt sau lần viết thứ nhất",
+    "source": "docs/huong_dan_extracted_text.txt dòng 50",
+    "note": "câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "ABBR-LIST-01",
+   "quote": "Nếu có quá nhiều chữ viết tắt thì phải có bảng danh mục các chữ viết tắt (xếp theo thứ tự A, B, C) ở phần đầu Khóa luận/Đồ án.",
+   "location": "2.4 Viết tắt",
+   "level": "bắt buộc (khi vượt ngưỡng)",
+   "data_source": "văn bản đã parse (đếm acronym + kiểm tồn tại mục Danh mục viết tắt)",
+   "feasibility": "kiểm được",
+   "feasibility_reason": "Ngưỡng 'quá nhiều' KHÔNG được quy định cụ thể trong văn bản -- DỰ ÁN TỰ ĐẶT: 5 acronym KHÁC NHAU. Đây là quyết định đã chốt của người review, không phải suy đoán của registry.",
+   "depends_on": {
+    "*": [
+     "CAP-CONTENT-START"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "từ ngữ: phải/không được",
+    "trigger_quote": "thì phải có bảng danh mục các chữ viết tắt",
+    "source": "docs/huong_dan_extracted_text.txt dòng 50",
+    "note": "Chỉ khi \"quá nhiều chữ viết tắt\" (ngưỡng do dự án đặt)."
+   }
+  },
+  {
+   "id": "CITE-DUTY-01",
+   "quote": "Ý kiến, khái niệm, phân tích, phát biểu, diễn đạt... có ý nghĩa, mang tính chất gợi ý không phải của riêng tác giả và các tham khảo khác được sử dụng trong Khóa luận/Đồ án (bao gồm cả các công bố trước đó của chính tác giả) phải được trích dẫn và chỉ rõ nguồn trong Danh mục tài liệu tham khảo của Khóa luận/Đồ án. Nếu sử dụng tài liệu của người khác và của đồng tác giả (bảng biểu, hình vẽ, công thức, đồ thị, phương trình, ý tưởng...) mà không trích dẫn tác giả và nguồn tài liệu thì Khóa luận/Đồ án không được duyệt để bảo vệ.",
+   "location": "2.5 Tài liệu tham khảo và cách trích dẫn",
+   "level": "bắt buộc (hậu quả nghiêm trọng nếu vi phạm: không được duyệt bảo vệ)",
+   "data_source": "cả văn bản đã parse và kiến thức miền (biết ý nào 'không phải của tác giả')",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "ĐÂY LÀ GIỚI HẠN CỐT LÕI CỦA CẢ NHÓM TRÍCH DẪN: có thể đo TẤT ĐỊNH 'bài có/không có bất kỳ trích dẫn nào trong thân bài' (citation_presence_check.py đã làm) và 'câu nào bị pipeline5 gắn cờ là có khả năng cần trích dẫn nhưng không có' (unattributed_quality_claim/opinion_attribution). KHÔNG kiểm được tất định CÂU NÀO thực sự chứa ý tưởng/số liệu của người khác -- việc đó cần hiểu ngữ nghĩa/kiến thức miền, đây chính là lý do pipeline5 dùng LLM (GPT-4o-mini) thay vì regex cho bước PHÁT HIỆN, còn citation_presence_check chỉ làm bước XÁC MINH tất định sau đó.",
+   "depends_on": {
+    "CITE-DUTY-01/xref": [
+     "CAP-REFLIST-PARSE"
+    ]
+   },
+   "severity": {
+    "level": "nặng",
+    "basis": "chế tài",
+    "trigger_quote": "không được duyệt để bảo vệ",
+    "source": "docs/huong_dan_extracted_text.txt dòng 52",
+    "note": "Điều khoản DUY NHẤT trong văn bản nêu chế tài. Áp dụng cho cả nhánh presence và xref."
+   }
+  },
+  {
+   "id": "CITE-COMMONKNOWLEDGE-01",
+   "quote": "Không trích dẫn những kiến thức phổ biến, mọi người đều biết tránh làm nặng nề phần tham khảo trích dẫn.",
+   "location": "2.5 Tài liệu tham khảo và cách trích dẫn",
+   "level": "khuyến nghị (miễn trừ)",
+   "data_source": "kiến thức miền",
+   "feasibility": "không kiểm được",
+   "feasibility_reason": "Ranh giới 'kiến thức phổ biến' hoàn toàn định tính, không có tiêu chí đo được.",
+   "severity": {
+    "level": "khuyến nghị / lệch nhẹ",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "tránh làm nặng nề phần tham khảo trích dẫn",
+    "source": "docs/huong_dan_extracted_text.txt dòng 53",
+    "note": "Mệnh lệnh phủ định nhưng nêu mục đích bằng \"tránh\"; không cài."
+   }
+  },
+  {
+   "id": "CITE-INDIRECT-01",
+   "quote": "Nếu tác giả không có điều kiện tiếp cận được một tài liệu gốc mà phải trích dẫn thông qua một tài liệu khác của một tác giả khác, thì phải nêu rõ cách trích dẫn... và hạn chế tối đa hình thức này.",
+   "location": "2.5 Tài liệu tham khảo và cách trích dẫn",
+   "level": "khuyến nghị",
+   "data_source": "văn bản đã parse",
+   "feasibility": "không kiểm được",
+   "feasibility_reason": "Không có mẫu chuỗi đặc trưng để nhận diện trích dẫn gián tiếp một cách tất định (khác biệt với trích dẫn trực tiếp thường không rõ về mặt cú pháp bề mặt).",
+   "severity": {
+    "level": "khuyến nghị / lệch nhẹ",
+    "basis": "từ ngữ: nên/hạn chế",
+    "trigger_quote": "hạn chế tối đa hình thức này",
+    "source": "docs/huong_dan_extracted_text.txt dòng 54",
+    "note": "Không cài."
+   }
+  },
+  {
+   "id": "CITE-LONGQUOTE-01",
+   "quote": "Nếu cần trích dẫn dài hơn thì phải tách phần này thành một đoạn riêng khỏi phần nội dung đang trình bày, in nghiêng, với lề trái lùi vào thêm 2 cm. Khi mở đầu và kết thúc đoạn trích này không phải sử dụng dấu ngoặc kép.",
+   "location": "2.5 Tài liệu tham khảo và cách trích dẫn",
+   "level": "bắt buộc (khi áp dụng)",
+   "data_source": "layout PDF (in nghiêng + độ lùi lề trái)",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "Cần TRƯỚC TIÊN phát hiện được đoạn nào LÀ 1 trích dẫn dài (phụ thuộc CITE-INDIRECT-01/CITE-DUTY-01 không kiểm được tất định) -- nếu có ứng viên rồi thì kiểm in nghiêng + độ lùi +2cm bằng layout là khả thi (đã có flags/x0 measurement).",
+   "depends_on": {
+    "*": [
+     "CAP-CONTENT-START"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "từ ngữ: phải/không được",
+    "trigger_quote": "thì phải tách phần này thành một đoạn riêng",
+    "source": "docs/huong_dan_extracted_text.txt dòng 54",
+    "note": ""
+   }
+  },
+  {
+   "id": "CITE-INTEXT-FORMAT-01",
+   "quote": "Việc trích dẫn các tài liệu ở Danh mục tài liệu tham khảo thường được đặt trong ngoặc đơn gồm tác giả và năm xuất bản, ví dụ: (Smith, 2010). Đối với phần trích dẫn từ nhiều tài liệu khác nhau, tài liệu được đặt trong cùng ngoặc đơn và cách nhau dấu chấm phẩy, theo thứ tự năm xuất bản, ví dụ: (Richards, 1997; Duddle, 2009; Simon, Smith & West, 2009)",
+   "location": "2.5 Tài liệu tham khảo và cách trích dẫn",
+   "level": "bắt buộc",
+   "data_source": "văn bản đã parse (regex APA)",
+   "feasibility": "kiểm được",
+   "feasibility_reason": "Chính là APA_CITATION_PATTERN đã cài trong checker/citation_presence_check.py (tái sử dụng từ check_format_tool). Đã XÁC MINH thực nghiệm (Việc 1, 2026-09-23, kiểm cả trên PDF gốc lẫn văn bản đã parse, khớp 100%): CẢ 3 TÀI LIỆU THẬT ĐỀU CÓ 0 TRÍCH DẪN THEO ĐÚNG MẪU NÀY.",
+   "depends_on": {
+    "*": [
+     "CAP-CONTENT-START"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "tài liệu được đặt trong cùng ngoặc đơn và cách nhau dấu chấm phẩy",
+    "source": "docs/huong_dan_extracted_text.txt dòng 55",
+    "note": "Vế nhiều tài liệu là câu khẳng định; vế đầu dùng \"thường được đặt trong ngoặc đơn\" (mềm) — phép kiểm chỉ ép vế sau. câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "CITE-AUTHOR-COUNT-01",
+   "quote": "Với tài liệu tham khảo có 1 tác giả... Họ (Năm xuất bản). Với tài liệu tham khảo có 2 tác giả... Họ tác giả 1 và Họ tác giả 2 (Năm xuất bản). Với TLTK có 3 tác giả trở lên... Họ tác giả 1 và cộng sự (Năm xuất bản).",
+   "location": "2.5 Tài liệu tham khảo và cách trích dẫn (ví dụ minh họa)",
+   "level": "bắt buộc",
+   "data_source": "văn bản đã parse",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "Có thể kiểm PATTERN xuất hiện đúng dạng (1-tác-giả / 2-tác-giả-'và' / 'và cộng sự') -- KHÔNG kiểm được liệu số tác giả dùng 'và cộng sự' có THỰC SỰ >=3 người hay không (cần đối chiếu với entry đầy đủ trong Danh mục TLTK, khả thi nếu làm bước đối chiếu chéo, chưa cài).",
+   "depends_on": {
+    "*": [
+     "CAP-CONTENT-START"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "Họ tác giả 1 và cộng sự (Năm xuất bản)",
+    "source": "docs/huong_dan_extracted_text.txt dòng 61",
+    "note": "câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "REFLIST-STRUCTURE-01",
+   "quote": "Danh mục tài liệu tham khảo được chia thành các mục sau: Văn bản quy phạm pháp luật (nếu có); Tài liệu tham khảo (trích dẫn theo kiểu APA (American Psychological Association)).",
+   "location": "2.6 Cách trình bày Danh mục tài liệu tham khảo",
+   "level": "bắt buộc",
+   "data_source": "văn bản đã parse (heading trong mục References)",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "Phát hiện 2 heading con (Văn bản QPPL / Tài liệu tham khảo) trong section References -- khả thi bằng regex, nhưng 'Văn bản QPPL (nếu có)' là tùy chọn nên thiếu không nhất thiết là lỗi.",
+   "depends_on": {
+    "*": [
+     "CAP-REFLIST-PARSE"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "Danh mục tài liệu tham khảo được chia thành các mục sau",
+    "source": "docs/huong_dan_extracted_text.txt dòng 63",
+    "note": "câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "REFLIST-APA-STYLE-01",
+   "quote": "Tài liệu tham khảo được trích dẫn theo kiểu APA (American Psychological Association) sử dụng từ phiên bản thứ 6 trở đi.",
+   "location": "2.6.2 Trình bày Tài liệu tham khảo",
+   "level": "bắt buộc",
+   "data_source": "văn bản đã parse (khuôn dạng từng mục trong Danh mục TLTK)",
+   "feasibility": "kiểm được",
+   "feasibility_reason": "ĐIỀU KHOẢN MỚI theo yêu cầu người review, phát sinh trực tiếp từ phát hiện thực nghiệm: cả 3 tài liệu thật đang dùng khuôn IEEE cho Danh mục tham khảo (dạng 'Tác giả viết tắt., \"Tên bài,\" Hội nghị/Tạp chí, vol, năm. [Online].', ví dụ baocao2 ref#1: 'P. Lewis et al., \"Retrieval-Augmented Generation...,\" NeurIPS, vol. 33, 2020. [Online].') -- KHÁC hẳn khuôn APA quy định ('Tác giả, Tên viết tắt. (Năm). Tên sách. Nơi xuất bản: Nhà xuất bản.', ví dụ mẫu trong văn bản: 'Smith, R. (2010). Rethinking teacher education... Sydney, Australia: AACLM Press.'). Có thể kiểm bằng cách nhận dạng KHUÔN của từng mục: APA có '(Năm).' ngay sau tên tác giả; IEEE có dấu ngoặc kép quanh tên bài + không có '(Năm)' ngay sau tác giả + thường có '[Online]'/'vol.'/số trang dạng 'pp.'.",
+   "depends_on": {
+    "*": [
+     "CAP-REFLIST-PARSE"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "trích dẫn theo kiểu APA",
+    "source": "docs/huong_dan_extracted_text.txt dòng 65",
+    "note": "câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "REFLIST-SORT-01",
+   "quote": "Tài liệu tham khảo xếp riêng theo từng ngôn ngữ (Việt, Anh, Pháp, Đức, Nga, Trung, Nhật…); hoặc chia thành hai phần: Tiếng Việt, Tiếng nước ngoài... Tài liệu tham khảo xếp theo thứ tự ABC họ tên tác giả.",
+   "location": "2.6.2 Trình bày Tài liệu tham khảo",
+   "level": "bắt buộc",
+   "data_source": "văn bản đã parse",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "Kiểm thứ tự ABC theo họ tác giả trong 1 khối ngôn ngữ là khả thi (regex tách tên tác giả đầu mỗi entry + so sánh sắp xếp) -- nhưng NHẬN DIỆN đúng khối ngôn ngữ (Tiếng Việt vs nước ngoài) cần heuristic riêng (dựa dấu tiếng Việt trong entry), độ tin cậy trung bình.",
+   "depends_on": {
+    "*": [
+     "CAP-REFLIST-PARSE"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "xếp riêng theo từng ngôn ngữ",
+    "source": "docs/huong_dan_extracted_text.txt dòng 79",
+    "note": "Thứ tự ABC nằm ở câu kế tiếp trong mục 2.6; câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "REFLIST-FORMAT-BOOK-01",
+   "quote": "Tài liệu tham khảo là sách phải ghi đầy đủ các thông tin sau: Tác giả A, Tác giả B. (Năm xuất bản). Tên sách. Nơi xuất bản: Nhà xuất bản.",
+   "location": "2.6.2 Trình bày Tài liệu tham khảo",
+   "level": "bắt buộc",
+   "data_source": "văn bản đã parse",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "Đại diện cho 6 khuôn dạng theo loại nguồn khác nhau mà văn bản liệt kê (sách/bài báo tạp chí/chương sách/kỷ yếu hội nghị/khóa luận-đồ án/tổ chức/internet -- xem REFLIST-FORMAT-* khác). Format-matching khả thi bằng regex cho từng khuôn, nhưng cần biết TRƯỚC loại nguồn của từng entry (sách khác bài báo khác kỷ yếu) -- việc phân loại tự động này chưa có, độ tin cậy sẽ thấp nếu làm 1 regex chung cho tất cả entry.",
+   "depends_on": {
+    "*": [
+     "CAP-REFLIST-PARSE",
+     "CAP-REFLIST-TYPE"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "từ ngữ: phải/không được",
+    "trigger_quote": "phải ghi đầy đủ các thông tin sau",
+    "source": "docs/huong_dan_extracted_text.txt dòng 84",
+    "note": ""
+   }
+  },
+  {
+   "id": "REFLIST-FORMAT-JOURNAL-01",
+   "quote": "Tài liệu tham khảo là bài báo đăng trên tạp chí khoa học phải ghi đầy đủ các thông tin sau: Tác giả A, Tác giả B. (Năm công bố). Tên bài báo. Tên tạp chí, Volume (Số tạp chí), số trang bắt đầu – số trang kết thúc. DOI: (nếu có)",
+   "location": "2.6.2 Trình bày Tài liệu tham khảo",
+   "level": "bắt buộc",
+   "data_source": "văn bản đã parse",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "Cùng giới hạn như REFLIST-FORMAT-BOOK-01.",
+   "depends_on": {
+    "*": [
+     "CAP-REFLIST-PARSE",
+     "CAP-REFLIST-TYPE"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "từ ngữ: phải/không được",
+    "trigger_quote": "phải ghi đầy đủ các thông tin sau",
+    "source": "docs/huong_dan_extracted_text.txt dòng 84",
+    "note": ""
+   }
+  },
+  {
+   "id": "REFLIST-FORMAT-CHAPTER-01",
+   "quote": "Tài liệu tham khảo là một chương trong một quyển sách phải ghi đầy đủ các thông tin sau: Tác giả chương sách A, Tác giả chương sách B. (Năm xuất bản). Tên chương tham khảo. In Biên tập viên (Ed(s).), Tên sách (số trang bắt đầu – số trang kết thúc). Nơi xuất bản: Nhà xuất bản.",
+   "location": "2.6.2 Trình bày Tài liệu tham khảo",
+   "level": "bắt buộc",
+   "data_source": "văn bản đã parse",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "Cùng giới hạn như REFLIST-FORMAT-BOOK-01.",
+   "depends_on": {
+    "*": [
+     "CAP-REFLIST-PARSE",
+     "CAP-REFLIST-TYPE"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "từ ngữ: phải/không được",
+    "trigger_quote": "phải ghi đầy đủ các thông tin sau",
+    "source": "docs/huong_dan_extracted_text.txt dòng 84",
+    "note": ""
+   }
+  },
+  {
+   "id": "REFLIST-FORMAT-CONFERENCE-01",
+   "quote": "Tài liệu tham khảo là báo cáo khoa học được đăng tải trên Kỷ yếu của Hội nghị khoa học phải ghi đầy đủ các thông tin sau: Tác giả A, Tác giả B. (Năm công bố). Tên bài báo cáo. In Biên tập viên (Ed(s).), Tên kỷ yếu hội nghị (số trang bắt đầu – số trang kết thúc). Nơi xuất bản: Nhà xuất bản.",
+   "location": "2.6.2 Trình bày Tài liệu tham khảo",
+   "level": "bắt buộc",
+   "data_source": "văn bản đã parse",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "Cùng giới hạn như REFLIST-FORMAT-BOOK-01.",
+   "depends_on": {
+    "*": [
+     "CAP-REFLIST-PARSE",
+     "CAP-REFLIST-TYPE"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "từ ngữ: phải/không được",
+    "trigger_quote": "phải ghi đầy đủ các thông tin sau",
+    "source": "docs/huong_dan_extracted_text.txt dòng 84",
+    "note": ""
+   }
+  },
+  {
+   "id": "REFLIST-FORMAT-THESIS-01",
+   "quote": "Tài liệu tham khảo là Khóa luận/Đồ án... phải ghi đầy đủ các thông tin sau: Tác giả. (Năm công bố). Tên Khóa luận/Đồ án (Thể loại). Tên cơ sở đào tạo, Quốc gia.",
+   "location": "2.6.2 Trình bày Tài liệu tham khảo",
+   "level": "bắt buộc",
+   "data_source": "văn bản đã parse",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "Cùng giới hạn như REFLIST-FORMAT-BOOK-01.",
+   "depends_on": {
+    "*": [
+     "CAP-REFLIST-PARSE",
+     "CAP-REFLIST-TYPE"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "từ ngữ: phải/không được",
+    "trigger_quote": "phải ghi đầy đủ các thông tin sau",
+    "source": "docs/huong_dan_extracted_text.txt dòng 84",
+    "note": ""
+   }
+  },
+  {
+   "id": "REFLIST-FORMAT-ORG-01",
+   "quote": "Tài liệu tham khảo có tác giả là các hiệp hội hoặc tổ chức phải ghi đầy đủ các thông tin sau: Tên hiệp hội hoặc tổ chức. (Năm xuất bản). Tên tài liệu. Nơi xuất bản: Nhà xuất bản.",
+   "location": "2.6.2 Trình bày Tài liệu tham khảo",
+   "level": "bắt buộc",
+   "data_source": "văn bản đã parse",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "Cùng giới hạn như REFLIST-FORMAT-BOOK-01.",
+   "depends_on": {
+    "*": [
+     "CAP-REFLIST-PARSE",
+     "CAP-REFLIST-TYPE"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "từ ngữ: phải/không được",
+    "trigger_quote": "phải ghi đầy đủ các thông tin sau",
+    "source": "docs/huong_dan_extracted_text.txt dòng 84",
+    "note": ""
+   }
+  },
+  {
+   "id": "REFLIST-FORMAT-INTERNET-01",
+   "quote": "Tài liệu tham khảo từ hệ thống internet phải ghi đầy đủ các thông tin sau: Tác giả A, Tác giả B. (Năm tài liệu). Tên tài liệu. Thời gian truy cập, đường dẫn.",
+   "location": "2.6.2 Trình bày Tài liệu tham khảo",
+   "level": "bắt buộc",
+   "data_source": "văn bản đã parse",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "Đây là khuôn DỄ kiểm nhất trong nhóm REFLIST-FORMAT-* vì có URL rõ ràng làm mỏ neo (regex URL + kiểm '(Năm)' đứng trước tên tài liệu) -- độ tin cậy cao hơn các khuôn khác.",
+   "depends_on": {
+    "*": [
+     "CAP-REFLIST-PARSE",
+     "CAP-REFLIST-TYPE"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "từ ngữ: phải/không được",
+    "trigger_quote": "phải ghi đầy đủ các thông tin sau",
+    "source": "docs/huong_dan_extracted_text.txt dòng 84",
+    "note": ""
+   }
+  },
+  {
+   "id": "LEGALDOC-FORMAT-01",
+   "quote": "Đối với đạo luật/bộ luật: Tên đạo luật/bộ luật – (số hiệu đạo luật/bộ luật) – ngày ban hành. Ví dụ: Luật Doanh nghiệp (Luật số 68/2014/QH13) ngày 26/12/2014. Đối với văn bản quy phạm pháp luật dưới luật: Loại văn bản – số hiệu văn bản – cơ quan ban hành – ngày ban hành – tiêu đề văn bản. Ví dụ: Nghị định số 23/2015/NĐ-CP của Chính phủ ngày 16/02/2015...",
+   "location": "2.6.1 Trình bày Văn bản quy phạm pháp luật",
+   "level": "bắt buộc (khi có văn bản QPPL)",
+   "data_source": "văn bản đã parse (regex số hiệu văn bản)",
+   "feasibility": "kiểm được",
+   "feasibility_reason": "LEGAL_DOC_PATTERN đã cài trong citation_presence_check.py (regex 'N/NĂM/MÃ-CP' kiểu) khớp trực tiếp mẫu 'Luật số 68/2014/QH13'/'Nghị định số 23/2015/NĐ-CP' trong văn bản gốc -- đã validate cú pháp regex khớp đúng 2 ví dụ trong chính văn bản quy định.",
+   "depends_on": {
+    "*": [
+     "CAP-REFLIST-PARSE"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "Đối với đạo luật/bộ luật",
+    "source": "docs/huong_dan_extracted_text.txt dòng 71",
+    "note": "câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "APPENDIX-01",
+   "quote": "Phần này bao gồm những nội dung cần thiết nhằm minh họa hoặc hỗ trợ cho nội dung Khóa luận/Đồ án như số liệu, biểu mẫu, tranh ảnh,…; nếu sử dụng những câu trả lời cho một bảng câu hỏi thì bảng câu hỏi mẫu này phải được đưa vào phần Phụ lục ở dạng nguyên bản... Phụ lục không được dày hơn phần chính của Khóa luận/Đồ án.",
+   "location": "2.7 Phụ lục",
+   "level": "bắt buộc (khi có phụ lục)",
+   "data_source": "văn bản đã parse (đếm trang)",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "'Phụ lục không dày hơn phần chính' kiểm được dễ (so sánh số trang 2 phần) NẾU đã xác định đúng ranh giới 2 phần (phụ thuộc FMT-PAGECOUNT-01/STRUCT-CONTENT-PAGECOUNT-02). Phần 'bảng câu hỏi nguyên bản' không kiểm được (cần biết nội dung có phải bảng câu hỏi khảo sát hay không).",
+   "depends_on": {
+    "*": [
+     "CAP-CONTENT-START"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "từ ngữ: phải/không được",
+    "trigger_quote": "Phụ lục không được dày hơn phần chính",
+    "source": "docs/huong_dan_extracted_text.txt dòng 175",
+    "note": ""
+   }
+  },
+  {
+   "id": "STRUCT13-COVER-01",
+   "quote": "Trang bìa chính: nội dung ghi theo Mẫu 1, Mẫu 1E.",
+   "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 1/13",
+   "level": "bắt buộc",
+   "data_source": "cả văn bản đã parse và layout (cỡ chữ heading)",
+   "feasibility": "kiểm được",
+   "feasibility_reason": "ĐÃ CÀI SẴN trong check_format_tool/check_format/config.py (FRONT_MATTER_VN/EN, mục 'bia_chinh_*') -- tái sử dụng trực tiếp, không viết lại.",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "Trang bìa chính: nội dung ghi theo Mẫu 1",
+    "source": "docs/huong_dan_extracted_text.txt dòng 178",
+    "note": "Mức của điều khoản. Lệch chính tả/biến thể ngôn ngữ so với dòng cố định của Mẫu (LABOR vs LABOUR) được hạ xuống KHUYẾN NGHỊ/LỆCH NHẸ ở mức từng finding. câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "STRUCT13-SUBCOVER-01",
+   "quote": "Trang bìa phụ: nội dung ghi theo Mẫu 2, Mẫu 2E.",
+   "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 2/13",
+   "level": "bắt buộc",
+   "data_source": "cả văn bản đã parse và layout",
+   "feasibility": "kiểm được",
+   "feasibility_reason": "Đã cài sẵn (config.py mục 'bia_phu').",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "Trang bìa phụ: nội dung ghi theo Mẫu 2",
+    "source": "docs/huong_dan_extracted_text.txt dòng 179",
+    "note": "Như COVER. câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "STRUCT13-THANKS-01",
+   "quote": "Trang Lời cảm ơn: viết ngắn gọn, thể hiện sự biết ơn... theo Mẫu 3, Mẫu 3E.",
+   "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 3/13",
+   "level": "bắt buộc",
+   "data_source": "cả văn bản đã parse và layout",
+   "feasibility": "kiểm được",
+   "feasibility_reason": "Đã cài sẵn (config.py mục 'loi_cam_on'). 'Viết ngắn gọn' (định tính) không kiểm được, nhưng SỰ HIỆN DIỆN của trang thì kiểm được.",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "Trang Lời cảm ơn",
+    "source": "docs/huong_dan_extracted_text.txt dòng 180",
+    "note": "câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "STRUCT13-DECLARATION-01",
+   "quote": "Trang Lời cam đoan: nội dung ghi theo Mẫu 4-1, Mẫu 4-1E và Mẫu 4-2, Mẫu 4-2E (có đủ chữ ký).",
+   "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 4/13",
+   "level": "bắt buộc",
+   "data_source": "cả văn bản đã parse và layout",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "Đã cài sẵn phát hiện SỰ HIỆN DIỆN trang (config.py mục 'loi_cam_doan_*'). 'Có đủ chữ ký' KHÔNG kiểm được từ PDF text layer (chữ ký là ảnh/nét vẽ, cần phân tích ảnh riêng, ngoài phạm vi hiện tại).",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "Trang Lời cam đoan",
+    "source": "docs/huong_dan_extracted_text.txt dòng 181",
+    "note": "câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "STRUCT13-TASKSHEET-01",
+   "quote": "Phiếu giao nhiệm vụ (các ngành Khoa Khoa học Ứng dụng, Khoa Kỹ thuật công trình, Khoa Dược, Khoa Điện – điện tử,…) có đầy đủ chữ ký của Giảng viên hướng dẫn và Trưởng bộ môn/Lãnh đạo Khoa;",
+   "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 5/13",
+   "level": "TẮT (không áp dụng Khoa CNTT)",
+   "data_source": "n/a",
+   "feasibility": "n/a — đã tắt theo phạm vi",
+   "feasibility_reason": "Nguyên văn liệt kê rõ CHỈ áp dụng cho Khoa Khoa học Ứng dụng, Khoa Kỹ thuật công trình, Khoa Dược, Khoa Điện – điện tử -- KHÔNG có Khoa CNTT trong danh sách. Giữ trong registry (không xóa) để tường minh lý do tắt, theo đúng yêu cầu người review.",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "Phiếu giao nhiệm vụ",
+    "source": "docs/huong_dan_extracted_text.txt dòng 182",
+    "note": "TẮT theo quyết định phạm vi (Khoa CNTT không áp dụng)."
+   }
+  },
+  {
+   "id": "STRUCT13-ABSTRACT-01",
+   "quote": "Tóm tắt/Abstract: trình bày tóm tắt vấn đề nghiên cứu... trong vòng 1-2 trang Mẫu 5 (viết bằng tiếng Anh và tiếng Việt).",
+   "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 6/13",
+   "level": "bắt buộc",
+   "data_source": "cả văn bản đã parse và layout",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "Sự hiện diện của cả Tóm tắt + Abstract đã cài sẵn. Giới hạn '1-2 trang' cần xác định đúng ranh giới trang bắt đầu/kết thúc mục này -- chưa cài, độ tin cậy trung bình nếu làm.",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "Tóm tắt/Abstract: trình bày tóm tắt",
+    "source": "docs/huong_dan_extracted_text.txt dòng 183",
+    "note": "câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   },
+   "note_length": "Lô 5: độ dài 1-2 trang đã cài (sub length-vi, length-en). Câu gốc \"trong vòng 1-2 trang\" không nói rõ là mỗi ngôn ngữ hay tổng; dự án hiểu là mỗi ngôn ngữ."
+  },
+  {
+   "id": "STRUCT13-TOC-01",
+   "quote": "Mục lục: đưa đầy đủ tiêu đề chương, mục của nội dung Khóa luận/Đồ án bắt đầu từ Lời nói đầu đến Danh mục tài liệu tham khảo Mẫu 6, Mẫu 6E.",
+   "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 7/13",
+   "level": "bắt buộc",
+   "data_source": "văn bản đã parse",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "Sự hiện diện trang Mục lục kiểm dễ. Đối chiếu 'đầy đủ' (mục lục liệt kê ĐÚNG toàn bộ heading thật trong bài, không thiếu/thừa) khả thi bằng cách so khớp danh sách heading trích từ mục lục với danh sách heading thật trong nội dung -- CHƯA cài, độ phức tạp trung bình.",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "Mục lục: đưa đầy đủ tiêu đề chương",
+    "source": "docs/huong_dan_extracted_text.txt dòng 184",
+    "note": "câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "STRUCT13-FIGLIST-01",
+   "quote": "Danh mục các hình vẽ (nếu có) Mẫu 7, Mẫu 7E.",
+   "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 8/13",
+   "level": "bắt buộc khi có hình vẽ",
+   "data_source": "văn bản đã parse",
+   "feasibility": "kiểm được",
+   "feasibility_reason": "ĐÃ CÀI SẴN (checks_cntt_extra.py::check_lists_vs_actual) -- đối chiếu số mục trong danh mục với số tham chiếu 'Hình x.y' thực tế.",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "Danh mục các hình vẽ (nếu có)",
+    "source": "docs/huong_dan_extracted_text.txt dòng 185",
+    "note": "\"(nếu có)\" là điều kiện áp dụng, không làm mềm mức; câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "STRUCT13-TABLIST-01",
+   "quote": "Danh mục các bảng biểu (nếu có) Mẫu 8, Mẫu 8E.",
+   "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 9/13",
+   "level": "bắt buộc khi có bảng biểu",
+   "data_source": "văn bản đã parse",
+   "feasibility": "kiểm được",
+   "feasibility_reason": "Đã cài sẵn tương tự STRUCT13-FIGLIST-01.",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "Danh mục các bảng biểu (nếu có)",
+    "source": "docs/huong_dan_extracted_text.txt dòng 186",
+    "note": "\"(nếu có)\" là điều kiện áp dụng; câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "STRUCT13-ABBRLIST-01",
+   "quote": "Danh mục các ký hiệu, các chữ viết tắt (nếu có) Mẫu 9, Mẫu 9E.",
+   "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 10/13",
+   "level": "bắt buộc khi có nhiều viết tắt",
+   "data_source": "văn bản đã parse",
+   "feasibility": "kiểm được",
+   "feasibility_reason": "Liên kết trực tiếp với ABBR-LIST-01 (ngưỡng 5 acronym do dự án đặt) -- kiểm sự hiện diện mục 'DANH MỤC CÁC CHỮ VIẾT TẮT' KHI số acronym khác nhau đếm được >=5.",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "Danh mục các ký hiệu, các chữ viết tắt (nếu có)",
+    "source": "docs/huong_dan_extracted_text.txt dòng 187",
+    "note": "\"(nếu có)\" là điều kiện áp dụng; câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "STRUCT13-CONTENT-01",
+   "quote": "Nội dung Khóa luận/Đồ án: nội dung tối thiểu 40 trang đối với Khóa luận/Đồ án, trừ quy định riêng của từng ngành đào tạo (không bao gồm phụ lục).",
+   "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 11/13",
+   "level": "bắt buộc",
+   "data_source": "văn bản đã parse",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "TRÙNG với STRUCT-CONTENT-PAGECOUNT-02 (cùng câu, xuất hiện lại ở vị trí liệt kê 13 phần) -- giữ 2 entry vì đây là 2 lần văn bản NHẮC LẠI cùng 1 yêu cầu ở 2 mục khác nhau, không phải trùng lặp do registry tự nhân bản.",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "nội dung tối thiểu 40 trang",
+    "source": "docs/huong_dan_extracted_text.txt dòng 188",
+    "note": "câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "STRUCT13-REFLIST-01",
+   "quote": "Danh mục tài liệu tham khảo",
+   "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 12/13",
+   "level": "bắt buộc",
+   "data_source": "văn bản đã parse",
+   "feasibility": "kiểm được",
+   "feasibility_reason": "Sự hiện diện của section 'references' -- đã có sẵn qua parse_sections.py (section_type=='references').",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "Danh mục tài liệu tham khảo",
+    "source": "docs/huong_dan_extracted_text.txt dòng 22",
+    "note": "câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "STRUCT13-APPENDIX-01",
+   "quote": "Phụ lục (nếu có).",
+   "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 13/13",
+   "level": "khuyến nghị (tùy chọn)",
+   "data_source": "văn bản đã parse",
+   "feasibility": "kiểm được",
+   "feasibility_reason": "Tùy chọn -- chỉ cần phát hiện sự hiện diện nếu có, không bắt buộc phải có.",
+   "severity": {
+    "level": "khuyến nghị / lệch nhẹ",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "Phụ lục (nếu có)",
+    "source": "docs/huong_dan_extracted_text.txt dòng 23",
+    "note": "Phần tùy chọn: không có nghĩa vụ để vi phạm."
+   }
+  },
+  {
+   "id": "BINDING-COLOR-01",
+   "quote": "Đóng bìa simili và in chữ nhũ vàng. Bìa simili màu xanh dương đậm + chữ nhũ vàng.",
+   "location": "HƯỚNG DẪN ĐÓNG BÌA, GHI ĐĨA CD",
+   "level": "bắt buộc",
+   "data_source": "n/a — thuộc tính vật lý quyển sách đã đóng, không nằm trong PDF nộp",
+   "feasibility": "không kiểm được",
+   "feasibility_reason": "PDF nộp là bản scan/export nội dung, không phản ánh màu bìa vật lý/chữ nhũ vàng của quyển đã đóng.",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "Đóng bìa simili và in chữ nhũ vàng",
+    "source": "docs/huong_dan_extracted_text.txt dòng 193",
+    "note": "câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản. Không cài (vật lý)."
+   }
+  },
+  {
+   "id": "BINDING-SPINE-01",
+   "quote": "Gáy của quyển Khóa luận/Đồ án ghi họ và tên tác giả, niên khóa đào tạo và năm hoàn thành quyển Khóa luận/Đồ án.",
+   "location": "HƯỚNG DẪN ĐÓNG BÌA, GHI ĐĨA CD",
+   "level": "bắt buộc",
+   "data_source": "n/a",
+   "feasibility": "không kiểm được",
+   "feasibility_reason": "Gáy sách không xuất hiện trong nội dung PDF.",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "Gáy của quyển Khóa luận/Đồ án ghi họ và tên tác giả",
+    "source": "docs/huong_dan_extracted_text.txt dòng 195",
+    "note": "câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản. Không cài (vật lý)."
+   }
+  },
+  {
+   "id": "SUBMISSION-FOLDER-01",
+   "quote": "Các file điện tử trong Thư mục Khóa luận/Đồ án gồm các phần chi tiết sau: File Readme...; Thư mục Word...; Thư mục Pdf...; Thư mục Resource...; Thư mục Source...",
+   "location": "Nội dung Khóa luận/Đồ án trong Thư mục/Đĩa CD",
+   "level": "bắt buộc",
+   "data_source": "n/a — cấu trúc thư mục nộp, không phải nội dung 1 file PDF",
+   "feasibility": "không kiểm được",
+   "feasibility_reason": "Ứng dụng hiện tại nhận 1 file PDF/DOCX duy nhất, không nhận cả thư mục nộp -- ngoài phạm vi kiến trúc hiện tại.",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "Các file điện tử trong Thư mục Khóa luận/Đồ án gồm",
+    "source": "docs/huong_dan_extracted_text.txt dòng 198",
+    "note": "câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản. Không cài (thư mục)."
+   }
+  },
+  {
+   "id": "ABBR-XREF-01",
+   "quote": "Nếu cần thiết, danh mục của tất cả các ký hiệu, chữ viết tắt và nghĩa của chúng cần được liệt kê và để ở phần đầu của Khóa luận/Đồ án.",
+   "location": "2.3 Bảng biểu, hình vẽ, phương trình (đoạn về phương trình, dòng 48 của văn bản trích) + 2.4 Viết tắt",
+   "level": "bắt buộc (khi có danh mục / khi vượt ngưỡng viết tắt)",
+   "data_source": "văn bản đã parse (span đã phân loại)",
+   "feasibility": "kiểm được một phần",
+   "feasibility_reason": "Chiều 'chữ viết tắt dùng trong bài mà THIẾU trong danh mục' bám sát chữ 'tất cả'. Chiều ngược 'mục trong danh mục mà KHÔNG xuất hiện trong bài' là DIỄN GIẢI của dự án (quy định không nói thẳng). Chỉ kết luận trên chữ viết tắt CHẮC CHẮN; token chưa xác định → '?'.",
+   "note": "Cài 2026-09-24: ABBR-XREF-01/missing, ABBR-XREF-01/unused.",
+   "depends_on": {
+    "*": [
+     "CAP-CONTENT-START"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "cần được liệt kê",
+    "source": "docs/huong_dan_extracted_text.txt dòng 48",
+    "note": "\"cần được\" là nghĩa vụ nhưng yếu hơn \"phải\"; câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "ABBR-SORT-01",
+   "quote": "Nếu có quá nhiều chữ viết tắt thì phải có bảng danh mục các chữ viết tắt (xếp theo thứ tự A, B, C) ở phần đầu Khóa luận/Đồ án.",
+   "location": "2.4 Viết tắt",
+   "level": "bắt buộc",
+   "data_source": "văn bản đã parse (span đã phân loại)",
+   "feasibility": "kiểm được",
+   "feasibility_reason": "So thứ tự các token đầu dòng trong Danh mục chữ viết tắt với thứ tự A-Z (không phân biệt hoa thường). Danh mục trình bày nhiều cột có thể đảo thứ tự đọc — chưa gặp trên corpus.",
+   "note": "Cài 2026-09-24.",
+   "depends_on": {
+    "*": [
+     "CAP-CONTENT-START"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "từ ngữ: phải/không được",
+    "trigger_quote": "thì phải có bảng danh mục các chữ viết tắt",
+    "source": "docs/huong_dan_extracted_text.txt dòng 50",
+    "note": "Cùng câu với ABBR-LIST-01 (xếp theo thứ tự A, B, C)."
+   }
+  },
+  {
+   "id": "REFLIST-LANG-01",
+   "quote": "Tài liệu tham khảo được xếp riêng theo từng ngôn ngữ (Việt, Anh, Pháp, Đức, Nga, Trung, Nhật…); hoặc chia thành hai phần: Tiếng Việt, Tiếng nước ngoài. Nếu tác giả là người Việt nhưng tài liệu viết bằng tiếng nước ngoài, thì liệt kê tài liệu trong khối tiếng nước ngoài.",
+   "source_line": 79,
+   "muc_do": "bắt buộc",
+   "depends_on": {
+    "*": [
+     "CAP-REFLIST-PARSE"
+    ]
+   },
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "xếp riêng theo từng ngôn ngữ",
+    "source": "docs/huong_dan_extracted_text.txt dòng 79",
+    "note": "câu khẳng định về hình thức trình bày trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — đây là SUY ĐOÁN của dự án, không phải từ ngữ của văn bản"
+   }
+  },
+  {
+   "id": "SEM-INTRO-REASON-01",
+   "quote": "Mở đầu: trình bày lý do chọn đề tài, mục đích, đối tượng và phạm vi nghiên cứu, ý nghĩa khoa học và thực tiễn của đề tài; cơ sở khoa học của việc chọn đề tài...;",
+   "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 15)",
+   "level": "bắt buộc",
+   "model_based": false,
+   "confidence_tier": "cấu trúc tất định (tiêu đề khớp + mục không rỗng); nội dung mục chưa được đọc",
+   "evidence_section": "chương đầu tiên nếu tiêu đề khớp mở đầu/tổng quan (Introduction/Overview/Mở đầu)",
+   "claim_en": "The text explains why the author chose this research topic (the motivation or the problem that led to it).",
+   "in_all_checks": false,
+   "implemented_in": "checker/semantic_headings.py (đường chính, tất định theo tiêu đề mục con; chỉ ✓ hoặc \"?\", không bao giờ ✗); NLI checker/semantic_checks.py: ĐÃ ĐO, CHƯA DÙNG ĐƯỢC",
+   "calibration": "eval/semantic_calibration_2026-09-26.json (nhãn tay 30 + 16 cặp fixture chuẩn; ngưỡng riêng, KHÔNG dùng 0.03)",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "trình bày lý do chọn đề tài",
+    "source": "docs/huong_dan_extracted_text.txt dòng 15",
+    "note": "câu khẳng định \"trình bày…\" trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — SUY ĐOÁN của dự án"
+   },
+   "heading_keywords": "eval/semantic_heading_keywords_2026-09-26.json",
+   "nli": "đã đo, chưa dùng được (eval/semantic_calibration_2026-09-26.json)"
+  },
+  {
+   "id": "SEM-INTRO-PURPOSE-01",
+   "quote": "Mở đầu: trình bày lý do chọn đề tài, mục đích, đối tượng và phạm vi nghiên cứu, ý nghĩa khoa học và thực tiễn của đề tài; cơ sở khoa học của việc chọn đề tài...;",
+   "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 15)",
+   "level": "bắt buộc",
+   "model_based": false,
+   "confidence_tier": "cấu trúc tất định (tiêu đề khớp + mục không rỗng); nội dung mục chưa được đọc",
+   "evidence_section": "chương đầu tiên nếu tiêu đề khớp mở đầu/tổng quan (Introduction/Overview/Mở đầu)",
+   "claim_en": "The text states the purpose or objectives of the study.",
+   "in_all_checks": false,
+   "implemented_in": "checker/semantic_headings.py (đường chính, tất định theo tiêu đề mục con; chỉ ✓ hoặc \"?\", không bao giờ ✗); NLI checker/semantic_checks.py: ĐÃ ĐO, CHƯA DÙNG ĐƯỢC",
+   "calibration": "eval/semantic_calibration_2026-09-26.json (nhãn tay 30 + 16 cặp fixture chuẩn; ngưỡng riêng, KHÔNG dùng 0.03)",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "lý do chọn đề tài, mục đích",
+    "source": "docs/huong_dan_extracted_text.txt dòng 15",
+    "note": "câu khẳng định \"trình bày…\" trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — SUY ĐOÁN của dự án"
+   },
+   "heading_keywords": "eval/semantic_heading_keywords_2026-09-26.json",
+   "nli": "đã đo, chưa dùng được (eval/semantic_calibration_2026-09-26.json)"
+  },
+  {
+   "id": "SEM-INTRO-OBJECT-01",
+   "quote": "Mở đầu: trình bày lý do chọn đề tài, mục đích, đối tượng và phạm vi nghiên cứu, ý nghĩa khoa học và thực tiễn của đề tài; cơ sở khoa học của việc chọn đề tài...;",
+   "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 15)",
+   "level": "bắt buộc",
+   "model_based": false,
+   "confidence_tier": "cấu trúc tất định (tiêu đề khớp + mục không rỗng); nội dung mục chưa được đọc",
+   "evidence_section": "chương đầu tiên nếu tiêu đề khớp mở đầu/tổng quan (Introduction/Overview/Mở đầu)",
+   "claim_en": "The text identifies the object of the study, that is what is being studied or built.",
+   "in_all_checks": false,
+   "implemented_in": "checker/semantic_headings.py (đường chính, tất định theo tiêu đề mục con; chỉ ✓ hoặc \"?\", không bao giờ ✗); NLI checker/semantic_checks.py: ĐÃ ĐO, CHƯA DÙNG ĐƯỢC",
+   "calibration": "eval/semantic_calibration_2026-09-26.json (nhãn tay 30 + 16 cặp fixture chuẩn; ngưỡng riêng, KHÔNG dùng 0.03)",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "đối tượng và phạm vi nghiên cứu",
+    "source": "docs/huong_dan_extracted_text.txt dòng 15",
+    "note": "câu khẳng định \"trình bày…\" trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — SUY ĐOÁN của dự án"
+   },
+   "heading_keywords": "eval/semantic_heading_keywords_2026-09-26.json",
+   "nli": "đã đo, chưa dùng được (eval/semantic_calibration_2026-09-26.json)"
+  },
+  {
+   "id": "SEM-INTRO-SCOPE-01",
+   "quote": "Mở đầu: trình bày lý do chọn đề tài, mục đích, đối tượng và phạm vi nghiên cứu, ý nghĩa khoa học và thực tiễn của đề tài; cơ sở khoa học của việc chọn đề tài...;",
+   "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 15)",
+   "level": "bắt buộc",
+   "model_based": false,
+   "confidence_tier": "cấu trúc tất định (tiêu đề khớp + mục không rỗng); nội dung mục chưa được đọc",
+   "evidence_section": "chương đầu tiên nếu tiêu đề khớp mở đầu/tổng quan (Introduction/Overview/Mở đầu)",
+   "claim_en": "The text defines the scope of the study, including what is covered or left out.",
+   "in_all_checks": false,
+   "implemented_in": "checker/semantic_headings.py (đường chính, tất định theo tiêu đề mục con; chỉ ✓ hoặc \"?\", không bao giờ ✗); NLI checker/semantic_checks.py: ĐÃ ĐO, CHƯA DÙNG ĐƯỢC",
+   "calibration": "eval/semantic_calibration_2026-09-26.json (nhãn tay 30 + 16 cặp fixture chuẩn; ngưỡng riêng, KHÔNG dùng 0.03)",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "đối tượng và phạm vi nghiên cứu",
+    "source": "docs/huong_dan_extracted_text.txt dòng 15",
+    "note": "câu khẳng định \"trình bày…\" trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — SUY ĐOÁN của dự án"
+   },
+   "heading_keywords": "eval/semantic_heading_keywords_2026-09-26.json",
+   "nli": "đã đo, chưa dùng được (eval/semantic_calibration_2026-09-26.json)"
+  },
+  {
+   "id": "SEM-INTRO-SIGNIF-SCI-01",
+   "quote": "Mở đầu: trình bày lý do chọn đề tài, mục đích, đối tượng và phạm vi nghiên cứu, ý nghĩa khoa học và thực tiễn của đề tài; cơ sở khoa học của việc chọn đề tài...;",
+   "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 15)",
+   "level": "bắt buộc",
+   "model_based": false,
+   "confidence_tier": "cấu trúc tất định (tiêu đề khớp + mục không rỗng); nội dung mục chưa được đọc",
+   "evidence_section": "chương đầu tiên nếu tiêu đề khớp mở đầu/tổng quan (Introduction/Overview/Mở đầu)",
+   "claim_en": "The text states the scientific or technical significance of the work.",
+   "in_all_checks": false,
+   "implemented_in": "checker/semantic_headings.py (đường chính, tất định theo tiêu đề mục con; chỉ ✓ hoặc \"?\", không bao giờ ✗); NLI checker/semantic_checks.py: ĐÃ ĐO, CHƯA DÙNG ĐƯỢC",
+   "calibration": "eval/semantic_calibration_2026-09-26.json (nhãn tay 30 + 16 cặp fixture chuẩn; ngưỡng riêng, KHÔNG dùng 0.03)",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "ý nghĩa khoa học và thực tiễn của đề tài",
+    "source": "docs/huong_dan_extracted_text.txt dòng 15",
+    "note": "câu khẳng định \"trình bày…\" trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — SUY ĐOÁN của dự án"
+   },
+   "heading_keywords": "eval/semantic_heading_keywords_2026-09-26.json",
+   "nli": "đã đo, chưa dùng được (eval/semantic_calibration_2026-09-26.json)"
+  },
+  {
+   "id": "SEM-INTRO-SIGNIF-PRAC-01",
+   "quote": "Mở đầu: trình bày lý do chọn đề tài, mục đích, đối tượng và phạm vi nghiên cứu, ý nghĩa khoa học và thực tiễn của đề tài; cơ sở khoa học của việc chọn đề tài...;",
+   "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 15)",
+   "level": "bắt buộc",
+   "model_based": false,
+   "confidence_tier": "cấu trúc tất định (tiêu đề khớp + mục không rỗng); nội dung mục chưa được đọc",
+   "evidence_section": "chương đầu tiên nếu tiêu đề khớp mở đầu/tổng quan (Introduction/Overview/Mở đầu)",
+   "claim_en": "The text states the practical significance or benefit of the work.",
+   "in_all_checks": false,
+   "implemented_in": "checker/semantic_headings.py (đường chính, tất định theo tiêu đề mục con; chỉ ✓ hoặc \"?\", không bao giờ ✗); NLI checker/semantic_checks.py: ĐÃ ĐO, CHƯA DÙNG ĐƯỢC",
+   "calibration": "eval/semantic_calibration_2026-09-26.json (nhãn tay 30 + 16 cặp fixture chuẩn; ngưỡng riêng, KHÔNG dùng 0.03)",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "ý nghĩa khoa học và thực tiễn của đề tài",
+    "source": "docs/huong_dan_extracted_text.txt dòng 15",
+    "note": "câu khẳng định \"trình bày…\" trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — SUY ĐOÁN của dự án"
+   },
+   "heading_keywords": "eval/semantic_heading_keywords_2026-09-26.json",
+   "nli": "đã đo, chưa dùng được (eval/semantic_calibration_2026-09-26.json)"
+  },
+  {
+   "id": "SEM-OVERVIEW-ANALYZE-01",
+   "quote": "Tổng quan: phân tích, đánh giá các công trình nghiên cứu đã có của tác giả, các tác giả khác trong và ngoài nước liên quan mật thiết đến đề tài; nêu những vấn đề còn tồn tại; chỉ ra những vấn đề mà đề tài cần tập trung nghiên cứu, giải quyết;",
+   "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 16)",
+   "level": "bắt buộc",
+   "model_based": false,
+   "confidence_tier": "cấu trúc tất định (tiêu đề khớp + mục không rỗng); nội dung mục chưa được đọc",
+   "evidence_section": "chương khớp \"tổng quan\" + \"cơ sở lý thuyết\" (+ chương đầu nếu là intro)",
+   "claim_en": "The text reviews and evaluates existing related work by other authors.",
+   "in_all_checks": false,
+   "implemented_in": "checker/semantic_headings.py (đường chính, tất định theo tiêu đề mục con; chỉ ✓ hoặc \"?\", không bao giờ ✗); NLI checker/semantic_checks.py: ĐÃ ĐO, CHƯA DÙNG ĐƯỢC",
+   "calibration": "eval/semantic_calibration_2026-09-26.json (nhãn tay 30 + 16 cặp fixture chuẩn; ngưỡng riêng, KHÔNG dùng 0.03)",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "phân tích, đánh giá các công trình nghiên cứu đã có",
+    "source": "docs/huong_dan_extracted_text.txt dòng 16",
+    "note": "câu khẳng định \"trình bày…\" trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — SUY ĐOÁN của dự án"
+   },
+   "heading_keywords": "eval/semantic_heading_keywords_2026-09-26.json",
+   "nli": "đã đo, chưa dùng được (eval/semantic_calibration_2026-09-26.json)"
+  },
+  {
+   "id": "SEM-OVERVIEW-GAPS-01",
+   "quote": "Tổng quan: phân tích, đánh giá các công trình nghiên cứu đã có của tác giả, các tác giả khác trong và ngoài nước liên quan mật thiết đến đề tài; nêu những vấn đề còn tồn tại; chỉ ra những vấn đề mà đề tài cần tập trung nghiên cứu, giải quyết;",
+   "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 16)",
+   "level": "bắt buộc",
+   "model_based": false,
+   "confidence_tier": "cấu trúc tất định (tiêu đề khớp + mục không rỗng); nội dung mục chưa được đọc",
+   "evidence_section": "chương khớp \"tổng quan\" + \"cơ sở lý thuyết\" (+ chương đầu nếu là intro)",
+   "claim_en": "The text points out limitations or open problems of existing work.",
+   "in_all_checks": false,
+   "implemented_in": "checker/semantic_headings.py (đường chính, tất định theo tiêu đề mục con; chỉ ✓ hoặc \"?\", không bao giờ ✗); NLI checker/semantic_checks.py: ĐÃ ĐO, CHƯA DÙNG ĐƯỢC",
+   "calibration": "eval/semantic_calibration_2026-09-26.json (nhãn tay 30 + 16 cặp fixture chuẩn; ngưỡng riêng, KHÔNG dùng 0.03)",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "nêu những vấn đề còn tồn tại",
+    "source": "docs/huong_dan_extracted_text.txt dòng 16",
+    "note": "câu khẳng định \"trình bày…\" trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — SUY ĐOÁN của dự án"
+   },
+   "heading_keywords": "eval/semantic_heading_keywords_2026-09-26.json",
+   "nli": "đã đo, chưa dùng được (eval/semantic_calibration_2026-09-26.json)"
+  },
+  {
+   "id": "SEM-OVERVIEW-FOCUS-01",
+   "quote": "Tổng quan: phân tích, đánh giá các công trình nghiên cứu đã có của tác giả, các tác giả khác trong và ngoài nước liên quan mật thiết đến đề tài; nêu những vấn đề còn tồn tại; chỉ ra những vấn đề mà đề tài cần tập trung nghiên cứu, giải quyết;",
+   "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 16)",
+   "level": "bắt buộc",
+   "model_based": false,
+   "confidence_tier": "cấu trúc tất định (tiêu đề khớp + mục không rỗng); nội dung mục chưa được đọc",
+   "evidence_section": "chương khớp \"tổng quan\" + \"cơ sở lý thuyết\" (+ chương đầu nếu là intro)",
+   "claim_en": "The text states which problem this thesis focuses on solving.",
+   "in_all_checks": false,
+   "implemented_in": "checker/semantic_headings.py (đường chính, tất định theo tiêu đề mục con; chỉ ✓ hoặc \"?\", không bao giờ ✗); NLI checker/semantic_checks.py: ĐÃ ĐO, CHƯA DÙNG ĐƯỢC",
+   "calibration": "eval/semantic_calibration_2026-09-26.json (nhãn tay 30 + 16 cặp fixture chuẩn; ngưỡng riêng, KHÔNG dùng 0.03)",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "chỉ ra những vấn đề mà đề tài cần tập trung nghiên cứu, giải quyết",
+    "source": "docs/huong_dan_extracted_text.txt dòng 16",
+    "note": "câu khẳng định \"trình bày…\" trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — SUY ĐOÁN của dự án"
+   },
+   "heading_keywords": "eval/semantic_heading_keywords_2026-09-26.json",
+   "nli": "đã đo, chưa dùng được (eval/semantic_calibration_2026-09-26.json)"
+  },
+  {
+   "id": "SEM-RESULTS-DESCRIBE-01",
+   "quote": "Trình bày, đánh giá, bàn luận các kết quả: mô tả ngắn gọn công việc nghiên cứu khoa học đã tiến hành, các số liệu nghiên cứu khoa học hoặc số liệu thực nghiệm. Phần bàn luận phải căn cứ vào các dữ liệu khoa học thu được trong quá trình nghiên cứu của đề tài hoặc đối chiếu với kết quả nghiên cứu của các tác giả khác thông qua các tài liệu tham khảo;",
+   "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 18)",
+   "level": "bắt buộc",
+   "model_based": false,
+   "confidence_tier": "cấu trúc tất định (tiêu đề khớp + mục không rỗng); nội dung mục chưa được đọc",
+   "evidence_section": "chương khớp \"kết quả & bàn luận\"",
+   "claim_en": "The text briefly describes the research or development work that was carried out.",
+   "in_all_checks": false,
+   "implemented_in": "checker/semantic_headings.py (đường chính, tất định theo tiêu đề mục con; chỉ ✓ hoặc \"?\", không bao giờ ✗); NLI checker/semantic_checks.py: ĐÃ ĐO, CHƯA DÙNG ĐƯỢC",
+   "calibration": "eval/semantic_calibration_2026-09-26.json (nhãn tay 30 + 16 cặp fixture chuẩn; ngưỡng riêng, KHÔNG dùng 0.03)",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "mô tả ngắn gọn công việc nghiên cứu khoa học đã tiến hành",
+    "source": "docs/huong_dan_extracted_text.txt dòng 18",
+    "note": "câu khẳng định \"trình bày…\" trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — SUY ĐOÁN của dự án"
+   },
+   "heading_keywords": "eval/semantic_heading_keywords_2026-09-26.json",
+   "nli": "đã đo, chưa dùng được (eval/semantic_calibration_2026-09-26.json)"
+  },
+  {
+   "id": "SEM-RESULTS-DISCUSS-01",
+   "quote": "Trình bày, đánh giá, bàn luận các kết quả: mô tả ngắn gọn công việc nghiên cứu khoa học đã tiến hành, các số liệu nghiên cứu khoa học hoặc số liệu thực nghiệm. Phần bàn luận phải căn cứ vào các dữ liệu khoa học thu được trong quá trình nghiên cứu của đề tài hoặc đối chiếu với kết quả nghiên cứu của các tác giả khác thông qua các tài liệu tham khảo;",
+   "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 18)",
+   "level": "bắt buộc",
+   "model_based": false,
+   "confidence_tier": "cấu trúc tất định (tiêu đề khớp + mục không rỗng); nội dung mục chưa được đọc",
+   "evidence_section": "chương khớp \"kết quả & bàn luận\"",
+   "claim_en": "The discussion is based on data or measurements obtained in this project, or compares the results with results of other authors.",
+   "in_all_checks": false,
+   "implemented_in": "checker/semantic_headings.py (đường chính, tất định theo tiêu đề mục con; chỉ ✓ hoặc \"?\", không bao giờ ✗); NLI checker/semantic_checks.py: ĐÃ ĐO, CHƯA DÙNG ĐƯỢC",
+   "calibration": "eval/semantic_calibration_2026-09-26.json (nhãn tay 30 + 16 cặp fixture chuẩn; ngưỡng riêng, KHÔNG dùng 0.03)",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "từ ngữ: phải/không được",
+    "trigger_quote": "Phần bàn luận phải căn cứ vào các dữ liệu khoa học thu được",
+    "source": "docs/huong_dan_extracted_text.txt dòng 18",
+    "note": "Phần bàn luận PHẢI căn cứ…"
+   },
+   "heading_keywords": "eval/semantic_heading_keywords_2026-09-26.json",
+   "nli": "đã đo, chưa dùng được (eval/semantic_calibration_2026-09-26.json)"
+  },
+  {
+   "id": "SEM-CONC-RESULTS-01",
+   "quote": "Kết luận: trình bày những kết quả mới của Khóa luận/Đồ án một cách ngắn gọn không có lời bàn và bình luận thêm;",
+   "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 19)",
+   "level": "bắt buộc",
+   "model_based": false,
+   "confidence_tier": "cấu trúc tất định (tiêu đề khớp + mục không rỗng); nội dung mục chưa được đọc",
+   "evidence_section": "chương khớp \"kết luận\"",
+   "claim_en": "The text summarizes the main results or contributions of the thesis.",
+   "in_all_checks": false,
+   "implemented_in": "checker/semantic_headings.py (đường chính, tất định theo tiêu đề mục con; chỉ ✓ hoặc \"?\", không bao giờ ✗); NLI checker/semantic_checks.py: ĐÃ ĐO, CHƯA DÙNG ĐƯỢC",
+   "calibration": "eval/semantic_calibration_2026-09-26.json (nhãn tay 30 + 16 cặp fixture chuẩn; ngưỡng riêng, KHÔNG dùng 0.03)",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "trình bày những kết quả mới của Khóa luận/Đồ án",
+    "source": "docs/huong_dan_extracted_text.txt dòng 19",
+    "note": "câu khẳng định \"trình bày…\" trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — SUY ĐOÁN của dự án"
+   },
+   "heading_keywords": "eval/semantic_heading_keywords_2026-09-26.json",
+   "nli": "đã đo, chưa dùng được (eval/semantic_calibration_2026-09-26.json)"
+  },
+  {
+   "id": "SEM-ABSTRACT-PROBLEM-01",
+   "quote": "Tóm tắt/Abstract: trình bày tóm tắt vấn đề nghiên cứu, các hướng tiếp cận, cách giải quyết vấn đề và một số kết quả đạt được, những phát hiện cơ bản trong vòng 1-2 trang Mẫu 5 (viết bằng tiếng Anh và tiếng Việt).",
+   "location": "Tóm tắt/Abstract (docs dòng 183)",
+   "level": "bắt buộc",
+   "model_based": false,
+   "confidence_tier": "không kiểm được (cố định)",
+   "evidence_section": "các trang liên tiếp của mục Tóm tắt / Abstract (chỉ Abstract tiếng Anh chấm được; tiếng Việt → không kiểm được)",
+   "claim_en": "The abstract states the research problem.",
+   "in_all_checks": false,
+   "implemented_in": "checker/semantic_headings.py (đường chính, tất định theo tiêu đề mục con; chỉ ✓ hoặc \"?\", không bao giờ ✗); NLI checker/semantic_checks.py: ĐÃ ĐO, CHƯA DÙNG ĐƯỢC",
+   "calibration": "eval/semantic_calibration_2026-09-26.json (nhãn tay 30 + 16 cặp fixture chuẩn; ngưỡng riêng, KHÔNG dùng 0.03)",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "trình bày tóm tắt vấn đề nghiên cứu",
+    "source": "docs/huong_dan_extracted_text.txt dòng 183",
+    "note": "câu khẳng định \"trình bày…\" trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — SUY ĐOÁN của dự án"
+   },
+   "heading_keywords": null,
+   "nli": "đã đo, chưa dùng được (eval/semantic_calibration_2026-09-26.json)"
+  },
+  {
+   "id": "SEM-ABSTRACT-APPROACH-01",
+   "quote": "Tóm tắt/Abstract: trình bày tóm tắt vấn đề nghiên cứu, các hướng tiếp cận, cách giải quyết vấn đề và một số kết quả đạt được, những phát hiện cơ bản trong vòng 1-2 trang Mẫu 5 (viết bằng tiếng Anh và tiếng Việt).",
+   "location": "Tóm tắt/Abstract (docs dòng 183)",
+   "level": "bắt buộc",
+   "model_based": false,
+   "confidence_tier": "không kiểm được (cố định)",
+   "evidence_section": "các trang liên tiếp của mục Tóm tắt / Abstract (chỉ Abstract tiếng Anh chấm được; tiếng Việt → không kiểm được)",
+   "claim_en": "The abstract states the approach or method that was used.",
+   "in_all_checks": false,
+   "implemented_in": "checker/semantic_headings.py (đường chính, tất định theo tiêu đề mục con; chỉ ✓ hoặc \"?\", không bao giờ ✗); NLI checker/semantic_checks.py: ĐÃ ĐO, CHƯA DÙNG ĐƯỢC",
+   "calibration": "eval/semantic_calibration_2026-09-26.json (nhãn tay 30 + 16 cặp fixture chuẩn; ngưỡng riêng, KHÔNG dùng 0.03)",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "các hướng tiếp cận",
+    "source": "docs/huong_dan_extracted_text.txt dòng 183",
+    "note": "câu khẳng định \"trình bày…\" trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — SUY ĐOÁN của dự án"
+   },
+   "heading_keywords": null,
+   "nli": "đã đo, chưa dùng được (eval/semantic_calibration_2026-09-26.json)"
+  },
+  {
+   "id": "SEM-ABSTRACT-SOLUTION-01",
+   "quote": "Tóm tắt/Abstract: trình bày tóm tắt vấn đề nghiên cứu, các hướng tiếp cận, cách giải quyết vấn đề và một số kết quả đạt được, những phát hiện cơ bản trong vòng 1-2 trang Mẫu 5 (viết bằng tiếng Anh và tiếng Việt).",
+   "location": "Tóm tắt/Abstract (docs dòng 183)",
+   "level": "bắt buộc",
+   "model_based": false,
+   "confidence_tier": "không kiểm được (cố định)",
+   "evidence_section": "các trang liên tiếp của mục Tóm tắt / Abstract (chỉ Abstract tiếng Anh chấm được; tiếng Việt → không kiểm được)",
+   "claim_en": "The abstract describes how the problem was solved.",
+   "in_all_checks": false,
+   "implemented_in": "checker/semantic_headings.py (đường chính, tất định theo tiêu đề mục con; chỉ ✓ hoặc \"?\", không bao giờ ✗); NLI checker/semantic_checks.py: ĐÃ ĐO, CHƯA DÙNG ĐƯỢC",
+   "calibration": "eval/semantic_calibration_2026-09-26.json (nhãn tay 30 + 16 cặp fixture chuẩn; ngưỡng riêng, KHÔNG dùng 0.03)",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "cách giải quyết vấn đề",
+    "source": "docs/huong_dan_extracted_text.txt dòng 183",
+    "note": "câu khẳng định \"trình bày…\" trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — SUY ĐOÁN của dự án"
+   },
+   "heading_keywords": null,
+   "nli": "đã đo, chưa dùng được (eval/semantic_calibration_2026-09-26.json)"
+  },
+  {
+   "id": "SEM-ABSTRACT-RESULTS-01",
+   "quote": "Tóm tắt/Abstract: trình bày tóm tắt vấn đề nghiên cứu, các hướng tiếp cận, cách giải quyết vấn đề và một số kết quả đạt được, những phát hiện cơ bản trong vòng 1-2 trang Mẫu 5 (viết bằng tiếng Anh và tiếng Việt).",
+   "location": "Tóm tắt/Abstract (docs dòng 183)",
+   "level": "bắt buộc",
+   "model_based": false,
+   "confidence_tier": "không kiểm được (cố định)",
+   "evidence_section": "các trang liên tiếp của mục Tóm tắt / Abstract (chỉ Abstract tiếng Anh chấm được; tiếng Việt → không kiểm được)",
+   "claim_en": "The abstract states the results that were achieved.",
+   "in_all_checks": false,
+   "implemented_in": "checker/semantic_headings.py (đường chính, tất định theo tiêu đề mục con; chỉ ✓ hoặc \"?\", không bao giờ ✗); NLI checker/semantic_checks.py: ĐÃ ĐO, CHƯA DÙNG ĐƯỢC",
+   "calibration": "eval/semantic_calibration_2026-09-26.json (nhãn tay 30 + 16 cặp fixture chuẩn; ngưỡng riêng, KHÔNG dùng 0.03)",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "một số kết quả đạt được",
+    "source": "docs/huong_dan_extracted_text.txt dòng 183",
+    "note": "câu khẳng định \"trình bày…\" trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — SUY ĐOÁN của dự án"
+   },
+   "heading_keywords": null,
+   "nli": "đã đo, chưa dùng được (eval/semantic_calibration_2026-09-26.json)"
+  },
+  {
+   "id": "SEM-CONC-NOCOMMENT-01",
+   "quote": "Kết luận: trình bày những kết quả mới của Khóa luận/Đồ án một cách ngắn gọn không có lời bàn và bình luận thêm;",
+   "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 19)",
+   "level": "bắt buộc",
+   "model_based": false,
+   "confidence_tier": "không kiểm được (cố định)",
+   "evidence_section": "chương khớp \"kết luận\"",
+   "claim_en": null,
+   "in_all_checks": false,
+   "implemented_in": "checker/semantic_headings.py (đường chính, tất định theo tiêu đề mục con; chỉ ✓ hoặc \"?\", không bao giờ ✗); NLI checker/semantic_checks.py: ĐÃ ĐO, CHƯA DÙNG ĐƯỢC",
+   "calibration": "eval/semantic_calibration_2026-09-26.json (nhãn tay 30 + 16 cặp fixture chuẩn; ngưỡng riêng, KHÔNG dùng 0.03)",
+   "severity": {
+    "level": "bắt buộc",
+    "basis": "suy đoán dự án",
+    "trigger_quote": "không có lời bàn và bình luận thêm",
+    "source": "docs/huong_dan_extracted_text.txt dòng 19",
+    "note": "câu khẳng định \"trình bày…\" trong văn bản hướng dẫn, không có \"phải\"/\"nên\"/chế tài; dự án coi là quy định (BẮT BUỘC) — SUY ĐOÁN của dự án"
+   },
+   "fixed_limit": "KHÔNG kiểm được, cố định: khẳng định PHỦ ĐỊNH về sự vắng mặt của lời bàn; NLI xử lý kém và không có dấu hiệu bề mặt tất định.",
+   "heading_keywords": null,
+   "nli": "đã đo, chưa dùng được (eval/semantic_calibration_2026-09-26.json)"
+  }
+ ],
+ "implemented": {
+  "checker/compliance_checks_v1.py": {
+   "FMT-FONT-01": "check_font",
+   "FMT-MARGIN-01": "check_margins",
+   "FMT-PAGENUM-01": "check_page_number",
+   "CITE-DUTY-01": "check_intext_citation_and_xref (presence, xref)",
+   "REFLIST-APA-STYLE-01": "check_reflist_style",
+   "SUBSEC-MINCOUNT-01": "check_subsection_mincount",
+   "ABBR-LIST-01 / ABBR-FIRSTDEF-01 / ABBR-XREF-01 / ABBR-SORT-01 / ABBR-USAGE-01": "check_abbreviations",
+   "TABFIG-MENTION-01": "check_tabfig_mention",
+   "STRUCT13-THANKS/DECLARATION/ABSTRACT(vi,en)/TOC/FIGLIST/TABLIST/REFLIST-01": "check_required_sections",
+   "STRUCT-01": "check_functional_parts",
+   "TABFIG-NUMBERING-01 (figure, table, equation)": "check_tabfig_numbering",
+   "TABFIG-CAPTION-POS-01": "check_caption_position",
+   "STRUCT-CONTENT-PAGECOUNT-02": "check_content_pages",
+   "FMT-LINESPACING-01": "check_line_spacing",
+   "FMT-INDENT-01": "check_first_line_indent",
+   "SUBSEC-DEPTH-01": "check_subsection_depth",
+   "TABFIG-CITATION-01": "check_tabfig_source",
+   "APPENDIX-01": "check_appendix",
+   "REFLIST-LANG-01": "check_reference_language_blocks",
+   "REFLIST-SORT-01": "check_reference_sorted",
+   "REFLIST-FORMAT-{BOOK,JOURNAL,CHAPTER,CONFERENCE,THESIS,ORG,INTERNET}-01": "check_reference_formats",
+   "FMT-PAGESIZE-01": "check_page_size",
+   "FMT-TABLE-ORIENT-01": "check_table_orientation (chỉ trang dọc có chữ xoay; trang khổ ngang = không kiểm được)",
+   "CITE-AUTHOR-COUNT-01": "check_author_count (chỉ dạng \"Họ (Năm)\", họ 1 từ)",
+   "CITE-INTEXT-FORMAT-01": "check_intext_format (dấu chấm phẩy + thứ tự năm)",
+   "CITE-LONGQUOTE-01": "check_long_quote (ngưỡng 40 từ: dự án đặt theo APA)",
+   "REFLIST-STRUCTURE-01": "check_reflist_structure (chỉ phần văn bản QPPL)",
+   "LEGALDOC-FORMAT-01": "check_legal_format",
+   "STRUCT13-COVER-01": "check_cover (chỉ nội dung dòng cố định, chưa kiểm cỡ chữ/vị trí)",
+   "STRUCT13-SUBCOVER-01": "check_subcover (như trên)",
+   "CAP-*": "check_capabilities (5 năng lực gốc, không tính vào tổng điều khoản)",
+   "STRUCT13-ABSTRACT-01 (sub length-vi/length-en)": "check_abstract_length (1-2 trang mỗi ngôn ngữ — cách hiểu của dự án)",
+   "CAP-REFLIST-TYPE": "_ref_type: nhận dạng loại nguồn; kiểm bằng eval/test_ref_type.py (13 ví dụ nguyên văn của quy định + 4 tổng hợp)"
+  },
+  "_not_installed_yet": [
+   "FMT-LINESPACING-01",
+   "FMT-INDENT-01 (chờ PDF xuất từ Word thật — file 2026-09-24 là WPS, không phải Word)"
+  ],
+  "_ghi_chu_typography": "FMT-LINESPACING-01/FMT-INDENT-01 đã cài 2026-09-24 sau tam giác đạc 3 luận văn Word + WPS (eval/typography_constants_2026-09-24.json); WPS không còn là điều kiện chặn."
+ },
+ "capabilities": {
+  "CAP-CONTENT-START": "xác định trang bắt đầu nội dung (CHƯƠNG 1) để tách bìa/mục lục khỏi thân bài",
+  "CAP-BODY-CLASSIFY": "phân loại span thành thân bài/tiêu đề/bảng/hình/code với đủ dữ liệu thân bài",
+  "CAP-REFLIST-PARSE": "tách Danh mục tham khảo thành từng mục đáng tin (không phải tách theo dòng)",
+  "CAP-REFLIST-TYPE": "nhận dạng loại nguồn (sách/bài báo/chương/hội nghị/luận văn/tổ chức/internet) cho mọi mục",
+  "CAP-CAPTION-DETECT": "nhận diện caption Hình/Bảng khi có bảng/hình trong bài"
+ },
+ "status_semantics": {
+  "đạt": "tuân thủ được chứng minh",
+  "không đạt": "vi phạm xác định",
+  "không áp dụng": "điều khoản KHÔNG có đối tượng để kiểm (danh mục không có sách nào, bài không có trích dẫn dài…). Không phải điều chưa biết.",
+  "không kiểm được": "điều khoản CÓ áp dụng nhưng công cụ không xác định nổi (lề dưới, danh mục không tách được mục). Nếu do một năng lực gốc hỏng thì ghi blocked_by=<CAP-…> và thông báo \"Chưa kiểm được vì <gốc>\".",
+  "quy_tac_NA": "NA chỉ khi có bằng chứng ĐỘC LẬP rằng không có đối tượng (vd không dòng nào bắt đầu bằng \"Bảng N\" và không bảng nào phát hiện được); nếu không loại trừ được thì là \"không kiểm được\"."
+ },
+ "not_installable_or_not_installed": {
+  "FMT-PAGECOUNT-01": "TRÙNG: cùng yêu cầu số trang nội dung với STRUCT-CONTENT-PAGECOUNT-02; văn bản tự mâu thuẫn 30 vs 40 trang (đã ghi ở clause). Dự án chọn 40 làm sàn, đã cài ở -02.",
+  "STRUCT13-CONTENT-01": "TRÙNG với STRUCT-CONTENT-PAGECOUNT-02 (cùng câu, nhắc lại ở mục 11/13) và STRUCT-01 (chương chức năng).",
+  "STRUCT13-APPENDIX-01": "\"Phụ lục (nếu có)\": tùy chọn, không có gì bắt buộc để kiểm; độ dày phụ lục đã ở APPENDIX-01.",
+  "STRUCT13-TASKSHEET-01": "TẮT theo quyết định phạm vi (Phiếu giao nhiệm vụ không áp dụng Khoa CNTT).",
+  "CITE-COMMONKNOWLEDGE-01": "KHÔNG CÀI ĐƯỢC tất định: \"kiến thức phổ biến\" là phán đoán ngữ nghĩa, không có dấu hiệu bề mặt; cần mô hình/giảng viên.",
+  "CITE-INDIRECT-01": "KHÔNG CÀI ĐƯỢC ra kết luận chắc: chỉ nhận ra trích gián tiếp khi tác giả ghi \"dẫn theo\"; trích gián tiếp KHÔNG ghi dấu hiệu thì không phát hiện được, nên không thể chứng minh \"đạt\"; \"hạn chế tối đa\" không có ngưỡng.",
+  "BINDING-COLOR-01": "NGOÀI PHẠM VI ĐẦU VÀO: đóng bìa simili/nhũ vàng là vật lý, PDF không chứa.",
+  "BINDING-SPINE-01": "NGOÀI PHẠM VI ĐẦU VÀO: gáy quyển là vật lý.",
+  "SUBMISSION-FOLDER-01": "NGOÀI PHẠM VI ĐẦU VÀO: cấu trúc thư mục nộp (Readme/Word/Pdf/Resource/Source), công cụ chỉ nhận 1 file PDF."
+ },
+ "severity_scale": {
+  "nặng": "văn bản nêu CHẾ TÀI cụ thể (chỉ có 1 câu: \"không được duyệt để bảo vệ\", dòng 52 — áp dụng cho việc dùng tài liệu/bảng/hình của người khác mà không trích dẫn)",
+  "bắt buộc": "văn bản dùng \"phải\"/\"không được\"/\"bắt buộc\" hoặc câu mệnh lệnh, không kèm chế tài; HOẶC câu khẳng định về hình thức (basis = \"suy đoán dự án\")",
+  "khuyến nghị / lệch nhẹ": "văn bản dùng \"nên\", \"thông thường\", \"hạn chế\", \"không lạm dụng\", \"tránh\"; HOẶC lệch so với dòng cố định của Mẫu ở mức chính tả/biến thể ngôn ngữ (đặt ở mức finding)",
+  "_nguyen_tac": "Mức lấy từ NGÔN NGỮ của văn bản. basis=\"suy đoán dự án\" nghĩa là câu chữ không cho biết mức và dự án gán BẮT BUỘC (hoặc KHUYẾN NGHỊ khi có lý do ghi ở note) — không phải trích từ văn bản. Trường `level` cũ (lô đầu) giữ lại để đối chiếu, không còn dùng để xếp bảng."
+ },
+ "fixed_limits": {
+  "_ghi_chu": "Corpus dừng ở 3 khóa luận (quyết định 2026-09-25). Đây là GIỚI HẠN CỐ ĐỊNH, không phải lỗ hổng chờ lấp. Chi tiết: eval/known_limits_2026-09-25.md.",
+  "chi_duoc_fixture_bao_dam_chua_co_doi_chung_thuc_te": {
+   "FMT-TABLE-ORIENT-01": "không luận văn nào có trang bảng xoay ngang",
+   "CITE-AUTHOR-COUNT-01": "cả 3 luận văn 0 trích dẫn \"Họ (Năm)\" trong bài",
+   "CITE-INTEXT-FORMAT-01": "0 trích dẫn ngoặc đơn trong bài",
+   "CITE-LONGQUOTE-01": "không có trích dẫn dài",
+   "REFLIST-STRUCTURE-01": "không có văn bản quy phạm pháp luật",
+   "LEGALDOC-FORMAT-01": "không có văn bản quy phạm pháp luật",
+   "REFLIST-FORMAT-BOOK-01": "không mục sách nào được nhận dạng",
+   "REFLIST-FORMAT-CHAPTER-01": "không mục chương sách nào được nhận dạng",
+   "REFLIST-FORMAT-THESIS-01": "không mục luận văn nào được nhận dạng",
+   "REFLIST-FORMAT-ORG-01": "không mục tổ chức-tác-giả nào được nhận dạng",
+   "REFLIST-FORMAT-INTERNET-01": "không mục internet nào được nhận dạng"
+  },
+  "khong_kiem_duoc_co_dinh_do_gioi_han_ky_thuat": {
+   "FMT-MARGIN-01": "lề dưới không chứng minh được từ PDF (TRK-003)",
+   "STRUCT-01": "khớp từ khóa tiêu đề, không chứng minh phần vắng",
+   "TABFIG-NUMBERING-01/equation": "chưa có bộ dò phương trình chưa đánh số",
+   "TABFIG-CAPTION-POS-01": "bảng không kẻ ô/hình vector không ghép được caption",
+   "TABFIG-CITATION-01": "không phân biệt \"tự vẽ\" với \"thiếu nguồn\""
+  },
+  "chua_tung_ra_khong_dat_tren_du_lieu_that": "34/53 finding (nhánh ✗ chỉ được fixture bảo vệ)",
+  "semantic_layer": {
+   "SEM-CONC-NOCOMMENT-01": "không kiểm được cố định (phủ định về sự vắng mặt)",
+   "tieng_viet": "roberta-large là mô hình tiếng Anh: mọi section tiếng Việt (vd Tóm tắt) → không kiểm được",
+   "phan_khong_ton_tai": "không có chương mang tên tương ứng (P2P: mở đầu/tổng quan/kết quả/kết luận; bai_B: kết quả) → không có đoạn để kiểm → không kiểm được",
+   "do_chinh_xac": "leave-one-out: kết luận được 17/46 cặp, đúng 15/17; AUC 0.78 vs tần suất nền dương 0.80; chỉ 6/16 biến thể thiếu-một-thành-phần tách được"
+  }
+ }
+}

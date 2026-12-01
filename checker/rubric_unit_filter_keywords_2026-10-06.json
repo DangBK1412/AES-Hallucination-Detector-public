@@ -1,0 +1,13 @@
+{
+  "_readme": "Từ khóa NGÔN NGỮ QUY PHẠM dùng để lọc đơn vị TRƯỚC KHI gửi LLM (lượt '2A-2c', việc 2) — chỉ giữ đơn vị có khả năng mang yêu cầu trình bày, giảm gánh nặng đọc cho người duyệt. Đơn vị KHÔNG khớp từ khóa nào (và không có số+đơn vị đo) vẫn được GIỮ LẠI để xem/thêm lại (checker/rubric_unit_filter.py), KHÔNG bị xóa. Sửa file này, không sửa code.",
+  "normative_keywords_vi": ["phải", "cần", "không được", "bắt buộc", "tối thiểu", "tối đa", "nên", "yêu cầu",
+    "quy định", "không quá", "ít nhất", "không dưới", "không ít hơn", "được đánh", "được trình bày", "được in",
+    "được ghi", "được xếp", "được đóng", "được sắp", "ghi phía", "đánh số", "chịu trách nhiệm", "trình bày bằng",
+    "theo chiều đứng", "in trên", "không trích dẫn", "không lạm dụng", "không dùng", "không viết tắt", "không vẽ"],
+  "normative_keywords_en": ["must", "should", "required", "at least", "no more than", "shall", "not exceed",
+    "maximum", "minimum", "not allowed", "must not", "is mandatory", "obligatory"],
+  "value_unit_pattern": "\\d+\\s*(cm|mm|pt|trang|cấp|tab|lines?|dòng|từ|chữ|pages?|words?|characters?)\\b",
+  "_readme_2c3": "2C-3 (sau thử ngoài mẫu QCE): (1) bổ sung từ tiếng Anh TƯƠNG ĐƯƠNG với từ tiếng Việt ĐÃ CÓ trong danh sách (maximum/minimum ~ tối đa/tối thiểu; not allowed/must not ~ không được; is mandatory/obligatory ~ bắt buộc; pages/words/characters ~ trang/từ/chữ) -- danh sách tiếng Anh trước đây thiếu các từ này, không phải từ riêng của file QCE; (2) 'criteria_heading_keywords': đơn vị chứa 1 từ khóa này VÀ kết thúc bằng ':' hoặc là dòng tiêu đề ngắn => các đơn vị GẠCH ĐẦU DÒNG NGẮN (<= criteria_item_max_words từ) liền sau nó được GIỮ (tiêu chí chấm dạng cụm danh từ, vd 'tính mới', 'chất lượng trình bày', không có động từ quy phạm), tới đơn vị đầu tiên không phải gạch đầu dòng.",
+  "criteria_heading_keywords": ["criteria", "criterion", "tiêu chí", "evaluation", "đánh giá", "assessment", "rubric", "tiêu chuẩn chấm"],
+  "criteria_item_max_words": 15
+}

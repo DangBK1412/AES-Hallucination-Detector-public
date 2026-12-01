@@ -1,0 +1,1780 @@
+{
+ "rubric_used": true,
+ "status": "done",
+ "header": "Rubric do máy tự hiểu, chưa có người duyệt",
+ "how": "máy tự hiểu (chưa có cách hiểu nào cho file này)",
+ "message": null,
+ "qd2020_groups": [
+  "tai_lieu_tham_khao",
+  "trich_dan"
+ ],
+ "qd2020_findings": [
+  {
+   "clause_id": "CITE-DUTY-01",
+   "status": "không kiểm được",
+   "message": "Không xác định được trang bắt đầu nội dung (CHƯƠNG 1/CHAPTER 1) nên không tách được thân bài khỏi bìa/mục lục.",
+   "evidence": [],
+   "sub": "presence",
+   "severity": "nặng"
+  },
+  {
+   "clause_id": "CITE-DUTY-01",
+   "status": "không kiểm được",
+   "message": "Không xác định được trang bắt đầu nội dung (CHƯƠNG 1/CHAPTER 1) nên không tách được thân bài khỏi bìa/mục lục.",
+   "evidence": [],
+   "sub": "xref",
+   "severity": "nặng"
+  },
+  {
+   "clause_id": "REFLIST-APA-STYLE-01",
+   "status": "đạt",
+   "message": "10 mục: 10 APA, 0 IEEE, 0 không khớp khuôn nào, 0 nghi bị gộp (không phân loại được).",
+   "evidence": [],
+   "severity": "bắt buộc"
+  },
+  {
+   "clause_id": "STRUCT13-REFLIST-01",
+   "status": "không kiểm được",
+   "message": "Không xác định được trang bắt đầu nội dung (CHƯƠNG 1/CHAPTER 1) nên không tách được thân bài khỏi bìa/mục lục.",
+   "evidence": [],
+   "severity": "bắt buộc"
+  },
+  {
+   "clause_id": "REFLIST-LANG-01",
+   "status": "đạt",
+   "message": "Tài liệu xếp riêng theo ngôn ngữ: 0 mục tiếng Việt, 10 mục nước ngoài, 1 khối liên tiếp.",
+   "evidence": [],
+   "severity": "bắt buộc"
+  },
+  {
+   "clause_id": "REFLIST-SORT-01",
+   "status": "không đạt",
+   "message": "6 cặp mục liên tiếp KHÔNG xếp ABC theo họ tác giả (so sánh bỏ dấu, trong từng khối ngôn ngữ).",
+   "evidence": [
+    "[foreign] 'Vaswani, A., Shazeer, N., Parmar, N' đứng trước 'Page, L., Brin, S., Motwani, R., & '",
+    "[foreign] 'Russell, S., & Norvig, P. (2010). A' đứng trước 'Reimers, N., & Gurevych, I. (2019).'",
+    "[foreign] 'Reimers, N., & Gurevych, I. (2019).' đứng trước 'Quellmore, T., & Varnish, D. (2021)'",
+    "[foreign] 'Quellmore, T., & Varnish, D. (2021)' đứng trước 'Halvorsen-Pike, R. (2019). Adaptive'",
+    "[foreign] 'Okonkwo-Lindqvist, M., Prasetyo, B.' đứng trước 'Martinez, P., & Okafor, L. (2008). '",
+    "[foreign] 'Martinez, P., & Okafor, L. (2008). ' đứng trước 'Breiman, L. (2001). Random forests.'"
+   ],
+   "severity": "bắt buộc"
+  },
+  {
+   "clause_id": "REFLIST-FORMAT-BOOK-01",
+   "status": "không kiểm được",
+   "message": "Chưa kiểm được vì CAP-REFLIST-TYPE (nhận dạng loại nguồn (sách/bài báo/chương/hội nghị/luận văn/tổ chức/internet) cho mọi mục): Nhận dạng loại nguồn cho 6/10 mục. [Chi tiết: Chưa thấy mục loại sách, nhưng 4/10 mục không nhận dạng được loại nguồn nên không loại trừ được (đã nhận dạng: journal=5, conference=1).]",
+   "evidence": [],
+   "blocked_by": "CAP-REFLIST-TYPE",
+   "severity": "bắt buộc"
+  },
+  {
+   "clause_id": "REFLIST-FORMAT-JOURNAL-01",
+   "status": "đạt",
+   "message": "Cả 5 mục bài báo tạp chí đủ trường bắt buộc ((Năm), tên bài, Volume(Số), số trang).",
+   "evidence": [],
+   "severity": "bắt buộc"
+  },
+  {
+   "clause_id": "REFLIST-FORMAT-CHAPTER-01",
+   "status": "không kiểm được",
+   "message": "Chưa kiểm được vì CAP-REFLIST-TYPE (nhận dạng loại nguồn (sách/bài báo/chương/hội nghị/luận văn/tổ chức/internet) cho mọi mục): Nhận dạng loại nguồn cho 6/10 mục. [Chi tiết: Chưa thấy mục loại chương sách, nhưng 4/10 mục không nhận dạng được loại nguồn nên không loại trừ được (đã nhận dạng: journal=5, conference=1).]",
+   "evidence": [],
+   "blocked_by": "CAP-REFLIST-TYPE",
+   "severity": "bắt buộc"
+  },
+  {
+   "clause_id": "REFLIST-FORMAT-CONFERENCE-01",
+   "status": "không đạt",
+   "message": "1/1 mục kỷ yếu hội nghị thiếu trường bắt buộc ((Năm), tên bài báo cáo, biên tập viên (Ed.), (pp. trang), Nơi xuất bản: Nhà xuất bản).",
+   "evidence": [
+    "Reimers, N., & Gurevych, I. (2019). Sentence-…: thiếu biên tập viên (Ed.), Nơi xuất bản: Nhà xuất bản"
+   ],
+   "severity": "bắt buộc"
+  },
+  {
+   "clause_id": "REFLIST-FORMAT-THESIS-01",
+   "status": "không kiểm được",
+   "message": "Chưa kiểm được vì CAP-REFLIST-TYPE (nhận dạng loại nguồn (sách/bài báo/chương/hội nghị/luận văn/tổ chức/internet) cho mọi mục): Nhận dạng loại nguồn cho 6/10 mục. [Chi tiết: Chưa thấy mục loại khóa luận/luận văn, nhưng 4/10 mục không nhận dạng được loại nguồn nên không loại trừ được (đã nhận dạng: journal=5, conference=1).]",
+   "evidence": [],
+   "blocked_by": "CAP-REFLIST-TYPE",
+   "severity": "bắt buộc"
+  },
+  {
+   "clause_id": "REFLIST-FORMAT-ORG-01",
+   "status": "không kiểm được",
+   "message": "Chưa kiểm được vì CAP-REFLIST-TYPE (nhận dạng loại nguồn (sách/bài báo/chương/hội nghị/luận văn/tổ chức/internet) cho mọi mục): Nhận dạng loại nguồn cho 6/10 mục. [Chi tiết: Chưa thấy mục loại tổ chức làm tác giả, nhưng 4/10 mục không nhận dạng được loại nguồn nên không loại trừ được (đã nhận dạng: journal=5, conference=1).]",
+   "evidence": [],
+   "blocked_by": "CAP-REFLIST-TYPE",
+   "severity": "bắt buộc"
+  },
+  {
+   "clause_id": "REFLIST-FORMAT-INTERNET-01",
+   "status": "không kiểm được",
+   "message": "Chưa kiểm được vì CAP-REFLIST-TYPE (nhận dạng loại nguồn (sách/bài báo/chương/hội nghị/luận văn/tổ chức/internet) cho mọi mục): Nhận dạng loại nguồn cho 6/10 mục. [Chi tiết: Chưa thấy mục loại tài liệu internet, nhưng 4/10 mục không nhận dạng được loại nguồn nên không loại trừ được (đã nhận dạng: journal=5, conference=1).]",
+   "evidence": [],
+   "blocked_by": "CAP-REFLIST-TYPE",
+   "severity": "bắt buộc"
+  },
+  {
+   "clause_id": "CITE-AUTHOR-COUNT-01",
+   "status": "không kiểm được",
+   "message": "Chưa kiểm được vì CAP-CONTENT-START (xác định trang bắt đầu nội dung (CHƯƠNG 1) để tách bìa/mục lục khỏi thân bài): Không tìm thấy trang CHƯƠNG 1/CHAPTER 1. [Chi tiết: Không xác định được trang bắt đầu nội dung (CHƯƠNG 1/CHAPTER 1) nên không tách được thân bài khỏi bìa/mục lục.]",
+   "evidence": [],
+   "blocked_by": "CAP-CONTENT-START",
+   "severity": "bắt buộc"
+  },
+  {
+   "clause_id": "CITE-INTEXT-FORMAT-01",
+   "status": "không kiểm được",
+   "message": "Chưa kiểm được vì CAP-CONTENT-START (xác định trang bắt đầu nội dung (CHƯƠNG 1) để tách bìa/mục lục khỏi thân bài): Không tìm thấy trang CHƯƠNG 1/CHAPTER 1. [Chi tiết: Không xác định được trang bắt đầu nội dung (CHƯƠNG 1/CHAPTER 1) nên không tách được thân bài khỏi bìa/mục lục.]",
+   "evidence": [],
+   "blocked_by": "CAP-CONTENT-START",
+   "severity": "bắt buộc"
+  },
+  {
+   "clause_id": "CITE-LONGQUOTE-01",
+   "status": "không kiểm được",
+   "message": "Chưa kiểm được vì CAP-CONTENT-START (xác định trang bắt đầu nội dung (CHƯƠNG 1) để tách bìa/mục lục khỏi thân bài): Không tìm thấy trang CHƯƠNG 1/CHAPTER 1. [Chi tiết: Không xác định được trang bắt đầu nội dung (CHƯƠNG 1/CHAPTER 1) nên không tách được thân bài khỏi bìa/mục lục.]",
+   "evidence": [],
+   "blocked_by": "CAP-CONTENT-START",
+   "severity": "bắt buộc"
+  },
+  {
+   "clause_id": "REFLIST-STRUCTURE-01",
+   "status": "không áp dụng",
+   "message": "Danh mục không có văn bản quy phạm pháp luật nào (mục này 'nếu có') — không có gì để kiểm.",
+   "evidence": [],
+   "severity": "bắt buộc"
+  },
+  {
+   "clause_id": "LEGALDOC-FORMAT-01",
+   "status": "không áp dụng",
+   "message": "Danh mục không có văn bản quy phạm pháp luật nào — không có gì để kiểm.",
+   "evidence": [],
+   "severity": "bắt buộc"
+  },
+  {
+   "clause_id": "CAP-CONTENT-START",
+   "status": "không kiểm được",
+   "message": "Không tìm thấy trang CHƯƠNG 1/CHAPTER 1.",
+   "evidence": []
+  },
+  {
+   "clause_id": "CAP-BODY-CLASSIFY",
+   "status": "không kiểm được",
+   "message": "Phân loại được 0 ký tự thân bài (ngưỡng 500).",
+   "evidence": []
+  },
+  {
+   "clause_id": "CAP-REFLIST-PARSE",
+   "status": "đạt",
+   "message": "Tách được 10 mục bằng parse_references(), không mục nào nghi bị gộp.",
+   "evidence": []
+  },
+  {
+   "clause_id": "CAP-REFLIST-TYPE",
+   "status": "không kiểm được",
+   "message": "Nhận dạng loại nguồn cho 6/10 mục.",
+   "evidence": []
+  },
+  {
+   "clause_id": "CAP-CAPTION-DETECT",
+   "status": "đạt",
+   "message": "0 caption; không có bảng/hình.",
+   "evidence": []
+  },
+  {
+   "clause_id": "CITE-COMMONKNOWLEDGE-01",
+   "status": "không kiểm được",
+   "message": "Ranh giới 'kiến thức phổ biến' hoàn toàn định tính, không có tiêu chí đo được.",
+   "evidence": [],
+   "severity": "khuyến nghị / lệch nhẹ"
+  },
+  {
+   "clause_id": "CITE-INDIRECT-01",
+   "status": "không kiểm được",
+   "message": "Không có mẫu chuỗi đặc trưng để nhận diện trích dẫn gián tiếp một cách tất định (khác biệt với trích dẫn trực tiếp thường không rõ về mặt cú pháp bề mặt).",
+   "evidence": [],
+   "severity": "khuyến nghị / lệch nhẹ"
+  }
+ ],
+ "rows": [
+  {
+   "row_id": "SRC-Rubric!A2:G2",
+   "criterion": {
+    "row_id": "SRC-Rubric!A2:G2",
+    "source": "Rubric!A2:G2",
+    "quote": "Trích dẫn và tài liệu tham khảo: Mọi nguồn trong danh mục tài liệu tham khảo đều được trích dẫn trong bài",
+    "short_sentence": null,
+    "kind": "kiểm theo nhóm QĐ 2020",
+    "groups": [
+     "tai_lieu_tham_khao",
+     "trich_dan"
+    ],
+    "reason": null,
+    "reason_detail": null,
+    "questions": [],
+    "dropped_questions": [],
+    "question_search": [],
+    "decisions": {
+     "kind": {
+      "label": "chưa chắc",
+      "source": "quy tắc",
+      "signals": [
+       "LLM lỗi/bị cắt"
+      ],
+      "note": "từ khóa ['tài liệu tham khảo', 'trích dẫn']; LLM: không trả lời; lần 2: None ; lỗi: LLM lỗi/không parse được JSON: Expecting ',' delimiter: line 88 column 4 (char 2427)"
+     },
+     "groups": {
+      "label": "chưa chắc",
+      "source": "quy tắc",
+      "signals": [
+       "LLM lỗi/bị cắt"
+      ],
+      "note": "từ khóa ['tài liệu tham khảo', 'trích dẫn']; LLM: không trả lời; lần 2: None ; lỗi: LLM lỗi/không parse được JSON: Expecting ',' delimiter: line 88 column 4 (char 2427)"
+     }
+    },
+    "rule_keywords": [
+     "tài liệu tham khảo",
+     "trích dẫn"
+    ],
+    "llm": {
+     "classification": null,
+     "function": null,
+     "linked_ids": [],
+     "reason": null,
+     "error": "LLM lỗi/không parse được JSON: Expecting ',' delimiter: line 88 column 4 (char 2427)",
+     "out_of_catalog": false,
+     "second_call": {
+      "kind": null,
+      "groups": [],
+      "reason": null,
+      "n_questions": 0,
+      "error": "LLM lỗi/không parse được JSON: Expecting ',' delimiter: line 88 column 4 (char 2466)",
+      "out_of_catalog": false
+     }
+    },
+    "unsure": true
+   },
+   "evaluation": {
+    "type": "group",
+    "counts": {
+     "đạt": 3,
+     "không đạt": 2,
+     "không kiểm được": 11,
+     "không áp dụng": 2
+    },
+    "per_group": [
+     {
+      "group": "tai_lieu_tham_khao",
+      "name": "Danh mục tài liệu tham khảo và APA",
+      "counts": {
+       "đạt": 3,
+       "không đạt": 2,
+       "không kiểm được": 6,
+       "không áp dụng": 2
+      }
+     },
+     {
+      "group": "trich_dan",
+      "name": "Trích dẫn trong bài",
+      "counts": {
+       "đạt": 0,
+       "không đạt": 0,
+       "không kiểm được": 5,
+       "không áp dụng": 0
+      }
+     }
+    ],
+    "issues": [
+     {
+      "clause_id": "REFLIST-SORT-01",
+      "sub": null,
+      "message": "6 cặp mục liên tiếp KHÔNG xếp ABC theo họ tác giả (so sánh bỏ dấu, trong từng khối ngôn ngữ)."
+     },
+     {
+      "clause_id": "REFLIST-FORMAT-CONFERENCE-01",
+      "sub": null,
+      "message": "1/1 mục kỷ yếu hội nghị thiếu trường bắt buộc ((Năm), tên bài báo cáo, biên tập viên (Ed.), (pp. trang), Nơi xuất bản: Nhà xuất bản)."
+     }
+    ],
+    "unchecked": [
+     {
+      "clause_id": "STRUCT13-REFLIST-01",
+      "sub": null,
+      "message": "Không xác định được trang bắt đầu nội dung (CHƯƠNG 1/CHAPTER 1) nên không tách được thân bài khỏi bìa/mục lục."
+     },
+     {
+      "clause_id": "REFLIST-FORMAT-BOOK-01",
+      "sub": null,
+      "message": "Chưa kiểm được vì CAP-REFLIST-TYPE (nhận dạng loại nguồn (sách/bài báo/chương/hội nghị/luận văn/tổ chức/internet) cho mọi mục): Nhận dạng loại nguồn cho 6/10 m…"
+     },
+     {
+      "clause_id": "REFLIST-FORMAT-CHAPTER-01",
+      "sub": null,
+      "message": "Chưa kiểm được vì CAP-REFLIST-TYPE (nhận dạng loại nguồn (sách/bài báo/chương/hội nghị/luận văn/tổ chức/internet) cho mọi mục): Nhận dạng loại nguồn cho 6/10 m…"
+     },
+     {
+      "clause_id": "REFLIST-FORMAT-THESIS-01",
+      "sub": null,
+      "message": "Chưa kiểm được vì CAP-REFLIST-TYPE (nhận dạng loại nguồn (sách/bài báo/chương/hội nghị/luận văn/tổ chức/internet) cho mọi mục): Nhận dạng loại nguồn cho 6/10 m…"
+     },
+     {
+      "clause_id": "REFLIST-FORMAT-ORG-01",
+      "sub": null,
+      "message": "Chưa kiểm được vì CAP-REFLIST-TYPE (nhận dạng loại nguồn (sách/bài báo/chương/hội nghị/luận văn/tổ chức/internet) cho mọi mục): Nhận dạng loại nguồn cho 6/10 m…"
+     },
+     {
+      "clause_id": "REFLIST-FORMAT-INTERNET-01",
+      "sub": null,
+      "message": "Chưa kiểm được vì CAP-REFLIST-TYPE (nhận dạng loại nguồn (sách/bài báo/chương/hội nghị/luận văn/tổ chức/internet) cho mọi mục): Nhận dạng loại nguồn cho 6/10 m…"
+     },
+     {
+      "clause_id": "CITE-AUTHOR-COUNT-01",
+      "sub": null,
+      "message": "Chưa kiểm được vì CAP-CONTENT-START (xác định trang bắt đầu nội dung (CHƯƠNG 1) để tách bìa/mục lục khỏi thân bài): Không tìm thấy trang CHƯƠNG 1/CHAPTER 1. [C…"
+     },
+     {
+      "clause_id": "CITE-INTEXT-FORMAT-01",
+      "sub": null,
+      "message": "Chưa kiểm được vì CAP-CONTENT-START (xác định trang bắt đầu nội dung (CHƯƠNG 1) để tách bìa/mục lục khỏi thân bài): Không tìm thấy trang CHƯƠNG 1/CHAPTER 1. [C…"
+     },
+     {
+      "clause_id": "CITE-LONGQUOTE-01",
+      "sub": null,
+      "message": "Chưa kiểm được vì CAP-CONTENT-START (xác định trang bắt đầu nội dung (CHƯƠNG 1) để tách bìa/mục lục khỏi thân bài): Không tìm thấy trang CHƯƠNG 1/CHAPTER 1. [C…"
+     },
+     {
+      "clause_id": "CITE-COMMONKNOWLEDGE-01",
+      "sub": null,
+      "message": "Ranh giới 'kiến thức phổ biến' hoàn toàn định tính, không có tiêu chí đo được."
+     },
+     {
+      "clause_id": "CITE-INDIRECT-01",
+      "sub": null,
+      "message": "Không có mẫu chuỗi đặc trưng để nhận diện trích dẫn gián tiếp một cách tất định (khác biệt với trích dẫn trực tiếp thường không rõ về mặt cú pháp bề mặt)."
+     }
+    ],
+    "reference_only": [
+     {
+      "clause_id": "CITE-DUTY-01",
+      "sub": "presence",
+      "status": "không kiểm được",
+      "reason": "links_only",
+      "message": "Không xác định được trang bắt đầu nội dung (CHƯƠNG 1/CHAPTER 1) nên không tách được thân bài khỏi bìa/mục lục."
+     },
+     {
+      "clause_id": "CITE-DUTY-01",
+      "sub": "xref",
+      "status": "không kiểm được",
+      "reason": "links_only",
+      "message": "Không xác định được trang bắt đầu nội dung (CHƯƠNG 1/CHAPTER 1) nên không tách được thân bài khỏi bìa/mục lục."
+     }
+    ],
+    "cite_duty": [
+     {
+      "sub": "presence",
+      "status": "không kiểm được",
+      "message": "Không xác định được trang bắt đầu nội dung (CHƯƠNG 1/CHAPTER 1) nên không tách được thân bài khỏi bìa/mục lục."
+     },
+     {
+      "sub": "xref",
+      "status": "không kiểm được",
+      "message": "Không xác định được trang bắt đầu nội dung (CHƯƠNG 1/CHAPTER 1) nên không tách được thân bài khỏi bìa/mục lục."
+     }
+    ],
+    "citation_numbers": {
+     "avg_quality_score": 65,
+     "in_body_rate": 1.0,
+     "n": 10,
+     "n_in_body": 10,
+     "error": null,
+     "use_crossref": true,
+     "offline_unchecked": null
+    }
+   }
+  },
+  {
+   "row_id": "SRC-Rubric!A3:G3",
+   "criterion": {
+    "row_id": "SRC-Rubric!A3:G3",
+    "source": "Rubric!A3:G3",
+    "quote": "Lý do chọn đề tài: Bài nêu rõ lý do chọn đề tài và mục tiêu nghiên cứu",
+    "short_sentence": "Cần kiểm tra nội dung phần mở đầu nêu rõ lý do chọn đề tài và mục tiêu nghiên cứu",
+    "kind": "nội dung",
+    "groups": [],
+    "reason": null,
+    "reason_detail": null,
+    "questions": [
+     "Có nêu rõ lý do chọn đề tài không?",
+     "Có nêu mục tiêu nghiên cứu không?",
+     "Có liên hệ giữa lý do chọn đề tài và mục tiêu nghiên cứu không?"
+    ],
+    "dropped_questions": [
+     {
+      "text": "Lý do chọn đề tài và mục tiêu nghiên cứu có được trình bày cụ thể, hợp lý không?",
+      "marker": "hợp lý không",
+      "by": "máy (dấu hiệu đánh giá chất lượng)"
+     },
+     {
+      "text": "Mục tiêu nghiên cứu có rõ ràng, khả thi không?",
+      "marker": "rõ ràng",
+      "by": "máy (dấu hiệu đánh giá chất lượng)"
+     }
+    ],
+    "question_search": [
+     {
+      "concepts": [
+       "reason"
+      ],
+      "custom": null,
+      "heading_keywords": [
+       "lý do chọn đề tài",
+       "tính cấp thiết",
+       "đặt vấn đề",
+       "motivation",
+       "rationale",
+       "problem statement"
+      ],
+      "body_keywords": [
+       "lý do chọn",
+       "tính cấp thiết",
+       "động lực",
+       "nhu cầu",
+       "cấp thiết",
+       "motivation",
+       "rationale",
+       "motivated",
+       "need for",
+       "demand"
+      ],
+      "specific_keywords": [
+       "lý do chọn đề tài",
+       "reason for choosing"
+      ],
+      "require": {
+       "table": false,
+       "figure": false,
+       "citation": false
+      },
+      "source": "LLM chọn khái niệm (từ điển 9d1d848b1c8028df)"
+     },
+     {
+      "concepts": [
+       "objectives"
+      ],
+      "custom": null,
+      "heading_keywords": [
+       "mục tiêu",
+       "mục đích",
+       "objectives",
+       "objective",
+       "goals",
+       "aims",
+       "purpose"
+      ],
+      "body_keywords": [
+       "mục tiêu",
+       "mục đích",
+       "nhằm",
+       "objective",
+       "objectives",
+       "goal",
+       "goals",
+       "aim",
+       "aims",
+       "purpose"
+      ],
+      "specific_keywords": [],
+      "require": {
+       "table": false,
+       "figure": false,
+       "citation": false
+      },
+      "source": "LLM chọn khái niệm (từ điển 9d1d848b1c8028df)"
+     },
+     {
+      "concepts": [
+       "reason",
+       "objectives"
+      ],
+      "custom": null,
+      "heading_keywords": [
+       "lý do chọn đề tài",
+       "tính cấp thiết",
+       "đặt vấn đề",
+       "motivation",
+       "rationale",
+       "problem statement",
+       "mục tiêu",
+       "mục đích",
+       "objectives",
+       "objective",
+       "goals",
+       "aims",
+       "purpose"
+      ],
+      "body_keywords": [
+       "lý do chọn",
+       "tính cấp thiết",
+       "động lực",
+       "nhu cầu",
+       "cấp thiết",
+       "motivation",
+       "rationale",
+       "motivated",
+       "need for",
+       "demand",
+       "mục tiêu",
+       "mục đích",
+       "nhằm",
+       "objective",
+       "objectives",
+       "goal",
+       "goals",
+       "aim",
+       "aims",
+       "purpose"
+      ],
+      "specific_keywords": [
+       "lý do chọn đề tài",
+       "reason for choosing"
+      ],
+      "require": {
+       "table": false,
+       "figure": false,
+       "citation": false
+      },
+      "source": "LLM chọn khái niệm (từ điển 9d1d848b1c8028df)"
+     }
+    ],
+    "decisions": {
+     "kind": {
+      "label": "chưa chắc",
+      "source": "LLM",
+      "signals": [
+       "2 lần gọi khác nhau"
+      ],
+      "note": "không quy tắc nào khớp; LLM: nội dung; lần 2: nội dung "
+     },
+     "questions": {
+      "label": "chưa chắc",
+      "source": "LLM",
+      "signals": [
+       "2 lần gọi khác nhau"
+      ],
+      "note": "3 câu giữ, 2 câu bỏ vì dấu hiệu đánh giá chất lượng"
+     }
+    },
+    "rule_keywords": [],
+    "llm": {
+     "classification": "noi_dung",
+     "function": null,
+     "linked_ids": [],
+     "reason": null,
+     "error": null,
+     "out_of_catalog": false,
+     "second_call": {
+      "kind": "nội dung",
+      "groups": [],
+      "reason": null,
+      "n_questions": 5,
+      "error": null,
+      "out_of_catalog": false
+     }
+    },
+    "unsure": true
+   },
+   "evaluation": {
+    "type": "content",
+    "unverified": true,
+    "note": "chưa kiểm chứng — chỉ kiểm sự có mặt của bằng chứng theo cách tìm, không đánh giá nội dung/chất lượng",
+    "questions": [
+     {
+      "question": "Có nêu rõ lý do chọn đề tài không?",
+      "spec": {
+       "concepts": [
+        "reason"
+       ],
+       "custom": null,
+       "heading_keywords": [
+        "lý do chọn đề tài",
+        "tính cấp thiết",
+        "đặt vấn đề",
+        "motivation",
+        "rationale",
+        "problem statement"
+       ],
+       "body_keywords": [
+        "lý do chọn",
+        "tính cấp thiết",
+        "động lực",
+        "nhu cầu",
+        "cấp thiết",
+        "motivation",
+        "rationale",
+        "motivated",
+        "need for",
+        "demand"
+       ],
+       "specific_keywords": [
+        "lý do chọn đề tài",
+        "reason for choosing"
+       ],
+       "require": {
+        "table": false,
+        "figure": false,
+        "citation": false
+       },
+       "source": "LLM chọn khái niệm (từ điển 9d1d848b1c8028df)"
+      },
+      "searched": {
+       "concepts": [
+        "reason"
+       ],
+       "heading_keywords": [
+        "lý do chọn đề tài",
+        "tính cấp thiết",
+        "đặt vấn đề",
+        "motivation",
+        "rationale",
+        "problem statement"
+       ],
+       "body_keywords": [
+        "lý do chọn",
+        "tính cấp thiết",
+        "động lực",
+        "nhu cầu",
+        "cấp thiết",
+        "motivation",
+        "rationale",
+        "motivated",
+        "need for",
+        "demand"
+       ],
+       "specific_keywords": [
+        "lý do chọn đề tài",
+        "reason for choosing"
+       ],
+       "require": []
+      },
+      "note": "chưa kiểm chứng — chỉ kiểm sự có mặt của bằng chứng theo cách tìm, không đánh giá nội dung/chất lượng",
+      "page": null,
+      "excerpt": null,
+      "signals": [],
+      "matched_keywords": [],
+      "concept": null,
+      "reason": "không xác định được chương nội dung của báo cáo (không thấy tiêu đề chương)",
+      "result": "không kiểm được"
+     },
+     {
+      "question": "Có nêu mục tiêu nghiên cứu không?",
+      "spec": {
+       "concepts": [
+        "objectives"
+       ],
+       "custom": null,
+       "heading_keywords": [
+        "mục tiêu",
+        "mục đích",
+        "objectives",
+        "objective",
+        "goals",
+        "aims",
+        "purpose"
+       ],
+       "body_keywords": [
+        "mục tiêu",
+        "mục đích",
+        "nhằm",
+        "objective",
+        "objectives",
+        "goal",
+        "goals",
+        "aim",
+        "aims",
+        "purpose"
+       ],
+       "specific_keywords": [],
+       "require": {
+        "table": false,
+        "figure": false,
+        "citation": false
+       },
+       "source": "LLM chọn khái niệm (từ điển 9d1d848b1c8028df)"
+      },
+      "searched": {
+       "concepts": [
+        "objectives"
+       ],
+       "heading_keywords": [
+        "mục tiêu",
+        "mục đích",
+        "objectives",
+        "objective",
+        "goals",
+        "aims",
+        "purpose"
+       ],
+       "body_keywords": [
+        "mục tiêu",
+        "mục đích",
+        "nhằm",
+        "objective",
+        "objectives",
+        "goal",
+        "goals",
+        "aim",
+        "aims",
+        "purpose"
+       ],
+       "specific_keywords": [],
+       "require": []
+      },
+      "note": "chưa kiểm chứng — chỉ kiểm sự có mặt của bằng chứng theo cách tìm, không đánh giá nội dung/chất lượng",
+      "page": null,
+      "excerpt": null,
+      "signals": [],
+      "matched_keywords": [],
+      "concept": null,
+      "reason": "không xác định được chương nội dung của báo cáo (không thấy tiêu đề chương)",
+      "result": "không kiểm được"
+     },
+     {
+      "question": "Có liên hệ giữa lý do chọn đề tài và mục tiêu nghiên cứu không?",
+      "spec": {
+       "concepts": [
+        "reason",
+        "objectives"
+       ],
+       "custom": null,
+       "heading_keywords": [
+        "lý do chọn đề tài",
+        "tính cấp thiết",
+        "đặt vấn đề",
+        "motivation",
+        "rationale",
+        "problem statement",
+        "mục tiêu",
+        "mục đích",
+        "objectives",
+        "objective",
+        "goals",
+        "aims",
+        "purpose"
+       ],
+       "body_keywords": [
+        "lý do chọn",
+        "tính cấp thiết",
+        "động lực",
+        "nhu cầu",
+        "cấp thiết",
+        "motivation",
+        "rationale",
+        "motivated",
+        "need for",
+        "demand",
+        "mục tiêu",
+        "mục đích",
+        "nhằm",
+        "objective",
+        "objectives",
+        "goal",
+        "goals",
+        "aim",
+        "aims",
+        "purpose"
+       ],
+       "specific_keywords": [
+        "lý do chọn đề tài",
+        "reason for choosing"
+       ],
+       "require": {
+        "table": false,
+        "figure": false,
+        "citation": false
+       },
+       "source": "LLM chọn khái niệm (từ điển 9d1d848b1c8028df)"
+      },
+      "searched": {
+       "concepts": [
+        "reason",
+        "objectives"
+       ],
+       "heading_keywords": [
+        "lý do chọn đề tài",
+        "tính cấp thiết",
+        "đặt vấn đề",
+        "motivation",
+        "rationale",
+        "problem statement",
+        "mục tiêu",
+        "mục đích",
+        "objectives",
+        "objective",
+        "goals",
+        "aims",
+        "purpose"
+       ],
+       "body_keywords": [
+        "lý do chọn",
+        "tính cấp thiết",
+        "động lực",
+        "nhu cầu",
+        "cấp thiết",
+        "motivation",
+        "rationale",
+        "motivated",
+        "need for",
+        "demand",
+        "mục tiêu",
+        "mục đích",
+        "nhằm",
+        "objective",
+        "objectives",
+        "goal",
+        "goals",
+        "aim",
+        "aims",
+        "purpose"
+       ],
+       "specific_keywords": [
+        "lý do chọn đề tài",
+        "reason for choosing"
+       ],
+       "require": []
+      },
+      "note": "chưa kiểm chứng — chỉ kiểm sự có mặt của bằng chứng theo cách tìm, không đánh giá nội dung/chất lượng",
+      "page": null,
+      "excerpt": null,
+      "signals": [],
+      "matched_keywords": [],
+      "concept": null,
+      "reason": "không xác định được chương nội dung của báo cáo (không thấy tiêu đề chương)",
+      "result": "không kiểm được"
+     }
+    ],
+    "counts": {
+     "có bằng chứng": 0,
+     "không tìm thấy": 0,
+     "không kiểm được": 3
+    }
+   }
+  },
+  {
+   "row_id": "SRC-Rubric!A4:G4",
+   "criterion": {
+    "row_id": "SRC-Rubric!A4:G4",
+    "source": "Rubric!A4:G4",
+    "quote": "Đánh giá kết quả: Bài có phần thực nghiệm và so sánh kết quả với phương pháp khác",
+    "short_sentence": "Có số liệu và so sánh kết quả với phương pháp khác",
+    "kind": "nội dung",
+    "groups": [],
+    "reason": null,
+    "reason_detail": null,
+    "questions": [
+     "Báo cáo có trình bày kết quả thực nghiệm không?",
+     "Có số liệu cụ thể nào được cung cấp trong phần kết quả không?",
+     "Có so sánh kết quả thực nghiệm với phương pháp khác không?",
+     "Các phương pháp so sánh được nêu rõ là phương pháp nào và có cơ sở nào không?",
+     "Có dẫn chứng hoặc dữ liệu hỗ trợ việc so sánh giữa các phương pháp không?"
+    ],
+    "dropped_questions": [],
+    "question_search": [
+     {
+      "concepts": [
+       "experiment"
+      ],
+      "custom": null,
+      "heading_keywords": [
+       "thực nghiệm",
+       "thử nghiệm",
+       "kiểm thử",
+       "experiment",
+       "experiments",
+       "experimental",
+       "testing",
+       "test results"
+      ],
+      "body_keywords": [
+       "thực nghiệm",
+       "thử nghiệm",
+       "kiểm thử",
+       "bộ dữ liệu",
+       "dữ liệu",
+       "experiment",
+       "experimental",
+       "dataset",
+       "testing",
+       "tested",
+       "measured",
+       "evaluation"
+      ],
+      "specific_keywords": [
+       "test case",
+       "test cases",
+       "accuracy",
+       "precision",
+       "recall",
+       "F1",
+       "F1-score",
+       "benchmark",
+       "độ chính xác",
+       "unit test",
+       "integration test"
+      ],
+      "require": {
+       "table": false,
+       "figure": false,
+       "citation": false
+      },
+      "source": "LLM chọn khái niệm (từ điển 9d1d848b1c8028df)"
+     },
+     {
+      "concepts": [
+       "result_analysis"
+      ],
+      "custom": null,
+      "heading_keywords": [
+       "kết quả",
+       "đánh giá kết quả",
+       "thảo luận",
+       "results",
+       "discussion",
+       "analysis of results"
+      ],
+      "body_keywords": [
+       "kết quả",
+       "phân tích",
+       "giải thích",
+       "nhận xét",
+       "cho thấy",
+       "result",
+       "results",
+       "analysis",
+       "shows",
+       "indicates",
+       "discussion",
+       "observed"
+      ],
+      "specific_keywords": [
+       "kết quả cho thấy",
+       "results show",
+       "results indicate"
+      ],
+      "require": {
+       "table": true,
+       "figure": false,
+       "citation": false
+      },
+      "source": "LLM chọn khái niệm (từ điển 9d1d848b1c8028df)"
+     },
+     {
+      "concepts": [
+       "experiment",
+       "comparison"
+      ],
+      "custom": null,
+      "heading_keywords": [
+       "thực nghiệm",
+       "thử nghiệm",
+       "kiểm thử",
+       "experiment",
+       "experiments",
+       "experimental",
+       "testing",
+       "test results",
+       "so sánh",
+       "đánh giá so sánh",
+       "comparison",
+       "comparative"
+      ],
+      "body_keywords": [
+       "thực nghiệm",
+       "thử nghiệm",
+       "kiểm thử",
+       "bộ dữ liệu",
+       "dữ liệu",
+       "experiment",
+       "experimental",
+       "dataset",
+       "testing",
+       "tested",
+       "measured",
+       "evaluation",
+       "so sánh",
+       "so với",
+       "tốt hơn",
+       "kém hơn",
+       "compare",
+       "compared",
+       "comparison",
+       "versus",
+       "outperform",
+       "outperforms"
+      ],
+      "specific_keywords": [
+       "test case",
+       "test cases",
+       "accuracy",
+       "precision",
+       "recall",
+       "F1",
+       "F1-score",
+       "benchmark",
+       "độ chính xác",
+       "unit test",
+       "integration test",
+       "baseline",
+       "compared with existing",
+       "compared to existing",
+       "so với các nghiên cứu",
+       "so với các phương pháp"
+      ],
+      "require": {
+       "table": false,
+       "figure": false,
+       "citation": false
+      },
+      "source": "LLM chọn khái niệm (từ điển 9d1d848b1c8028df)"
+     },
+     {
+      "concepts": [
+       "comparison",
+       "theory"
+      ],
+      "custom": null,
+      "heading_keywords": [
+       "so sánh",
+       "đánh giá so sánh",
+       "comparison",
+       "comparative",
+       "cơ sở lý thuyết",
+       "lý thuyết",
+       "kiến thức nền",
+       "theoretical background",
+       "theory",
+       "background",
+       "fundamentals",
+       "preliminaries"
+      ],
+      "body_keywords": [
+       "so sánh",
+       "so với",
+       "tốt hơn",
+       "kém hơn",
+       "compare",
+       "compared",
+       "comparison",
+       "versus",
+       "outperform",
+       "outperforms",
+       "lý thuyết",
+       "khái niệm",
+       "định nghĩa",
+       "nguyên lý",
+       "kiến thức",
+       "theory",
+       "theoretical",
+       "concept",
+       "definition",
+       "principle",
+       "fundamental"
+      ],
+      "specific_keywords": [
+       "baseline",
+       "compared with existing",
+       "compared to existing",
+       "so với các nghiên cứu",
+       "so với các phương pháp",
+       "cơ sở lý thuyết",
+       "theoretical background"
+      ],
+      "require": {
+       "table": false,
+       "figure": false,
+       "citation": false
+      },
+      "source": "LLM chọn khái niệm (từ điển 9d1d848b1c8028df)"
+     },
+     {
+      "concepts": [
+       "comparison"
+      ],
+      "custom": null,
+      "heading_keywords": [
+       "so sánh",
+       "đánh giá so sánh",
+       "comparison",
+       "comparative"
+      ],
+      "body_keywords": [
+       "so sánh",
+       "so với",
+       "tốt hơn",
+       "kém hơn",
+       "compare",
+       "compared",
+       "comparison",
+       "versus",
+       "outperform",
+       "outperforms"
+      ],
+      "specific_keywords": [
+       "baseline",
+       "compared with existing",
+       "compared to existing",
+       "so với các nghiên cứu",
+       "so với các phương pháp"
+      ],
+      "require": {
+       "table": false,
+       "figure": false,
+       "citation": true
+      },
+      "source": "LLM chọn khái niệm (từ điển 9d1d848b1c8028df)"
+     }
+    ],
+    "decisions": {
+     "kind": {
+      "label": "chưa chắc",
+      "source": "LLM",
+      "signals": [
+       "2 lần gọi khác nhau"
+      ],
+      "note": "không quy tắc nào khớp; LLM: nội dung; lần 2: nội dung "
+     },
+     "questions": {
+      "label": "chưa chắc",
+      "source": "LLM",
+      "signals": [
+       "2 lần gọi khác nhau"
+      ],
+      "note": "5 câu giữ, 0 câu bỏ vì dấu hiệu đánh giá chất lượng"
+     }
+    },
+    "rule_keywords": [],
+    "llm": {
+     "classification": "noi_dung",
+     "function": null,
+     "linked_ids": [],
+     "reason": null,
+     "error": null,
+     "out_of_catalog": false,
+     "second_call": {
+      "kind": "nội dung",
+      "groups": [],
+      "reason": null,
+      "n_questions": 5,
+      "error": null,
+      "out_of_catalog": false
+     }
+    },
+    "unsure": true
+   },
+   "evaluation": {
+    "type": "content",
+    "unverified": true,
+    "note": "chưa kiểm chứng — chỉ kiểm sự có mặt của bằng chứng theo cách tìm, không đánh giá nội dung/chất lượng",
+    "questions": [
+     {
+      "question": "Báo cáo có trình bày kết quả thực nghiệm không?",
+      "spec": {
+       "concepts": [
+        "experiment"
+       ],
+       "custom": null,
+       "heading_keywords": [
+        "thực nghiệm",
+        "thử nghiệm",
+        "kiểm thử",
+        "experiment",
+        "experiments",
+        "experimental",
+        "testing",
+        "test results"
+       ],
+       "body_keywords": [
+        "thực nghiệm",
+        "thử nghiệm",
+        "kiểm thử",
+        "bộ dữ liệu",
+        "dữ liệu",
+        "experiment",
+        "experimental",
+        "dataset",
+        "testing",
+        "tested",
+        "measured",
+        "evaluation"
+       ],
+       "specific_keywords": [
+        "test case",
+        "test cases",
+        "accuracy",
+        "precision",
+        "recall",
+        "F1",
+        "F1-score",
+        "benchmark",
+        "độ chính xác",
+        "unit test",
+        "integration test"
+       ],
+       "require": {
+        "table": false,
+        "figure": false,
+        "citation": false
+       },
+       "source": "LLM chọn khái niệm (từ điển 9d1d848b1c8028df)"
+      },
+      "searched": {
+       "concepts": [
+        "experiment"
+       ],
+       "heading_keywords": [
+        "thực nghiệm",
+        "thử nghiệm",
+        "kiểm thử",
+        "experiment",
+        "experiments",
+        "experimental",
+        "testing",
+        "test results"
+       ],
+       "body_keywords": [
+        "thực nghiệm",
+        "thử nghiệm",
+        "kiểm thử",
+        "bộ dữ liệu",
+        "dữ liệu",
+        "experiment",
+        "experimental",
+        "dataset",
+        "testing",
+        "tested",
+        "measured",
+        "evaluation"
+       ],
+       "specific_keywords": [
+        "test case",
+        "test cases",
+        "accuracy",
+        "precision",
+        "recall",
+        "F1",
+        "F1-score",
+        "benchmark",
+        "độ chính xác",
+        "unit test",
+        "integration test"
+       ],
+       "require": []
+      },
+      "note": "chưa kiểm chứng — chỉ kiểm sự có mặt của bằng chứng theo cách tìm, không đánh giá nội dung/chất lượng",
+      "page": null,
+      "excerpt": null,
+      "signals": [],
+      "matched_keywords": [],
+      "concept": null,
+      "reason": "không xác định được chương nội dung của báo cáo (không thấy tiêu đề chương)",
+      "result": "không kiểm được"
+     },
+     {
+      "question": "Có số liệu cụ thể nào được cung cấp trong phần kết quả không?",
+      "spec": {
+       "concepts": [
+        "result_analysis"
+       ],
+       "custom": null,
+       "heading_keywords": [
+        "kết quả",
+        "đánh giá kết quả",
+        "thảo luận",
+        "results",
+        "discussion",
+        "analysis of results"
+       ],
+       "body_keywords": [
+        "kết quả",
+        "phân tích",
+        "giải thích",
+        "nhận xét",
+        "cho thấy",
+        "result",
+        "results",
+        "analysis",
+        "shows",
+        "indicates",
+        "discussion",
+        "observed"
+       ],
+       "specific_keywords": [
+        "kết quả cho thấy",
+        "results show",
+        "results indicate"
+       ],
+       "require": {
+        "table": true,
+        "figure": false,
+        "citation": false
+       },
+       "source": "LLM chọn khái niệm (từ điển 9d1d848b1c8028df)"
+      },
+      "searched": {
+       "concepts": [
+        "result_analysis"
+       ],
+       "heading_keywords": [
+        "kết quả",
+        "đánh giá kết quả",
+        "thảo luận",
+        "results",
+        "discussion",
+        "analysis of results"
+       ],
+       "body_keywords": [
+        "kết quả",
+        "phân tích",
+        "giải thích",
+        "nhận xét",
+        "cho thấy",
+        "result",
+        "results",
+        "analysis",
+        "shows",
+        "indicates",
+        "discussion",
+        "observed"
+       ],
+       "specific_keywords": [
+        "kết quả cho thấy",
+        "results show",
+        "results indicate"
+       ],
+       "require": [
+        "table"
+       ]
+      },
+      "note": "chưa kiểm chứng — chỉ kiểm sự có mặt của bằng chứng theo cách tìm, không đánh giá nội dung/chất lượng",
+      "page": null,
+      "excerpt": null,
+      "signals": [],
+      "matched_keywords": [],
+      "concept": null,
+      "reason": "không xác định được chương nội dung của báo cáo (không thấy tiêu đề chương)",
+      "result": "không kiểm được"
+     },
+     {
+      "question": "Có so sánh kết quả thực nghiệm với phương pháp khác không?",
+      "spec": {
+       "concepts": [
+        "experiment",
+        "comparison"
+       ],
+       "custom": null,
+       "heading_keywords": [
+        "thực nghiệm",
+        "thử nghiệm",
+        "kiểm thử",
+        "experiment",
+        "experiments",
+        "experimental",
+        "testing",
+        "test results",
+        "so sánh",
+        "đánh giá so sánh",
+        "comparison",
+        "comparative"
+       ],
+       "body_keywords": [
+        "thực nghiệm",
+        "thử nghiệm",
+        "kiểm thử",
+        "bộ dữ liệu",
+        "dữ liệu",
+        "experiment",
+        "experimental",
+        "dataset",
+        "testing",
+        "tested",
+        "measured",
+        "evaluation",
+        "so sánh",
+        "so với",
+        "tốt hơn",
+        "kém hơn",
+        "compare",
+        "compared",
+        "comparison",
+        "versus",
+        "outperform",
+        "outperforms"
+       ],
+       "specific_keywords": [
+        "test case",
+        "test cases",
+        "accuracy",
+        "precision",
+        "recall",
+        "F1",
+        "F1-score",
+        "benchmark",
+        "độ chính xác",
+        "unit test",
+        "integration test",
+        "baseline",
+        "compared with existing",
+        "compared to existing",
+        "so với các nghiên cứu",
+        "so với các phương pháp"
+       ],
+       "require": {
+        "table": false,
+        "figure": false,
+        "citation": false
+       },
+       "source": "LLM chọn khái niệm (từ điển 9d1d848b1c8028df)"
+      },
+      "searched": {
+       "concepts": [
+        "experiment",
+        "comparison"
+       ],
+       "heading_keywords": [
+        "thực nghiệm",
+        "thử nghiệm",
+        "kiểm thử",
+        "experiment",
+        "experiments",
+        "experimental",
+        "testing",
+        "test results",
+        "so sánh",
+        "đánh giá so sánh",
+        "comparison",
+        "comparative"
+       ],
+       "body_keywords": [
+        "thực nghiệm",
+        "thử nghiệm",
+        "kiểm thử",
+        "bộ dữ liệu",
+        "dữ liệu",
+        "experiment",
+        "experimental",
+        "dataset",
+        "testing",
+        "tested",
+        "measured",
+        "evaluation",
+        "so sánh",
+        "so với",
+        "tốt hơn",
+        "kém hơn",
+        "compare",
+        "compared",
+        "comparison",
+        "versus",
+        "outperform",
+        "outperforms"
+       ],
+       "specific_keywords": [
+        "test case",
+        "test cases",
+        "accuracy",
+        "precision",
+        "recall",
+        "F1",
+        "F1-score",
+        "benchmark",
+        "độ chính xác",
+        "unit test",
+        "integration test",
+        "baseline",
+        "compared with existing",
+        "compared to existing",
+        "so với các nghiên cứu",
+        "so với các phương pháp"
+       ],
+       "require": []
+      },
+      "note": "chưa kiểm chứng — chỉ kiểm sự có mặt của bằng chứng theo cách tìm, không đánh giá nội dung/chất lượng",
+      "page": null,
+      "excerpt": null,
+      "signals": [],
+      "matched_keywords": [],
+      "concept": null,
+      "reason": "không xác định được chương nội dung của báo cáo (không thấy tiêu đề chương)",
+      "result": "không kiểm được"
+     },
+     {
+      "question": "Các phương pháp so sánh được nêu rõ là phương pháp nào và có cơ sở nào không?",
+      "spec": {
+       "concepts": [
+        "comparison",
+        "theory"
+       ],
+       "custom": null,
+       "heading_keywords": [
+        "so sánh",
+        "đánh giá so sánh",
+        "comparison",
+        "comparative",
+        "cơ sở lý thuyết",
+        "lý thuyết",
+        "kiến thức nền",
+        "theoretical background",
+        "theory",
+        "background",
+        "fundamentals",
+        "preliminaries"
+       ],
+       "body_keywords": [
+        "so sánh",
+        "so với",
+        "tốt hơn",
+        "kém hơn",
+        "compare",
+        "compared",
+        "comparison",
+        "versus",
+        "outperform",
+        "outperforms",
+        "lý thuyết",
+        "khái niệm",
+        "định nghĩa",
+        "nguyên lý",
+        "kiến thức",
+        "theory",
+        "theoretical",
+        "concept",
+        "definition",
+        "principle",
+        "fundamental"
+       ],
+       "specific_keywords": [
+        "baseline",
+        "compared with existing",
+        "compared to existing",
+        "so với các nghiên cứu",
+        "so với các phương pháp",
+        "cơ sở lý thuyết",
+        "theoretical background"
+       ],
+       "require": {
+        "table": false,
+        "figure": false,
+        "citation": false
+       },
+       "source": "LLM chọn khái niệm (từ điển 9d1d848b1c8028df)"
+      },
+      "searched": {
+       "concepts": [
+        "comparison",
+        "theory"
+       ],
+       "heading_keywords": [
+        "so sánh",
+        "đánh giá so sánh",
+        "comparison",
+        "comparative",
+        "cơ sở lý thuyết",
+        "lý thuyết",
+        "kiến thức nền",
+        "theoretical background",
+        "theory",
+        "background",
+        "fundamentals",
+        "preliminaries"
+       ],
+       "body_keywords": [
+        "so sánh",
+        "so với",
+        "tốt hơn",
+        "kém hơn",
+        "compare",
+        "compared",
+        "comparison",
+        "versus",
+        "outperform",
+        "outperforms",
+        "lý thuyết",
+        "khái niệm",
+        "định nghĩa",
+        "nguyên lý",
+        "kiến thức",
+        "theory",
+        "theoretical",
+        "concept",
+        "definition",
+        "principle",
+        "fundamental"
+       ],
+       "specific_keywords": [
+        "baseline",
+        "compared with existing",
+        "compared to existing",
+        "so với các nghiên cứu",
+        "so với các phương pháp",
+        "cơ sở lý thuyết",
+        "theoretical background"
+       ],
+       "require": []
+      },
+      "note": "chưa kiểm chứng — chỉ kiểm sự có mặt của bằng chứng theo cách tìm, không đánh giá nội dung/chất lượng",
+      "page": null,
+      "excerpt": null,
+      "signals": [],
+      "matched_keywords": [],
+      "concept": null,
+      "reason": "không xác định được chương nội dung của báo cáo (không thấy tiêu đề chương)",
+      "result": "không kiểm được"
+     },
+     {
+      "question": "Có dẫn chứng hoặc dữ liệu hỗ trợ việc so sánh giữa các phương pháp không?",
+      "spec": {
+       "concepts": [
+        "comparison"
+       ],
+       "custom": null,
+       "heading_keywords": [
+        "so sánh",
+        "đánh giá so sánh",
+        "comparison",
+        "comparative"
+       ],
+       "body_keywords": [
+        "so sánh",
+        "so với",
+        "tốt hơn",
+        "kém hơn",
+        "compare",
+        "compared",
+        "comparison",
+        "versus",
+        "outperform",
+        "outperforms"
+       ],
+       "specific_keywords": [
+        "baseline",
+        "compared with existing",
+        "compared to existing",
+        "so với các nghiên cứu",
+        "so với các phương pháp"
+       ],
+       "require": {
+        "table": false,
+        "figure": false,
+        "citation": true
+       },
+       "source": "LLM chọn khái niệm (từ điển 9d1d848b1c8028df)"
+      },
+      "searched": {
+       "concepts": [
+        "comparison"
+       ],
+       "heading_keywords": [
+        "so sánh",
+        "đánh giá so sánh",
+        "comparison",
+        "comparative"
+       ],
+       "body_keywords": [
+        "so sánh",
+        "so với",
+        "tốt hơn",
+        "kém hơn",
+        "compare",
+        "compared",
+        "comparison",
+        "versus",
+        "outperform",
+        "outperforms"
+       ],
+       "specific_keywords": [
+        "baseline",
+        "compared with existing",
+        "compared to existing",
+        "so với các nghiên cứu",
+        "so với các phương pháp"
+       ],
+       "require": [
+        "citation"
+       ]
+      },
+      "note": "chưa kiểm chứng — chỉ kiểm sự có mặt của bằng chứng theo cách tìm, không đánh giá nội dung/chất lượng",
+      "page": null,
+      "excerpt": null,
+      "signals": [],
+      "matched_keywords": [],
+      "concept": null,
+      "reason": "không xác định được chương nội dung của báo cáo (không thấy tiêu đề chương)",
+      "result": "không kiểm được"
+     }
+    ],
+    "counts": {
+     "có bằng chứng": 0,
+     "không tìm thấy": 0,
+     "không kiểm được": 5
+    }
+   }
+  },
+  {
+   "row_id": "SRC-Rubric!A5:G5",
+   "criterion": {
+    "row_id": "SRC-Rubric!A5:G5",
+    "source": "Rubric!A5:G5",
+    "quote": "Trả lời câu hỏi của hội đồng: Sinh viên trả lời vấn đáp trước hội đồng",
+    "short_sentence": "Có trả lời câu hỏi của hội đồng",
+    "kind": "không kiểm được",
+    "groups": [],
+    "reason": "cần vấn đáp",
+    "reason_detail": null,
+    "questions": [],
+    "dropped_questions": [],
+    "question_search": [],
+    "decisions": {
+     "kind": {
+      "label": "chắc",
+      "source": "LLM",
+      "signals": [],
+      "note": "không quy tắc nào khớp; LLM: không kiểm được; lần 2: không kiểm được "
+     },
+     "reason": {
+      "label": "chắc",
+      "source": "LLM",
+      "signals": [],
+      "note": "LLM: không kiểm được; lần 2: không kiểm được "
+     }
+    },
+    "rule_keywords": [],
+    "llm": {
+     "classification": "khong_kiem_duoc",
+     "function": null,
+     "linked_ids": [],
+     "reason": "cần vấn đáp",
+     "error": null,
+     "out_of_catalog": false,
+     "second_call": {
+      "kind": "không kiểm được",
+      "groups": [],
+      "reason": "cần vấn đáp",
+      "n_questions": 0,
+      "error": null,
+      "out_of_catalog": false
+     }
+    },
+    "unsure": false
+   },
+   "evaluation": {
+    "type": "unsupported",
+    "reason": "cần vấn đáp",
+    "reason_detail": null,
+    "council": true,
+    "out_of_scope": false
+   }
+  }
+ ]
+}

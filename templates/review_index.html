@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"><title>Rà soát khóa luận (tuân thủ + nội dung)</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="masthead"><div class="eyebrow">Khoa CNTT</div><h1>Rà soát khóa luận</h1>
+<p>Một trang, hai nguồn vấn đề tách bạch: <strong>tuân thủ</strong> (tất định, chắc chắn, có ngay sau vài giây) và <strong>nội dung</strong> (ước lượng, cần bạn xác nhận, chạy nền). Không có điểm tổng.</p></div>
+<div class="container wide">
+  <div class="tab-nav"><a href="{{ url_for('index') }}">Citation Verification</a><a href="{{ url_for('report_index') }}">Report Grading</a><a href="{{ url_for('compliance_index') }}">Kiểm tra tuân thủ</a><a href="{{ url_for('review_index') }}" class="active">Rà soát gộp</a></div>
+  {% with messages = get_flashed_messages() %}{% for m in messages %}<p class="claim-note" style="color:#b91c1c">{{ m }}</p>{% endfor %}{% endwith %}
+  <form method="post" action="{{ url_for('review_scan') }}" enctype="multipart/form-data" class="side-card">
+    <p>Chọn tệp <strong>PDF</strong> xuất từ Word (cần có lớp chữ). Kết quả lưu lại và mở lại được bằng đường dẫn của trang kết quả.</p>
+    <input type="file" name="file" accept=".pdf" required><button class="btn-primary" type="submit">Rà soát</button>
+  </form>
+</div></body></html>

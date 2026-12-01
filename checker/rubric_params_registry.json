@@ -1,0 +1,57 @@
+{
+  "_readme": "Registry HÀM PHÉP KIỂM hợp lệ + THAM SỐ được phép rubric ghi đè, đi kèm CODE, không đổi theo rubric. checker/rubric_loader.py đối chiếu MỌI 'check.function' trong 1 file rubric với danh sách khóa ở đây (hàm không có ở đây = TỪ CHỐI nạp, dù hàm đó có thật trong compliance_checks_v1.py hay không — cố ý chặt). MỌI 'check.params' phải khớp value ở đây; hàm chưa được tham số hóa (dict rỗng {}) thì params PHẢI rỗng. Khóa '_capabilities' là registry RIÊNG cho NĂNG LỰC CAP-* (không phải tiêu chí — tham số của nó khai ở rubric cấp TOP-LEVEL field 'capabilities', không phải trong 'criteria', xem eval/rubric_schema_2026-10-02.md). Lượt 32 (việc 2/3): 9/32 hàm Group A. Lượt 33 (việc 1): thêm Group B (check_cover, check_subcover, check_functional_parts, check_required_sections) + phần còn lại Group A (check_page_size, check_page_number, check_reference_formats) + 1 năng lực (CAP-CONTENT-START) — xem eval/changes/2026-10-03_group-b-schema.md.",
+  "check_font": {"font_size_pt": {"type": "number", "min": 1}, "font_name": {"type": "string"}},
+  "check_margins": {"margin_spec_cm": {"type": "dict", "keys": ["left", "right", "top", "bottom"], "value_type": "number"}},
+  "check_page_number": {
+    "pagenum_band": {"type": "number", "min": 0, "max": 0.5},
+    "pagenum_min_coverage": {"type": "number", "min": 0, "max": 1},
+    "pagenum_center_tol": {"type": "number", "min": 0, "max": 0.5},
+    "pagenum_min_centered": {"type": "number", "min": 0, "max": 1}
+  },
+  "check_intext_citation_and_xref": {},
+  "check_reflist_style": {},
+  "check_subsection_mincount": {},
+  "check_abbreviations": {"acronym_threshold": {"type": "number", "min": 1}, "min_uses": {"type": "number", "min": 1}},
+  "check_tabfig_mention": {},
+  "check_required_sections": {"section_patterns": {"type": "dict",
+    "keys": ["THANKS", "DECLARATION", "ABSTRACT_VI", "ABSTRACT_EN", "TOC", "FIGLIST", "TABLIST"], "value_type": "string"}},
+  "check_functional_parts": {
+    "functional_parts": {"type": "dict",
+      "keys": ["mở đầu", "tổng quan", "cơ sở lý thuyết", "phương pháp", "kết quả & bàn luận", "kết luận"], "value_type": "list[string]"},
+    "part_evidence": {"type": "dict",
+      "keys": ["mở đầu", "tổng quan", "cơ sở lý thuyết", "phương pháp", "kết quả & bàn luận", "kết luận"], "value_type": "list[string]"}
+  },
+  "check_tabfig_numbering": {},
+  "check_caption_position": {},
+  "check_content_pages": {"min_pages": {"type": "number", "min": 1}},
+  "check_line_spacing": {"line_spacing_multiple": {"type": "number", "min": 1}},
+  "check_first_line_indent": {"first_line_indent_pt": {"type": "number", "min": 0}},
+  "check_subsection_depth": {"max_depth": {"type": "number", "min": 1}},
+  "check_tabfig_source": {},
+  "check_appendix": {},
+  "check_reference_language_blocks": {},
+  "check_reference_sorted": {},
+  "check_reference_formats": {"ref_format_required_fields": {"type": "dict",
+    "keys": ["book", "journal", "chapter", "conference", "thesis", "org", "internet"], "value_type": "list[dict]",
+    "item_keys": ["field", "label"]}},
+  "check_abstract_length": {"max_pages_per_language": {"type": "number", "min": 1}},
+  "check_page_size": {"page_size_pt": {"type": "dict", "keys": ["width", "height"], "value_type": "number"}},
+  "check_table_orientation": {},
+  "check_author_count": {},
+  "check_intext_format": {},
+  "check_long_quote": {"min_words": {"type": "number", "min": 1}, "indent_cm": {"type": "number", "min": 0}},
+  "check_reflist_structure": {"legal_section_heading": {"type": "string"}},
+  "check_legal_format": {"law_format_pattern": {"type": "string"}, "sublaw_format_pattern": {"type": "string"}},
+  "check_cover": {
+    "cover_lines_en": {"type": "list[dict]", "item_keys": ["pattern", "note"]},
+    "cover_lines_vi": {"type": "list[dict]", "item_keys": ["pattern", "note"]},
+    "cover_lenient": {"type": "list[dict]", "item_keys": ["pattern", "lenient_pattern"]}
+  },
+  "check_subcover": {
+    "subcover_extra_en": {"type": "dict", "keys": ["pattern", "note"], "value_type": "string"},
+    "subcover_extra_vi": {"type": "dict", "keys": ["pattern", "note"], "value_type": "string"}
+  },
+  "_capabilities": {
+    "CAP-CONTENT-START": {"chapter_word_pattern": {"type": "string"}}
+  }
+}

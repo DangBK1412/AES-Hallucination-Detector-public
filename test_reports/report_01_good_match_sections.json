@@ -1,0 +1,82 @@
+[
+  {
+    "level": 1,
+    "title": "STUDENT PORTAL WITH REAL-TIME NOTIFICATIONS",
+    "section_type": "boilerplate",
+    "page_start": 1,
+    "text": "",
+    "full_text": "Nguyen Van An – 521H0001\n\nThis project builds a student portal that must remain responsive under a large\nnumber of simultaneously connected users during exam result announcements.\n\nThe system is a web portal used by an entire university at once, so\nconcurrency and data consistency are first-class design concerns from day one.\n\nWe reviewed message queues, relational and document databases, and\ncontainerization platforms before choosing our stack (Nguyen, 2021; Tran, 2022).\n\nThe system uses Apache Kafka to handle concurrent users during peak traffic,\nsuch as when exam results are published to the entire student body at once.\nKafka absorbs the burst of notification events and lets consumers process\nthem at a sustainable rate instead of overwhelming the database directly.\n\nThe application uses MongoDB as the primary database in the MERN stack\narchitecture, storing student profiles, notification history, and portal\ncontent as flexible documents that map naturally onto the frontend's data\nshape (Le, 2020).\n\nThe essay also mentions using Docker to containerize each microservice, so\nthat the notification service, the authentication service, and the portal\nAPI can be deployed, scaled, and restarted independently of one another\n(Pham & Vo, 2023).\n\nThe Kafka consumers, MongoDB replica set, and Dockerized services were all\ndeployed to a small Kubernetes cluster for the demo environment (Hoang, 2019).\n\nLoad testing simulated 5,000 concurrent connections against the notification\nendpoint to validate that the Kafka-backed design meets the target latency.\n\nThe chosen architecture satisfies the concurrency requirement while keeping\neach service independently deployable.\n\nNguyen, T. (2021). Message queues for web-scale systems. Journal of Software Engineering, 12(3), 45-58.\n\nTran, H. (2022). A comparison of relational and document databases. ACM Computing Surveys, 54(2), 1-30.\n\nLe, K. (2020). MongoDB in production: lessons learned. IEEE Software, 37(4), 22-29.\n\nPham, D., & Vo, T. (2023). Microservice deployment with Docker and Kubernetes. Proceedings of ICSE, 200-210.\n\nHoang, M. (2019). Scaling notification systems with Apache Kafka. Journal of Distributed Systems, 8(1), 5-19."
+  },
+  {
+    "level": 2,
+    "title": "SOFTWARE ENGINEERING PROJECT",
+    "section_type": "boilerplate",
+    "page_start": 1,
+    "text": "Nguyen Van An – 521H0001",
+    "full_text": "Nguyen Van An – 521H0001\n\nThis project builds a student portal that must remain responsive under a large\nnumber of simultaneously connected users during exam result announcements.\n\nThe system is a web portal used by an entire university at once, so\nconcurrency and data consistency are first-class design concerns from day one.\n\nWe reviewed message queues, relational and document databases, and\ncontainerization platforms before choosing our stack (Nguyen, 2021; Tran, 2022).\n\nThe system uses Apache Kafka to handle concurrent users during peak traffic,\nsuch as when exam results are published to the entire student body at once.\nKafka absorbs the burst of notification events and lets consumers process\nthem at a sustainable rate instead of overwhelming the database directly.\n\nThe application uses MongoDB as the primary database in the MERN stack\narchitecture, storing student profiles, notification history, and portal\ncontent as flexible documents that map naturally onto the frontend's data\nshape (Le, 2020).\n\nThe essay also mentions using Docker to containerize each microservice, so\nthat the notification service, the authentication service, and the portal\nAPI can be deployed, scaled, and restarted independently of one another\n(Pham & Vo, 2023).\n\nThe Kafka consumers, MongoDB replica set, and Dockerized services were all\ndeployed to a small Kubernetes cluster for the demo environment (Hoang, 2019).\n\nLoad testing simulated 5,000 concurrent connections against the notification\nendpoint to validate that the Kafka-backed design meets the target latency.\n\nThe chosen architecture satisfies the concurrency requirement while keeping\neach service independently deployable.\n\nNguyen, T. (2021). Message queues for web-scale systems. Journal of Software Engineering, 12(3), 45-58.\n\nTran, H. (2022). A comparison of relational and document databases. ACM Computing Surveys, 54(2), 1-30.\n\nLe, K. (2020). MongoDB in production: lessons learned. IEEE Software, 37(4), 22-29.\n\nPham, D., & Vo, T. (2023). Microservice deployment with Docker and Kubernetes. Proceedings of ICSE, 200-210.\n\nHoang, M. (2019). Scaling notification systems with Apache Kafka. Journal of Distributed Systems, 8(1), 5-19."
+  },
+  {
+    "level": 3,
+    "title": "ABSTRACT",
+    "section_type": "abstract",
+    "page_start": 2,
+    "text": "This project builds a student portal that must remain responsive under a large\nnumber of simultaneously connected users during exam result announcements.",
+    "full_text": "This project builds a student portal that must remain responsive under a large\nnumber of simultaneously connected users during exam result announcements."
+  },
+  {
+    "level": 3,
+    "title": "CHAPTER 1. INTRODUCTION",
+    "section_type": "content",
+    "page_start": 3,
+    "text": "The system is a web portal used by an entire university at once, so\nconcurrency and data consistency are first-class design concerns from day one.",
+    "full_text": "The system is a web portal used by an entire university at once, so\nconcurrency and data consistency are first-class design concerns from day one."
+  },
+  {
+    "level": 3,
+    "title": "CHAPTER 2. THEORETICAL BACKGROUND",
+    "section_type": "content",
+    "page_start": 3,
+    "text": "We reviewed message queues, relational and document databases, and\ncontainerization platforms before choosing our stack (Nguyen, 2021; Tran, 2022).",
+    "full_text": "We reviewed message queues, relational and document databases, and\ncontainerization platforms before choosing our stack (Nguyen, 2021; Tran, 2022)."
+  },
+  {
+    "level": 3,
+    "title": "CHAPTER 3. SYSTEM DESIGN — HANDLING MANY CONCURRENT USERS",
+    "section_type": "content",
+    "page_start": 4,
+    "text": "The system uses Apache Kafka to handle concurrent users during peak traffic,\nsuch as when exam results are published to the entire student body at once.\nKafka absorbs the burst of notification events and lets consumers process\nthem at a sustainable rate instead of overwhelming the database directly.\n\nThe application uses MongoDB as the primary database in the MERN stack\narchitecture, storing student profiles, notification history, and portal\ncontent as flexible documents that map naturally onto the frontend's data\nshape (Le, 2020).\n\nThe essay also mentions using Docker to containerize each microservice, so\nthat the notification service, the authentication service, and the portal\nAPI can be deployed, scaled, and restarted independently of one another\n(Pham & Vo, 2023).",
+    "full_text": "The system uses Apache Kafka to handle concurrent users during peak traffic,\nsuch as when exam results are published to the entire student body at once.\nKafka absorbs the burst of notification events and lets consumers process\nthem at a sustainable rate instead of overwhelming the database directly.\n\nThe application uses MongoDB as the primary database in the MERN stack\narchitecture, storing student profiles, notification history, and portal\ncontent as flexible documents that map naturally onto the frontend's data\nshape (Le, 2020).\n\nThe essay also mentions using Docker to containerize each microservice, so\nthat the notification service, the authentication service, and the portal\nAPI can be deployed, scaled, and restarted independently of one another\n(Pham & Vo, 2023)."
+  },
+  {
+    "level": 3,
+    "title": "CHAPTER 4. IMPLEMENTATION",
+    "section_type": "content",
+    "page_start": 5,
+    "text": "The Kafka consumers, MongoDB replica set, and Dockerized services were all\ndeployed to a small Kubernetes cluster for the demo environment (Hoang, 2019).",
+    "full_text": "The Kafka consumers, MongoDB replica set, and Dockerized services were all\ndeployed to a small Kubernetes cluster for the demo environment (Hoang, 2019)."
+  },
+  {
+    "level": 3,
+    "title": "CHAPTER 5. TESTING",
+    "section_type": "content",
+    "page_start": 5,
+    "text": "Load testing simulated 5,000 concurrent connections against the notification\nendpoint to validate that the Kafka-backed design meets the target latency.",
+    "full_text": "Load testing simulated 5,000 concurrent connections against the notification\nendpoint to validate that the Kafka-backed design meets the target latency."
+  },
+  {
+    "level": 3,
+    "title": "CHAPTER 6. CONCLUSION",
+    "section_type": "content",
+    "page_start": 5,
+    "text": "The chosen architecture satisfies the concurrency requirement while keeping\neach service independently deployable.",
+    "full_text": "The chosen architecture satisfies the concurrency requirement while keeping\neach service independently deployable."
+  },
+  {
+    "level": 3,
+    "title": "REFERENCES",
+    "section_type": "references",
+    "page_start": 6,
+    "text": "Nguyen, T. (2021). Message queues for web-scale systems. Journal of Software Engineering, 12(3), 45-58.\n\nTran, H. (2022). A comparison of relational and document databases. ACM Computing Surveys, 54(2), 1-30.\n\nLe, K. (2020). MongoDB in production: lessons learned. IEEE Software, 37(4), 22-29.\n\nPham, D., & Vo, T. (2023). Microservice deployment with Docker and Kubernetes. Proceedings of ICSE, 200-210.\n\nHoang, M. (2019). Scaling notification systems with Apache Kafka. Journal of Distributed Systems, 8(1), 5-19.",
+    "full_text": "Nguyen, T. (2021). Message queues for web-scale systems. Journal of Software Engineering, 12(3), 45-58.\n\nTran, H. (2022). A comparison of relational and document databases. ACM Computing Surveys, 54(2), 1-30.\n\nLe, K. (2020). MongoDB in production: lessons learned. IEEE Software, 37(4), 22-29.\n\nPham, D., & Vo, T. (2023). Microservice deployment with Docker and Kubernetes. Proceedings of ICSE, 200-210.\n\nHoang, M. (2019). Scaling notification systems with Apache Kafka. Journal of Distributed Systems, 8(1), 5-19."
+  }
+]

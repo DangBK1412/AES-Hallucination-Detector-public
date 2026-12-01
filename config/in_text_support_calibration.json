@@ -1,0 +1,25 @@
+{
+ "_readme": "Written by citation_eval_scripts/3F/support_calibration_summary.py from the dev2 calibration pairs (support_calibration.py). Read by checker/in_text_support for the reference line under the closeness bar. Not part of config_hash.",
+ "data": "20 dev2 arXiv papers, lookups replayed (no network); true pair = citing sentence + abstract of the Verified source it cites; swapped pair = the same sentence + the abstract of another Verified source of the same list",
+ "seed": 20261128,
+ "papers": 20,
+ "n_true": 627,
+ "n_swapped": 623,
+ "true_median": 51,
+ "swapped_median": 34,
+ "swapped_p95": 66,
+ "auc": 0.756,
+ "auc_leave_one_paper_out": [
+  0.723,
+  0.778
+ ],
+ "auc_without_largest_paper": {
+  "paper": "2411.19212",
+  "true_pairs": 192,
+  "auc": 0.723
+ },
+ "auc_bootstrap_95": [
+  0.684,
+  0.808
+ ]
+}

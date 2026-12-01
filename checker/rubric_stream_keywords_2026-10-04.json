@@ -1,0 +1,37 @@
+{
+  "_readme": "Từ khóa có trọng số cho Tầng 1 (tất định) nhận dạng luồng từ rubric (lượt 33 '2A-2', việc 2). KHÔNG phải quy định — do dự án đặt dựa trên ví dụ người dùng đưa ra trong yêu cầu + từ vựng phổ biến của mỗi loại tài liệu. Chỉnh file này KHÔNG cần sửa code (checker/rubric_stream_detect.py đọc động).",
+  "ambiguous_margin": 2,
+  "streams": {
+    "khóa luận/đồ án tốt nghiệp (QĐ 2020)": [
+      {"text": "khóa luận", "weight": 3},
+      {"text": "đồ án tốt nghiệp", "weight": 3},
+      {"text": "khóa luận tốt nghiệp", "weight": 3},
+      {"text": "tôn đức thắng", "weight": 2},
+      {"text": "undergraduate thesis", "weight": 3},
+      {"text": "người hướng dẫn", "weight": 1},
+      {"text": "hội đồng bảo vệ", "weight": 2},
+      {"text": "lời cam đoan", "weight": 1}
+    ],
+    "báo cáo/đồ án môn học": [
+      {"text": "môn học", "weight": 2},
+      {"text": "báo cáo cuối kỳ", "weight": 3},
+      {"text": "báo cáo giữa kỳ", "weight": 3},
+      {"text": "project report", "weight": 3},
+      {"text": "final report", "weight": 2},
+      {"text": "midterm report", "weight": 2},
+      {"text": "course project", "weight": 3},
+      {"text": "đồ án môn học", "weight": 3}
+    ],
+    "paper CNTT": [
+      {"text": "paper", "weight": 1},
+      {"text": "manuscript", "weight": 3},
+      {"text": "reviewer", "weight": 3},
+      {"text": "novelty", "weight": 3},
+      {"text": "page limit", "weight": 3},
+      {"text": "camera-ready", "weight": 3},
+      {"text": "submission deadline", "weight": 2},
+      {"text": "conference", "weight": 1},
+      {"text": "peer review", "weight": 2}
+    ]
+  }
+}

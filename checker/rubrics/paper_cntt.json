@@ -1,0 +1,908 @@
+{
+  "name": "Khung tiêu chí paper CNTT (chỉ phần dùng chung với QĐ 2020 — chưa có văn bản quy định riêng)",
+  "version": "2026-10-03b",
+  "source": "docs/Huong_dan_trinh_bay_khoa_luan_TN.docx",
+  "source_hash": "sha256:a4967e47864e7f41",
+  "stream": "paper CNTT",
+  "criteria": [
+    {
+      "id": "STRUCT-01",
+      "sub": null,
+      "quote": "Số chương của mỗi Khóa luận tốt nghiệp, Đồ án tốt nghiệp (viết tắt là Khóa luận/Đồ án) tùy thuộc vào đặc tính, quy định của từng ngành/chuyên ngành và đề tài cụ thể; nhưng thông thường bao gồm những phần và chương sau đây: Mở đầu...; Tổng quan...; Những nghiên cứu thực nghiệm hoặc lý thuyết...; Trình bày, đánh giá, bàn luận các kết quả...; Kết luận...; Kiến nghị những nghiên cứu tiếp theo (nếu có); Danh mục các công trình công bố của tác giả (nếu có); Danh mục tài liệu tham khảo; Phụ lục (nếu có).",
+      "location": "VỀ BỐ CỤC NỘI DUNG KHÓA LUẬN, ĐỒ ÁN TỐT NGHIỆP (mục mở đầu văn bản, trước mục 2.1)",
+      "severity": "khuyến nghị / lệch nhẹ",
+      "depends_on": [
+        "CAP-CONTENT-START"
+      ],
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "FMT-FONT-01",
+      "sub": null,
+      "quote": "Sử dụng kiểu chữ Times New Roman (Unicode) cỡ 13 của hệ soạn thảo Winword; mật độ chữ bình thường; không được nén hoặc kéo dãn khoảng cách giữa các chữ;",
+      "location": "2.1 Soạn thảo văn bản",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-BODY-CLASSIFY",
+        "CAP-CONTENT-START"
+      ],
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "FMT-LINESPACING-01",
+      "sub": null,
+      "quote": "dãn dòng đặt ở chế độ 1.5 lines;",
+      "location": "2.1 Soạn thảo văn bản",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-BODY-CLASSIFY",
+        "CAP-CONTENT-START"
+      ],
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "FMT-MARGIN-01",
+      "sub": null,
+      "quote": "lề trên 3.5 cm; lề dưới 3cm; lề trái 3.5 cm; lề phải 2cm.",
+      "location": "2.1 Soạn thảo văn bản",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-BODY-CLASSIFY",
+        "CAP-CONTENT-START"
+      ],
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "FMT-PAGENUM-01",
+      "sub": null,
+      "quote": "Số trang được đánh ở giữa, phía trên đầu mỗi trang giấy.",
+      "location": "2.1 Soạn thảo văn bản",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-CONTENT-START"
+      ],
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "FMT-INDENT-01",
+      "sub": null,
+      "quote": "Dòng đầu tiên mỗi đoạn văn cách lề trái 1 tab.",
+      "location": "2.1 Soạn thảo văn bản",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-BODY-CLASSIFY",
+        "CAP-CONTENT-START"
+      ],
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "FMT-TABLE-ORIENT-01",
+      "sub": null,
+      "quote": "Nếu có bảng, biểu, hình vẽ trình bày theo chiều ngang khổ giấy thì đầu bảng là lề trái của trang, nhưng nên hạn chế trình bày theo cách này.",
+      "location": "2.1 Soạn thảo văn bản",
+      "severity": "khuyến nghị / lệch nhẹ",
+      "depends_on": [
+        "CAP-CONTENT-START"
+      ],
+      "kind": "tất định",
+      "check": {
+        "function": "check_table_orientation",
+        "params": {}
+      }
+    },
+    {
+      "id": "FMT-PAGESIZE-01",
+      "sub": null,
+      "quote": "Ngoại trừ các Đồ án tốt nghiệp có tính đặc thù được quy định ở mục 5, các Khóa luận/Đồ án được in trên một mặt giấy trắng, theo chiều đứng (portrait), khổ A4 (210 x 297mm).",
+      "location": "2.1 Soạn thảo văn bản",
+      "severity": "bắt buộc",
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "FMT-PAGECOUNT-01",
+      "sub": null,
+      "quote": "Nội dung trình bày đối với Khóa luận/Đồ án tối thiểu là 30 trang và không quá 80 trang (không bao gồm các trang bìa, bảng biểu, từ viết tắt, mục lục, tài liệu tham khảo, phụ lục).",
+      "location": "2.1 Soạn thảo văn bản",
+      "severity": "bắt buộc",
+      "kind": "không kiểm được",
+      "note": "Đếm tổng số trang PDF thì dễ; loại trừ ĐÚNG các phần không tính (bìa/bảng biểu/từ viết tắt/mục lục/TLTK/phụ lục) đòi hỏi xác định ranh giới các phần đó chính xác -- có sẵn 1 phần cơ chế trong check_format_tool (content_start_index) nhưng chưa xác định điểm KẾT THÚC nội dung chính (trước TLTK/Phụ lục"
+    },
+    {
+      "id": "STRUCT-CONTENT-PAGECOUNT-02",
+      "sub": null,
+      "quote": "Nội dung Khóa luận/Đồ án: nội dung tối thiểu 40 trang đối với Khóa luận/Đồ án, trừ quy định riêng của từng ngành đào tạo (không bao gồm phụ lục).",
+      "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN (danh sách 13 phần cấu trúc quyển)",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-CONTENT-START"
+      ],
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "SUBSEC-DEPTH-01",
+      "sub": null,
+      "quote": "Tiểu mục chỉ nên trình bày tối đa 3 cấp độ. Các tiểu mục được trình bày bằng số và nhóm chữ số, với số thứ nhất chỉ số chương (Thí dụ: 4.1.2.1 chỉ tiểu mục 1, nhóm tiểu mục 2, mục 1, Chương 4).",
+      "location": "2.2 Tiểu mục",
+      "severity": "khuyến nghị / lệch nhẹ",
+      "depends_on": [
+        "CAP-CONTENT-START"
+      ],
+      "kind": "tất định",
+      "check": {
+        "function": "check_subsection_depth",
+        "params": {
+          "max_depth": 3
+        }
+      }
+    },
+    {
+      "id": "SUBSEC-MINCOUNT-01",
+      "sub": null,
+      "quote": "Tại mỗi nhóm tiểu mục phải có ít nhất 02 tiểu mục, nghĩa là không thể có tiểu mục 2.1.1 mà không có tiểu mục 2.1.2 tiếp theo.",
+      "location": "2.2 Tiểu mục",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-CONTENT-START"
+      ],
+      "kind": "tất định",
+      "check": {
+        "function": "check_subsection_mincount",
+        "params": {}
+      }
+    },
+    {
+      "id": "TABFIG-NUMBERING-01",
+      "sub": null,
+      "quote": "Việc đánh số các bảng biểu, hình vẽ, phương trình phải gắn với số chương và được đánh số theo thứ tự xuất hiện của Bảng biểu, hình vẽ, phương trình trong nội dung. Ví dụ: Hình 3.1, Hình 3.2, Hình 3.3 tương ứng là hình thứ 1, 2, 3 trong Chương 3; Phương trình (2.1), Phương trình (2.2)...",
+      "location": "2.3 Bảng biểu, hình vẽ, phương trình",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-CAPTION-DETECT",
+        "CAP-CONTENT-START"
+      ],
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "TABFIG-CITATION-01",
+      "sub": null,
+      "quote": "Mọi bảng biểu, hình vẽ lấy từ các nguồn khác phải được trích dẫn đầy đủ (theo hướng dẫn mục 2.5). Nguồn được trích dẫn phải được liệt kê chính xác trong Danh mục tài liệu tham khảo.",
+      "location": "2.3 Bảng biểu, hình vẽ, phương trình",
+      "severity": "nặng",
+      "depends_on": [
+        "CAP-CAPTION-DETECT",
+        "CAP-CONTENT-START"
+      ],
+      "kind": "tất định",
+      "check": {
+        "function": "check_tabfig_source",
+        "params": {}
+      }
+    },
+    {
+      "id": "TABFIG-CAPTION-POS-01",
+      "sub": null,
+      "quote": "Đầu đề của bảng, biểu ghi phía trên bảng, biểu; đầu đề của hình vẽ ghi phía dưới hình.",
+      "location": "2.3 Bảng biểu, hình vẽ, phương trình",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-CAPTION-DETECT",
+        "CAP-CONTENT-START"
+      ],
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "TABFIG-MENTION-01",
+      "sub": null,
+      "quote": "Khi đề cập đến các bảng biểu và hình vẽ phải nêu rõ số của hình và bảng biểu đó, ví dụ \"… được nêu trong Bảng 4.1\" hoặc \"xem Hình 3.4\".",
+      "location": "2.3 Bảng biểu, hình vẽ, phương trình (xuất hiện lặp lại 2 lần trong mục này, dòng 41 và dòng 47 của văn bản trích)",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-CAPTION-DETECT",
+        "CAP-CONTENT-START"
+      ],
+      "kind": "tất định",
+      "check": {
+        "function": "check_tabfig_mention",
+        "params": {}
+      }
+    },
+    {
+      "id": "ABBR-USAGE-01",
+      "sub": null,
+      "quote": "Không lạm dụng việc viết tắt. Chỉ viết tắt những từ, cụm từ hoặc thuật ngữ được sử dụng nhiều lần trong Khóa luận/Đồ án. Không viết tắt những cụm từ dài, những mệnh đề hoặc những cụm từ ít xuất hiện.",
+      "location": "2.4 Viết tắt",
+      "severity": "khuyến nghị / lệch nhẹ",
+      "depends_on": [
+        "CAP-CONTENT-START"
+      ],
+      "kind": "tất định",
+      "check": {
+        "function": "check_abbreviations",
+        "params": {
+          "min_uses": 3
+        }
+      }
+    },
+    {
+      "id": "ABBR-FIRSTDEF-01",
+      "sub": null,
+      "quote": "Nếu cần viết tắt những từ, thuật ngữ, tên các cơ quan, tổ chức... thì được viết tắt sau lần viết thứ nhất có kèm theo chữ viết tắt trong ngoặc đơn.",
+      "location": "2.4 Viết tắt",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-CONTENT-START"
+      ],
+      "kind": "tất định",
+      "check": {
+        "function": "check_abbreviations",
+        "params": {}
+      }
+    },
+    {
+      "id": "ABBR-LIST-01",
+      "sub": null,
+      "quote": "Nếu có quá nhiều chữ viết tắt thì phải có bảng danh mục các chữ viết tắt (xếp theo thứ tự A, B, C) ở phần đầu Khóa luận/Đồ án.",
+      "location": "2.4 Viết tắt",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-CONTENT-START"
+      ],
+      "kind": "tất định",
+      "check": {
+        "function": "check_abbreviations",
+        "params": {
+          "acronym_threshold": 5
+        }
+      }
+    },
+    {
+      "id": "CITE-DUTY-01",
+      "sub": null,
+      "quote": "Ý kiến, khái niệm, phân tích, phát biểu, diễn đạt... có ý nghĩa, mang tính chất gợi ý không phải của riêng tác giả và các tham khảo khác được sử dụng trong Khóa luận/Đồ án (bao gồm cả các công bố trước đó của chính tác giả) phải được trích dẫn và chỉ rõ nguồn trong Danh mục tài liệu tham khảo của Khóa luận/Đồ án. Nếu sử dụng tài liệu của người khác và của đồng tác giả (bảng biểu, hình vẽ, công thức, đồ thị, phương trình, ý tưởng...) mà không trích dẫn tác giả và nguồn tài liệu thì Khóa luận/Đồ án không được duyệt để bảo vệ.",
+      "location": "2.5 Tài liệu tham khảo và cách trích dẫn",
+      "severity": "nặng",
+      "depends_on": [
+        "CAP-REFLIST-PARSE"
+      ],
+      "kind": "tất định",
+      "check": {
+        "function": "check_intext_citation_and_xref",
+        "params": {}
+      }
+    },
+    {
+      "id": "CITE-COMMONKNOWLEDGE-01",
+      "sub": null,
+      "quote": "Không trích dẫn những kiến thức phổ biến, mọi người đều biết tránh làm nặng nề phần tham khảo trích dẫn.",
+      "location": "2.5 Tài liệu tham khảo và cách trích dẫn",
+      "severity": "khuyến nghị / lệch nhẹ",
+      "kind": "không kiểm được",
+      "note": "Ranh giới 'kiến thức phổ biến' hoàn toàn định tính, không có tiêu chí đo được."
+    },
+    {
+      "id": "CITE-INDIRECT-01",
+      "sub": null,
+      "quote": "Nếu tác giả không có điều kiện tiếp cận được một tài liệu gốc mà phải trích dẫn thông qua một tài liệu khác của một tác giả khác, thì phải nêu rõ cách trích dẫn... và hạn chế tối đa hình thức này.",
+      "location": "2.5 Tài liệu tham khảo và cách trích dẫn",
+      "severity": "khuyến nghị / lệch nhẹ",
+      "kind": "không kiểm được",
+      "note": "Không có mẫu chuỗi đặc trưng để nhận diện trích dẫn gián tiếp một cách tất định (khác biệt với trích dẫn trực tiếp thường không rõ về mặt cú pháp bề mặt)."
+    },
+    {
+      "id": "CITE-LONGQUOTE-01",
+      "sub": null,
+      "quote": "Nếu cần trích dẫn dài hơn thì phải tách phần này thành một đoạn riêng khỏi phần nội dung đang trình bày, in nghiêng, với lề trái lùi vào thêm 2 cm. Khi mở đầu và kết thúc đoạn trích này không phải sử dụng dấu ngoặc kép.",
+      "location": "2.5 Tài liệu tham khảo và cách trích dẫn",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-CONTENT-START"
+      ],
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "CITE-INTEXT-FORMAT-01",
+      "sub": null,
+      "quote": "Việc trích dẫn các tài liệu ở Danh mục tài liệu tham khảo thường được đặt trong ngoặc đơn gồm tác giả và năm xuất bản, ví dụ: (Smith, 2010). Đối với phần trích dẫn từ nhiều tài liệu khác nhau, tài liệu được đặt trong cùng ngoặc đơn và cách nhau dấu chấm phẩy, theo thứ tự năm xuất bản, ví dụ: (Richards, 1997; Duddle, 2009; Simon, Smith & West, 2009)",
+      "location": "2.5 Tài liệu tham khảo và cách trích dẫn",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-CONTENT-START"
+      ],
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "CITE-AUTHOR-COUNT-01",
+      "sub": null,
+      "quote": "Với tài liệu tham khảo có 1 tác giả... Họ (Năm xuất bản). Với tài liệu tham khảo có 2 tác giả... Họ tác giả 1 và Họ tác giả 2 (Năm xuất bản). Với TLTK có 3 tác giả trở lên... Họ tác giả 1 và cộng sự (Năm xuất bản).",
+      "location": "2.5 Tài liệu tham khảo và cách trích dẫn (ví dụ minh họa)",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-CONTENT-START"
+      ],
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "REFLIST-STRUCTURE-01",
+      "sub": null,
+      "quote": "Danh mục tài liệu tham khảo được chia thành các mục sau: Văn bản quy phạm pháp luật (nếu có); Tài liệu tham khảo (trích dẫn theo kiểu APA (American Psychological Association)).",
+      "location": "2.6 Cách trình bày Danh mục tài liệu tham khảo",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-REFLIST-PARSE"
+      ],
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "REFLIST-APA-STYLE-01",
+      "sub": null,
+      "quote": "Tài liệu tham khảo được trích dẫn theo kiểu APA (American Psychological Association) sử dụng từ phiên bản thứ 6 trở đi.",
+      "location": "2.6.2 Trình bày Tài liệu tham khảo",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-REFLIST-PARSE"
+      ],
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "REFLIST-SORT-01",
+      "sub": null,
+      "quote": "Tài liệu tham khảo xếp riêng theo từng ngôn ngữ (Việt, Anh, Pháp, Đức, Nga, Trung, Nhật…); hoặc chia thành hai phần: Tiếng Việt, Tiếng nước ngoài... Tài liệu tham khảo xếp theo thứ tự ABC họ tên tác giả.",
+      "location": "2.6.2 Trình bày Tài liệu tham khảo",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-REFLIST-PARSE"
+      ],
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "REFLIST-FORMAT-BOOK-01",
+      "sub": null,
+      "quote": "Tài liệu tham khảo là sách phải ghi đầy đủ các thông tin sau: Tác giả A, Tác giả B. (Năm xuất bản). Tên sách. Nơi xuất bản: Nhà xuất bản.",
+      "location": "2.6.2 Trình bày Tài liệu tham khảo",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-REFLIST-PARSE",
+        "CAP-REFLIST-TYPE"
+      ],
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "REFLIST-FORMAT-JOURNAL-01",
+      "sub": null,
+      "quote": "Tài liệu tham khảo là bài báo đăng trên tạp chí khoa học phải ghi đầy đủ các thông tin sau: Tác giả A, Tác giả B. (Năm công bố). Tên bài báo. Tên tạp chí, Volume (Số tạp chí), số trang bắt đầu – số trang kết thúc. DOI: (nếu có)",
+      "location": "2.6.2 Trình bày Tài liệu tham khảo",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-REFLIST-PARSE",
+        "CAP-REFLIST-TYPE"
+      ],
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "REFLIST-FORMAT-CHAPTER-01",
+      "sub": null,
+      "quote": "Tài liệu tham khảo là một chương trong một quyển sách phải ghi đầy đủ các thông tin sau: Tác giả chương sách A, Tác giả chương sách B. (Năm xuất bản). Tên chương tham khảo. In Biên tập viên (Ed(s).), Tên sách (số trang bắt đầu – số trang kết thúc). Nơi xuất bản: Nhà xuất bản.",
+      "location": "2.6.2 Trình bày Tài liệu tham khảo",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-REFLIST-PARSE",
+        "CAP-REFLIST-TYPE"
+      ],
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "REFLIST-FORMAT-CONFERENCE-01",
+      "sub": null,
+      "quote": "Tài liệu tham khảo là báo cáo khoa học được đăng tải trên Kỷ yếu của Hội nghị khoa học phải ghi đầy đủ các thông tin sau: Tác giả A, Tác giả B. (Năm công bố). Tên bài báo cáo. In Biên tập viên (Ed(s).), Tên kỷ yếu hội nghị (số trang bắt đầu – số trang kết thúc). Nơi xuất bản: Nhà xuất bản.",
+      "location": "2.6.2 Trình bày Tài liệu tham khảo",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-REFLIST-PARSE",
+        "CAP-REFLIST-TYPE"
+      ],
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "REFLIST-FORMAT-THESIS-01",
+      "sub": null,
+      "quote": "Tài liệu tham khảo là Khóa luận/Đồ án... phải ghi đầy đủ các thông tin sau: Tác giả. (Năm công bố). Tên Khóa luận/Đồ án (Thể loại). Tên cơ sở đào tạo, Quốc gia.",
+      "location": "2.6.2 Trình bày Tài liệu tham khảo",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-REFLIST-PARSE",
+        "CAP-REFLIST-TYPE"
+      ],
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "REFLIST-FORMAT-ORG-01",
+      "sub": null,
+      "quote": "Tài liệu tham khảo có tác giả là các hiệp hội hoặc tổ chức phải ghi đầy đủ các thông tin sau: Tên hiệp hội hoặc tổ chức. (Năm xuất bản). Tên tài liệu. Nơi xuất bản: Nhà xuất bản.",
+      "location": "2.6.2 Trình bày Tài liệu tham khảo",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-REFLIST-PARSE",
+        "CAP-REFLIST-TYPE"
+      ],
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "REFLIST-FORMAT-INTERNET-01",
+      "sub": null,
+      "quote": "Tài liệu tham khảo từ hệ thống internet phải ghi đầy đủ các thông tin sau: Tác giả A, Tác giả B. (Năm tài liệu). Tên tài liệu. Thời gian truy cập, đường dẫn.",
+      "location": "2.6.2 Trình bày Tài liệu tham khảo",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-REFLIST-PARSE",
+        "CAP-REFLIST-TYPE"
+      ],
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "LEGALDOC-FORMAT-01",
+      "sub": null,
+      "quote": "Đối với đạo luật/bộ luật: Tên đạo luật/bộ luật – (số hiệu đạo luật/bộ luật) – ngày ban hành. Ví dụ: Luật Doanh nghiệp (Luật số 68/2014/QH13) ngày 26/12/2014. Đối với văn bản quy phạm pháp luật dưới luật: Loại văn bản – số hiệu văn bản – cơ quan ban hành – ngày ban hành – tiêu đề văn bản. Ví dụ: Nghị định số 23/2015/NĐ-CP của Chính phủ ngày 16/02/2015...",
+      "location": "2.6.1 Trình bày Văn bản quy phạm pháp luật",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-REFLIST-PARSE"
+      ],
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "APPENDIX-01",
+      "sub": null,
+      "quote": "Phần này bao gồm những nội dung cần thiết nhằm minh họa hoặc hỗ trợ cho nội dung Khóa luận/Đồ án như số liệu, biểu mẫu, tranh ảnh,…; nếu sử dụng những câu trả lời cho một bảng câu hỏi thì bảng câu hỏi mẫu này phải được đưa vào phần Phụ lục ở dạng nguyên bản... Phụ lục không được dày hơn phần chính của Khóa luận/Đồ án.",
+      "location": "2.7 Phụ lục",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-CONTENT-START"
+      ],
+      "kind": "tất định",
+      "check": {
+        "function": "check_appendix",
+        "params": {}
+      }
+    },
+    {
+      "id": "STRUCT13-COVER-01",
+      "sub": null,
+      "quote": "Trang bìa chính: nội dung ghi theo Mẫu 1, Mẫu 1E.",
+      "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 1/13",
+      "severity": "bắt buộc",
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "STRUCT13-SUBCOVER-01",
+      "sub": null,
+      "quote": "Trang bìa phụ: nội dung ghi theo Mẫu 2, Mẫu 2E.",
+      "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 2/13",
+      "severity": "bắt buộc",
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "STRUCT13-THANKS-01",
+      "sub": null,
+      "quote": "Trang Lời cảm ơn: viết ngắn gọn, thể hiện sự biết ơn... theo Mẫu 3, Mẫu 3E.",
+      "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 3/13",
+      "severity": "bắt buộc",
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "STRUCT13-DECLARATION-01",
+      "sub": null,
+      "quote": "Trang Lời cam đoan: nội dung ghi theo Mẫu 4-1, Mẫu 4-1E và Mẫu 4-2, Mẫu 4-2E (có đủ chữ ký).",
+      "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 4/13",
+      "severity": "bắt buộc",
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "STRUCT13-TASKSHEET-01",
+      "sub": null,
+      "quote": "Phiếu giao nhiệm vụ (các ngành Khoa Khoa học Ứng dụng, Khoa Kỹ thuật công trình, Khoa Dược, Khoa Điện – điện tử,…) có đầy đủ chữ ký của Giảng viên hướng dẫn và Trưởng bộ môn/Lãnh đạo Khoa;",
+      "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 5/13",
+      "severity": "bắt buộc",
+      "kind": "không kiểm được",
+      "note": "Nguyên văn liệt kê rõ CHỈ áp dụng cho Khoa Khoa học Ứng dụng, Khoa Kỹ thuật công trình, Khoa Dược, Khoa Điện – điện tử -- KHÔNG có Khoa CNTT trong danh sách. Giữ trong registry (không xóa) để tường minh lý do tắt, theo đúng yêu cầu người review."
+    },
+    {
+      "id": "STRUCT13-ABSTRACT-01",
+      "sub": "vi",
+      "quote": "Tóm tắt/Abstract: trình bày tóm tắt vấn đề nghiên cứu... trong vòng 1-2 trang Mẫu 5 (viết bằng tiếng Anh và tiếng Việt).",
+      "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 6/13",
+      "severity": "bắt buộc",
+      "kind": "không kiểm được",
+      "note_split": "Tách theo ngôn ngữ (lượt 33b, việc 3b) — chỉ hiện diện của Tóm tắt tiếng Việt, cùng câu quy định gốc.",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "STRUCT13-ABSTRACT-01",
+      "sub": "en",
+      "quote": "Tóm tắt/Abstract: trình bày tóm tắt vấn đề nghiên cứu... trong vòng 1-2 trang Mẫu 5 (viết bằng tiếng Anh và tiếng Việt).",
+      "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 6/13",
+      "severity": "bắt buộc",
+      "kind": "tất định",
+      "check": {
+        "function": "check_required_sections",
+        "params": {
+          "section_patterns": {
+            "THANKS": "LỜI\\s+CẢM\\s+ƠN|ACKNOWLEDG(?:E)?MENTS?",
+            "DECLARATION": "LỜI\\s+CAM\\s+ĐOAN|CÔNG\\s+TRÌNH\\s+ĐƯỢC\\s+HOÀN\\s+THÀNH.*|DECLARATION\\s+OF\\s+AUTHORSHIP",
+            "ABSTRACT_VI": "TÓM\\s+TẮT",
+            "ABSTRACT_EN": "ABSTRACT",
+            "TOC": "MỤC\\s+LỤC|(?:TABLE\\s+OF\\s+)?CONTENTS?",
+            "FIGLIST": "DANH\\s+MỤC\\s+(?:CÁC\\s+)?HÌNH(?:\\s+VẼ|\\s+ẢNH)?|LIST\\s+OF\\s+(?:FIGURES|IMAGES|ILLUSTRATIONS)",
+            "TABLIST": "DANH\\s+MỤC\\s+(?:CÁC\\s+)?BẢNG(?:\\s+BIỂU)?|LIST\\s+OF\\s+TABLES"
+          }
+        }
+      },
+      "note_split": "Tách theo ngôn ngữ (lượt 33b, việc 3b) — chỉ hiện diện của Abstract tiếng Anh, cùng câu quy định gốc."
+    },
+    {
+      "id": "STRUCT13-TOC-01",
+      "sub": null,
+      "quote": "Mục lục: đưa đầy đủ tiêu đề chương, mục của nội dung Khóa luận/Đồ án bắt đầu từ Lời nói đầu đến Danh mục tài liệu tham khảo Mẫu 6, Mẫu 6E.",
+      "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 7/13",
+      "severity": "bắt buộc",
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "STRUCT13-FIGLIST-01",
+      "sub": null,
+      "quote": "Danh mục các hình vẽ (nếu có) Mẫu 7, Mẫu 7E.",
+      "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 8/13",
+      "severity": "bắt buộc",
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "STRUCT13-TABLIST-01",
+      "sub": null,
+      "quote": "Danh mục các bảng biểu (nếu có) Mẫu 8, Mẫu 8E.",
+      "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 9/13",
+      "severity": "bắt buộc",
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "STRUCT13-ABBRLIST-01",
+      "sub": null,
+      "quote": "Danh mục các ký hiệu, các chữ viết tắt (nếu có) Mẫu 9, Mẫu 9E.",
+      "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 10/13",
+      "severity": "bắt buộc",
+      "kind": "tất định",
+      "check": {
+        "function": "check_abbreviations",
+        "params": {}
+      }
+    },
+    {
+      "id": "STRUCT13-CONTENT-01",
+      "sub": null,
+      "quote": "Nội dung Khóa luận/Đồ án: nội dung tối thiểu 40 trang đối với Khóa luận/Đồ án, trừ quy định riêng của từng ngành đào tạo (không bao gồm phụ lục).",
+      "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 11/13",
+      "severity": "bắt buộc",
+      "kind": "không kiểm được",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "STRUCT13-REFLIST-01",
+      "sub": null,
+      "quote": "Danh mục tài liệu tham khảo",
+      "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 12/13",
+      "severity": "bắt buộc",
+      "kind": "tất định",
+      "check": {
+        "function": "check_required_sections",
+        "params": {
+          "section_patterns": {
+            "THANKS": "LỜI\\s+CẢM\\s+ƠN|ACKNOWLEDG(?:E)?MENTS?",
+            "DECLARATION": "LỜI\\s+CAM\\s+ĐOAN|CÔNG\\s+TRÌNH\\s+ĐƯỢC\\s+HOÀN\\s+THÀNH.*|DECLARATION\\s+OF\\s+AUTHORSHIP",
+            "ABSTRACT_VI": "TÓM\\s+TẮT",
+            "ABSTRACT_EN": "ABSTRACT",
+            "TOC": "MỤC\\s+LỤC|(?:TABLE\\s+OF\\s+)?CONTENTS?",
+            "FIGLIST": "DANH\\s+MỤC\\s+(?:CÁC\\s+)?HÌNH(?:\\s+VẼ|\\s+ẢNH)?|LIST\\s+OF\\s+(?:FIGURES|IMAGES|ILLUSTRATIONS)",
+            "TABLIST": "DANH\\s+MỤC\\s+(?:CÁC\\s+)?BẢNG(?:\\s+BIỂU)?|LIST\\s+OF\\s+TABLES"
+          }
+        }
+      }
+    },
+    {
+      "id": "STRUCT13-APPENDIX-01",
+      "sub": null,
+      "quote": "Phụ lục (nếu có).",
+      "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 13/13",
+      "severity": "khuyến nghị / lệch nhẹ",
+      "kind": "tất định",
+      "check": {
+        "function": "check_appendix",
+        "params": {}
+      }
+    },
+    {
+      "id": "BINDING-COLOR-01",
+      "sub": null,
+      "quote": "Đóng bìa simili và in chữ nhũ vàng. Bìa simili màu xanh dương đậm + chữ nhũ vàng.",
+      "location": "HƯỚNG DẪN ĐÓNG BÌA, GHI ĐĨA CD",
+      "severity": "bắt buộc",
+      "kind": "không kiểm được",
+      "note": "PDF nộp là bản scan/export nội dung, không phản ánh màu bìa vật lý/chữ nhũ vàng của quyển đã đóng."
+    },
+    {
+      "id": "BINDING-SPINE-01",
+      "sub": null,
+      "quote": "Gáy của quyển Khóa luận/Đồ án ghi họ và tên tác giả, niên khóa đào tạo và năm hoàn thành quyển Khóa luận/Đồ án.",
+      "location": "HƯỚNG DẪN ĐÓNG BÌA, GHI ĐĨA CD",
+      "severity": "bắt buộc",
+      "kind": "không kiểm được",
+      "note": "Gáy sách không xuất hiện trong nội dung PDF."
+    },
+    {
+      "id": "SUBMISSION-FOLDER-01",
+      "sub": null,
+      "quote": "Các file điện tử trong Thư mục Khóa luận/Đồ án gồm các phần chi tiết sau: File Readme...; Thư mục Word...; Thư mục Pdf...; Thư mục Resource...; Thư mục Source...",
+      "location": "Nội dung Khóa luận/Đồ án trong Thư mục/Đĩa CD",
+      "severity": "bắt buộc",
+      "kind": "không kiểm được",
+      "note": "Ứng dụng hiện tại nhận 1 file PDF/DOCX duy nhất, không nhận cả thư mục nộp -- ngoài phạm vi kiến trúc hiện tại."
+    },
+    {
+      "id": "ABBR-XREF-01",
+      "sub": null,
+      "quote": "Nếu cần thiết, danh mục của tất cả các ký hiệu, chữ viết tắt và nghĩa của chúng cần được liệt kê và để ở phần đầu của Khóa luận/Đồ án.",
+      "location": "2.3 Bảng biểu, hình vẽ, phương trình (đoạn về phương trình, dòng 48 của văn bản trích) + 2.4 Viết tắt",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-CONTENT-START"
+      ],
+      "kind": "tất định",
+      "check": {
+        "function": "check_abbreviations",
+        "params": {}
+      }
+    },
+    {
+      "id": "ABBR-SORT-01",
+      "sub": null,
+      "quote": "Nếu có quá nhiều chữ viết tắt thì phải có bảng danh mục các chữ viết tắt (xếp theo thứ tự A, B, C) ở phần đầu Khóa luận/Đồ án.",
+      "location": "2.4 Viết tắt",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-CONTENT-START"
+      ],
+      "kind": "tất định",
+      "check": {
+        "function": "check_abbreviations",
+        "params": {}
+      }
+    },
+    {
+      "id": "REFLIST-LANG-01",
+      "sub": null,
+      "quote": "Tài liệu tham khảo được xếp riêng theo từng ngôn ngữ (Việt, Anh, Pháp, Đức, Nga, Trung, Nhật…); hoặc chia thành hai phần: Tiếng Việt, Tiếng nước ngoài. Nếu tác giả là người Việt nhưng tài liệu viết bằng tiếng nước ngoài, thì liệt kê tài liệu trong khối tiếng nước ngoài.",
+      "location": "",
+      "severity": "bắt buộc",
+      "depends_on": [
+        "CAP-REFLIST-PARSE"
+      ],
+      "kind": "tất định",
+      "check": {
+        "function": "check_reference_language_blocks",
+        "params": {}
+      }
+    },
+    {
+      "id": "SEM-INTRO-REASON-01",
+      "sub": null,
+      "quote": "Mở đầu: trình bày lý do chọn đề tài, mục đích, đối tượng và phạm vi nghiên cứu, ý nghĩa khoa học và thực tiễn của đề tài; cơ sở khoa học của việc chọn đề tài...;",
+      "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 15)",
+      "severity": "bắt buộc",
+      "kind": "nội dung",
+      "note": "Kiểm bằng lớp bán ngữ nghĩa theo tiêu đề mục con (checker/semantic_headings.py), không phải phép kiểm tất định của compliance_checks_v1.py."
+    },
+    {
+      "id": "SEM-INTRO-PURPOSE-01",
+      "sub": null,
+      "quote": "Mở đầu: trình bày lý do chọn đề tài, mục đích, đối tượng và phạm vi nghiên cứu, ý nghĩa khoa học và thực tiễn của đề tài; cơ sở khoa học của việc chọn đề tài...;",
+      "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 15)",
+      "severity": "bắt buộc",
+      "kind": "nội dung",
+      "note": "Kiểm bằng lớp bán ngữ nghĩa theo tiêu đề mục con (checker/semantic_headings.py), không phải phép kiểm tất định của compliance_checks_v1.py."
+    },
+    {
+      "id": "SEM-INTRO-OBJECT-01",
+      "sub": null,
+      "quote": "Mở đầu: trình bày lý do chọn đề tài, mục đích, đối tượng và phạm vi nghiên cứu, ý nghĩa khoa học và thực tiễn của đề tài; cơ sở khoa học của việc chọn đề tài...;",
+      "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 15)",
+      "severity": "bắt buộc",
+      "kind": "nội dung",
+      "note": "Kiểm bằng lớp bán ngữ nghĩa theo tiêu đề mục con (checker/semantic_headings.py), không phải phép kiểm tất định của compliance_checks_v1.py."
+    },
+    {
+      "id": "SEM-INTRO-SCOPE-01",
+      "sub": null,
+      "quote": "Mở đầu: trình bày lý do chọn đề tài, mục đích, đối tượng và phạm vi nghiên cứu, ý nghĩa khoa học và thực tiễn của đề tài; cơ sở khoa học của việc chọn đề tài...;",
+      "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 15)",
+      "severity": "bắt buộc",
+      "kind": "nội dung",
+      "note": "Kiểm bằng lớp bán ngữ nghĩa theo tiêu đề mục con (checker/semantic_headings.py), không phải phép kiểm tất định của compliance_checks_v1.py."
+    },
+    {
+      "id": "SEM-INTRO-SIGNIF-SCI-01",
+      "sub": null,
+      "quote": "Mở đầu: trình bày lý do chọn đề tài, mục đích, đối tượng và phạm vi nghiên cứu, ý nghĩa khoa học và thực tiễn của đề tài; cơ sở khoa học của việc chọn đề tài...;",
+      "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 15)",
+      "severity": "bắt buộc",
+      "kind": "nội dung",
+      "note": "Kiểm bằng lớp bán ngữ nghĩa theo tiêu đề mục con (checker/semantic_headings.py), không phải phép kiểm tất định của compliance_checks_v1.py."
+    },
+    {
+      "id": "SEM-INTRO-SIGNIF-PRAC-01",
+      "sub": null,
+      "quote": "Mở đầu: trình bày lý do chọn đề tài, mục đích, đối tượng và phạm vi nghiên cứu, ý nghĩa khoa học và thực tiễn của đề tài; cơ sở khoa học của việc chọn đề tài...;",
+      "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 15)",
+      "severity": "bắt buộc",
+      "kind": "nội dung",
+      "note": "Kiểm bằng lớp bán ngữ nghĩa theo tiêu đề mục con (checker/semantic_headings.py), không phải phép kiểm tất định của compliance_checks_v1.py."
+    },
+    {
+      "id": "SEM-OVERVIEW-ANALYZE-01",
+      "sub": null,
+      "quote": "Tổng quan: phân tích, đánh giá các công trình nghiên cứu đã có của tác giả, các tác giả khác trong và ngoài nước liên quan mật thiết đến đề tài; nêu những vấn đề còn tồn tại; chỉ ra những vấn đề mà đề tài cần tập trung nghiên cứu, giải quyết;",
+      "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 16)",
+      "severity": "bắt buộc",
+      "kind": "nội dung",
+      "note": "Kiểm bằng lớp bán ngữ nghĩa theo tiêu đề mục con (checker/semantic_headings.py), không phải phép kiểm tất định của compliance_checks_v1.py."
+    },
+    {
+      "id": "SEM-OVERVIEW-GAPS-01",
+      "sub": null,
+      "quote": "Tổng quan: phân tích, đánh giá các công trình nghiên cứu đã có của tác giả, các tác giả khác trong và ngoài nước liên quan mật thiết đến đề tài; nêu những vấn đề còn tồn tại; chỉ ra những vấn đề mà đề tài cần tập trung nghiên cứu, giải quyết;",
+      "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 16)",
+      "severity": "bắt buộc",
+      "kind": "nội dung",
+      "note": "Kiểm bằng lớp bán ngữ nghĩa theo tiêu đề mục con (checker/semantic_headings.py), không phải phép kiểm tất định của compliance_checks_v1.py."
+    },
+    {
+      "id": "SEM-OVERVIEW-FOCUS-01",
+      "sub": null,
+      "quote": "Tổng quan: phân tích, đánh giá các công trình nghiên cứu đã có của tác giả, các tác giả khác trong và ngoài nước liên quan mật thiết đến đề tài; nêu những vấn đề còn tồn tại; chỉ ra những vấn đề mà đề tài cần tập trung nghiên cứu, giải quyết;",
+      "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 16)",
+      "severity": "bắt buộc",
+      "kind": "nội dung",
+      "note": "Kiểm bằng lớp bán ngữ nghĩa theo tiêu đề mục con (checker/semantic_headings.py), không phải phép kiểm tất định của compliance_checks_v1.py."
+    },
+    {
+      "id": "SEM-RESULTS-DESCRIBE-01",
+      "sub": null,
+      "quote": "Trình bày, đánh giá, bàn luận các kết quả: mô tả ngắn gọn công việc nghiên cứu khoa học đã tiến hành, các số liệu nghiên cứu khoa học hoặc số liệu thực nghiệm. Phần bàn luận phải căn cứ vào các dữ liệu khoa học thu được trong quá trình nghiên cứu của đề tài hoặc đối chiếu với kết quả nghiên cứu của các tác giả khác thông qua các tài liệu tham khảo;",
+      "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 18)",
+      "severity": "bắt buộc",
+      "kind": "nội dung",
+      "note": "Kiểm bằng lớp bán ngữ nghĩa theo tiêu đề mục con (checker/semantic_headings.py), không phải phép kiểm tất định của compliance_checks_v1.py."
+    },
+    {
+      "id": "SEM-RESULTS-DISCUSS-01",
+      "sub": null,
+      "quote": "Trình bày, đánh giá, bàn luận các kết quả: mô tả ngắn gọn công việc nghiên cứu khoa học đã tiến hành, các số liệu nghiên cứu khoa học hoặc số liệu thực nghiệm. Phần bàn luận phải căn cứ vào các dữ liệu khoa học thu được trong quá trình nghiên cứu của đề tài hoặc đối chiếu với kết quả nghiên cứu của các tác giả khác thông qua các tài liệu tham khảo;",
+      "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 18)",
+      "severity": "bắt buộc",
+      "kind": "nội dung",
+      "note": "Kiểm bằng lớp bán ngữ nghĩa theo tiêu đề mục con (checker/semantic_headings.py), không phải phép kiểm tất định của compliance_checks_v1.py."
+    },
+    {
+      "id": "SEM-CONC-RESULTS-01",
+      "sub": null,
+      "quote": "Kết luận: trình bày những kết quả mới của Khóa luận/Đồ án một cách ngắn gọn không có lời bàn và bình luận thêm;",
+      "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 19)",
+      "severity": "bắt buộc",
+      "kind": "nội dung",
+      "note": "Kiểm bằng lớp bán ngữ nghĩa theo tiêu đề mục con (checker/semantic_headings.py), không phải phép kiểm tất định của compliance_checks_v1.py."
+    },
+    {
+      "id": "SEM-ABSTRACT-PROBLEM-01",
+      "sub": null,
+      "quote": "Tóm tắt/Abstract: trình bày tóm tắt vấn đề nghiên cứu, các hướng tiếp cận, cách giải quyết vấn đề và một số kết quả đạt được, những phát hiện cơ bản trong vòng 1-2 trang Mẫu 5 (viết bằng tiếng Anh và tiếng Việt).",
+      "location": "Tóm tắt/Abstract (docs dòng 183)",
+      "severity": "bắt buộc",
+      "kind": "nội dung",
+      "note": "Kiểm bằng lớp bán ngữ nghĩa theo tiêu đề mục con (checker/semantic_headings.py), không phải phép kiểm tất định của compliance_checks_v1.py."
+    },
+    {
+      "id": "SEM-ABSTRACT-APPROACH-01",
+      "sub": null,
+      "quote": "Tóm tắt/Abstract: trình bày tóm tắt vấn đề nghiên cứu, các hướng tiếp cận, cách giải quyết vấn đề và một số kết quả đạt được, những phát hiện cơ bản trong vòng 1-2 trang Mẫu 5 (viết bằng tiếng Anh và tiếng Việt).",
+      "location": "Tóm tắt/Abstract (docs dòng 183)",
+      "severity": "bắt buộc",
+      "kind": "nội dung",
+      "note": "Kiểm bằng lớp bán ngữ nghĩa theo tiêu đề mục con (checker/semantic_headings.py), không phải phép kiểm tất định của compliance_checks_v1.py."
+    },
+    {
+      "id": "SEM-ABSTRACT-SOLUTION-01",
+      "sub": null,
+      "quote": "Tóm tắt/Abstract: trình bày tóm tắt vấn đề nghiên cứu, các hướng tiếp cận, cách giải quyết vấn đề và một số kết quả đạt được, những phát hiện cơ bản trong vòng 1-2 trang Mẫu 5 (viết bằng tiếng Anh và tiếng Việt).",
+      "location": "Tóm tắt/Abstract (docs dòng 183)",
+      "severity": "bắt buộc",
+      "kind": "nội dung",
+      "note": "Kiểm bằng lớp bán ngữ nghĩa theo tiêu đề mục con (checker/semantic_headings.py), không phải phép kiểm tất định của compliance_checks_v1.py."
+    },
+    {
+      "id": "SEM-ABSTRACT-RESULTS-01",
+      "sub": null,
+      "quote": "Tóm tắt/Abstract: trình bày tóm tắt vấn đề nghiên cứu, các hướng tiếp cận, cách giải quyết vấn đề và một số kết quả đạt được, những phát hiện cơ bản trong vòng 1-2 trang Mẫu 5 (viết bằng tiếng Anh và tiếng Việt).",
+      "location": "Tóm tắt/Abstract (docs dòng 183)",
+      "severity": "bắt buộc",
+      "kind": "nội dung",
+      "note": "Kiểm bằng lớp bán ngữ nghĩa theo tiêu đề mục con (checker/semantic_headings.py), không phải phép kiểm tất định của compliance_checks_v1.py."
+    },
+    {
+      "id": "SEM-CONC-NOCOMMENT-01",
+      "sub": null,
+      "quote": "Kết luận: trình bày những kết quả mới của Khóa luận/Đồ án một cách ngắn gọn không có lời bàn và bình luận thêm;",
+      "location": "VỀ BỐ CỤC NỘI DUNG (docs dòng 19)",
+      "severity": "bắt buộc",
+      "kind": "nội dung",
+      "note": "Kiểm bằng lớp bán ngữ nghĩa theo tiêu đề mục con (checker/semantic_headings.py), không phải phép kiểm tất định của compliance_checks_v1.py."
+    },
+    {
+      "id": "STRUCT13-ABSTRACT-01",
+      "sub": "length-vi",
+      "quote": "Tóm tắt/Abstract: trình bày tóm tắt vấn đề nghiên cứu... trong vòng 1-2 trang Mẫu 5 (viết bằng tiếng Anh và tiếng Việt).",
+      "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 6/13",
+      "severity": "bắt buộc",
+      "kind": "không kiểm được",
+      "depends_on": [
+        "CAP-CONTENT-START"
+      ],
+      "note_split": "Tách theo ngôn ngữ (lượt 33b, việc 3b) — chỉ độ dài của Tóm tắt tiếng Việt, cùng câu quy định gốc.",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    },
+    {
+      "id": "STRUCT13-ABSTRACT-01",
+      "sub": "length-en",
+      "quote": "Tóm tắt/Abstract: trình bày tóm tắt vấn đề nghiên cứu... trong vòng 1-2 trang Mẫu 5 (viết bằng tiếng Anh và tiếng Việt).",
+      "location": "VỀ HÌNH THỨC TOÀN BỘ QUYỂN KHÓA LUẬN/ĐỒ ÁN, mục 6/13",
+      "severity": "bắt buộc",
+      "kind": "không kiểm được",
+      "depends_on": [
+        "CAP-CONTENT-START"
+      ],
+      "note_split": "Tách theo ngôn ngữ (lượt 33b, việc 3b) — chỉ độ dài của Abstract tiếng Anh, cùng câu quy định gốc.",
+      "note": "chưa hỗ trợ — cần bản riêng cho paper CNTT (khác khuôn APA/IEEE, font/lề/cấu trúc hội nghị-tạp chí…), xem eval/hardcoded_qd2020_inventory_2026-10-02.md cột 'Paper CNTT'. CHƯA VIẾT phép kiểm mới (phạm vi lượt 33)."
+    }
+  ],
+  "capabilities": {
+    "CAP-CONTENT-START": {
+      "chapter_word_pattern": "CH(Ư|U)ƠNG|CHAPTER"
+    }
+  }
+}

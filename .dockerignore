@@ -1,0 +1,26 @@
+# Never goes into the image / build context: keys, per-machine config, user data, thesis-evaluation data.
+.env
+.env.*
+!.env.example
+config/local.json
+uploads/
+output/
+logs/
+feedback/
+.audit_cache/
+mongo-data/
+dist/
+eval/
+eval_scratch/
+hallucination_checker/ckpts/
+checker/rubrics/uploaded/
+tests/private_probes.local.json
+skills-lock.json
+.git/
+.gitignore
+.gitattributes
+**/__pycache__/
+**/*.pyc
+.vscode/
+.idea/
+*.tar

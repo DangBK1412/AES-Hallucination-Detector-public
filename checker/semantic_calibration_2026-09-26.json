@@ -1,0 +1,400 @@
+{
+ "n": 46,
+ "positives": 37,
+ "borderline": 10,
+ "note": "nhãn của MỘT người (trợ lý), chưa có người thứ hai; n rất nhỏ",
+ "auc": 0.781,
+ "base_rate_positive": 0.804,
+ "per_row": [
+  {
+   "thesis": "baocao2",
+   "clause": "SEM-INTRO-REASON-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.3539
+  },
+  {
+   "thesis": "baocao2",
+   "clause": "SEM-INTRO-PURPOSE-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.9807
+  },
+  {
+   "thesis": "baocao2",
+   "clause": "SEM-INTRO-OBJECT-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.9183
+  },
+  {
+   "thesis": "baocao2",
+   "clause": "SEM-INTRO-SCOPE-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.8955
+  },
+  {
+   "thesis": "baocao2",
+   "clause": "SEM-INTRO-SIGNIF-SCI-01",
+   "label": 0,
+   "borderline": false,
+   "p": 0.9412
+  },
+  {
+   "thesis": "baocao2",
+   "clause": "SEM-INTRO-SIGNIF-PRAC-01",
+   "label": 0,
+   "borderline": true,
+   "p": 0.9283
+  },
+  {
+   "thesis": "baocao2",
+   "clause": "SEM-OVERVIEW-ANALYZE-01",
+   "label": 0,
+   "borderline": true,
+   "p": 0.0419
+  },
+  {
+   "thesis": "baocao2",
+   "clause": "SEM-OVERVIEW-GAPS-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.9758
+  },
+  {
+   "thesis": "baocao2",
+   "clause": "SEM-OVERVIEW-FOCUS-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.9685
+  },
+  {
+   "thesis": "baocao2",
+   "clause": "SEM-RESULTS-DESCRIBE-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.4467
+  },
+  {
+   "thesis": "baocao2",
+   "clause": "SEM-RESULTS-DISCUSS-01",
+   "label": 1,
+   "borderline": true,
+   "p": 0.4797
+  },
+  {
+   "thesis": "baocao2",
+   "clause": "SEM-CONC-RESULTS-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.7531
+  },
+  {
+   "thesis": "baocao2",
+   "clause": "SEM-ABSTRACT-PROBLEM-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.8437
+  },
+  {
+   "thesis": "baocao2",
+   "clause": "SEM-ABSTRACT-APPROACH-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.9697
+  },
+  {
+   "thesis": "baocao2",
+   "clause": "SEM-ABSTRACT-SOLUTION-01",
+   "label": 1,
+   "borderline": true,
+   "p": 0.0484
+  },
+  {
+   "thesis": "baocao2",
+   "clause": "SEM-ABSTRACT-RESULTS-01",
+   "label": 0,
+   "borderline": false,
+   "p": 0.0322
+  },
+  {
+   "thesis": "bai_B",
+   "clause": "SEM-INTRO-REASON-01",
+   "label": 0,
+   "borderline": true,
+   "p": 0.1436
+  },
+  {
+   "thesis": "bai_B",
+   "clause": "SEM-INTRO-PURPOSE-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.9697
+  },
+  {
+   "thesis": "bai_B",
+   "clause": "SEM-INTRO-OBJECT-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.7775
+  },
+  {
+   "thesis": "bai_B",
+   "clause": "SEM-INTRO-SCOPE-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.3443
+  },
+  {
+   "thesis": "bai_B",
+   "clause": "SEM-INTRO-SIGNIF-SCI-01",
+   "label": 0,
+   "borderline": false,
+   "p": 0.8771
+  },
+  {
+   "thesis": "bai_B",
+   "clause": "SEM-INTRO-SIGNIF-PRAC-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.912
+  },
+  {
+   "thesis": "bai_B",
+   "clause": "SEM-OVERVIEW-ANALYZE-01",
+   "label": 0,
+   "borderline": true,
+   "p": 0.0872
+  },
+  {
+   "thesis": "bai_B",
+   "clause": "SEM-OVERVIEW-GAPS-01",
+   "label": 1,
+   "borderline": true,
+   "p": 0.9305
+  },
+  {
+   "thesis": "bai_B",
+   "clause": "SEM-OVERVIEW-FOCUS-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.8747
+  },
+  {
+   "thesis": "bai_B",
+   "clause": "SEM-CONC-RESULTS-01",
+   "label": 1,
+   "borderline": true,
+   "p": 0.6686
+  },
+  {
+   "thesis": "bai_B",
+   "clause": "SEM-ABSTRACT-PROBLEM-01",
+   "label": 1,
+   "borderline": true,
+   "p": 0.525
+  },
+  {
+   "thesis": "bai_B",
+   "clause": "SEM-ABSTRACT-APPROACH-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.8912
+  },
+  {
+   "thesis": "bai_B",
+   "clause": "SEM-ABSTRACT-SOLUTION-01",
+   "label": 0,
+   "borderline": true,
+   "p": 0.0416
+  },
+  {
+   "thesis": "bai_B",
+   "clause": "SEM-ABSTRACT-RESULTS-01",
+   "label": 0,
+   "borderline": false,
+   "p": 0.0314
+  },
+  {
+   "thesis": "fixture_base",
+   "clause": "SEM-INTRO-REASON-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.5858
+  },
+  {
+   "thesis": "fixture_base",
+   "clause": "SEM-INTRO-PURPOSE-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.9865
+  },
+  {
+   "thesis": "fixture_base",
+   "clause": "SEM-INTRO-OBJECT-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.4912
+  },
+  {
+   "thesis": "fixture_base",
+   "clause": "SEM-INTRO-SCOPE-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.4561
+  },
+  {
+   "thesis": "fixture_base",
+   "clause": "SEM-INTRO-SIGNIF-SCI-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.7429
+  },
+  {
+   "thesis": "fixture_base",
+   "clause": "SEM-INTRO-SIGNIF-PRAC-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.8814
+  },
+  {
+   "thesis": "fixture_base",
+   "clause": "SEM-OVERVIEW-ANALYZE-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.1577
+  },
+  {
+   "thesis": "fixture_base",
+   "clause": "SEM-OVERVIEW-GAPS-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.7535
+  },
+  {
+   "thesis": "fixture_base",
+   "clause": "SEM-OVERVIEW-FOCUS-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.9601
+  },
+  {
+   "thesis": "fixture_base",
+   "clause": "SEM-RESULTS-DESCRIBE-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.9665
+  },
+  {
+   "thesis": "fixture_base",
+   "clause": "SEM-RESULTS-DISCUSS-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.5932
+  },
+  {
+   "thesis": "fixture_base",
+   "clause": "SEM-CONC-RESULTS-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.5911
+  },
+  {
+   "thesis": "fixture_base",
+   "clause": "SEM-ABSTRACT-PROBLEM-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.9633
+  },
+  {
+   "thesis": "fixture_base",
+   "clause": "SEM-ABSTRACT-APPROACH-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.9564
+  },
+  {
+   "thesis": "fixture_base",
+   "clause": "SEM-ABSTRACT-SOLUTION-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.9551
+  },
+  {
+   "thesis": "fixture_base",
+   "clause": "SEM-ABSTRACT-RESULTS-01",
+   "label": 1,
+   "borderline": false,
+   "p": 0.7675
+  }
+ ],
+ "single_threshold_0.03": {
+  "accuracy": 0.804
+ },
+ "single_threshold_0.5": {
+  "accuracy": 0.761
+ },
+ "chosen_all_labels": {
+  "t_low": 0.0451,
+  "t_high": 0.9482,
+  "correct": 15,
+  "concluded": 15,
+  "unknown": 31,
+  "precision": 1.0
+ },
+ "chosen_firm_labels_only": {
+  "t_low": 0.0,
+  "t_high": 0.9482,
+  "correct": 11,
+  "concluded": 11,
+  "unknown": 25,
+  "precision": 1.0
+ },
+ "leave_one_out": {
+  "concluded": 17,
+  "correct": 15,
+  "unknown": 29,
+  "wrong_cases": [
+   "baocao2/SEM-INTRO-SIGNIF-SCI-01 p=0.941 label=0",
+   "baocao2/SEM-ABSTRACT-SOLUTION-01 p=0.048 label=1"
+  ]
+ },
+ "leave_one_thesis_out": {
+  "bai_B": {
+   "thresholds": [
+    0.0,
+    0.9482
+   ],
+   "correct": 1,
+   "concluded": 1,
+   "unknown": 13,
+   "n": 14
+  },
+  "baocao2": {
+   "thresholds": [
+    0.1507,
+    0.1507
+   ],
+   "correct": 13,
+   "concluded": 16,
+   "unknown": 0,
+   "n": 16
+  },
+  "fixture_base": {
+   "thresholds": [
+    0.0451,
+    0.9548
+   ],
+   "correct": 6,
+   "concluded": 6,
+   "unknown": 10,
+   "n": 16
+  }
+ },
+ "chosen": {
+  "t_low": 0.0451,
+  "t_high": 0.9482,
+  "basis": "toàn tập nhãn (n nhỏ), ràng buộc precision >= 0.9 trên ô có kết luận"
+ }
+}

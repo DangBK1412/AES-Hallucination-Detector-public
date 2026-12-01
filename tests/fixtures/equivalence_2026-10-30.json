@@ -1,0 +1,761 @@
+{
+ "n": 94,
+ "same_bytes": 0,
+ "same_text": 94,
+ "same_compliance": 94,
+ "problems": [],
+ "rows": [
+  {
+   "file": "seeded/abbr_list_unsorted.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "4d1907d0a27fcc0e",
+   "sha256_new": "cffad7095ff10510"
+  },
+  {
+   "file": "seeded/abbr_missing_from_list.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "77e107a62ad5c282",
+   "sha256_new": "13a64c7a4ea941ad"
+  },
+  {
+   "file": "seeded/abbr_rare_acronym.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "500f48555dfb2a3c",
+   "sha256_new": "5e7552972fd49be9"
+  },
+  {
+   "file": "seeded/abbr_unused_in_list.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "3f9ac99bf436f127",
+   "sha256_new": "5799692ddc7366cd"
+  },
+  {
+   "file": "seeded/abbr_used_before_definition.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "b07bb753c13f0012",
+   "sha256_new": "2f5bbfc0f5117ce4"
+  },
+  {
+   "file": "seeded/abstract_en_2_pages.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "16aa3f584b45f9af",
+   "sha256_new": "dd1475ad8bccc945"
+  },
+  {
+   "file": "seeded/abstract_vi_3_pages.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "9b73f3724122bc10",
+   "sha256_new": "07b62a726e2ac25d"
+  },
+  {
+   "file": "seeded/appendix_thicker_than_main.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "2bd4a4807ef8a3cc",
+   "sha256_new": "106a555b3d9ccacc"
+  },
+  {
+   "file": "seeded/base.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "3efec73fd363764f",
+   "sha256_new": "979775fa09a43954"
+  },
+  {
+   "file": "seeded/caption_external_source_uncited.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "1643a560f7d2493c",
+   "sha256_new": "0fac0189f6249bbc"
+  },
+  {
+   "file": "seeded/cite_group_comma_separated.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "9a5cc6968e0098c9",
+   "sha256_new": "26f082c789803103"
+  },
+  {
+   "file": "seeded/cite_group_unordered.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "b680d256b8c5dff8",
+   "sha256_new": "014289875ec853b5"
+  },
+  {
+   "file": "seeded/cite_three_authors_listed.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "b703ecf65f5a798e",
+   "sha256_new": "c0a0eff58a7f052b"
+  },
+  {
+   "file": "seeded/cover_labor_spelling.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "3e28a5a8206906a6",
+   "sha256_new": "2aa21c14265e8136"
+  },
+  {
+   "file": "seeded/cover_missing_faculty_line.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "896b2e4fef455a6b",
+   "sha256_new": "423143617f223620"
+  },
+  {
+   "file": "seeded/equation_number_skips.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "3a8b11190d32ed42",
+   "sha256_new": "490579d4c43f44a6"
+  },
+  {
+   "file": "seeded/figure_caption_above.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "7ea80748086d27f8",
+   "sha256_new": "8a32e0386bad2d95"
+  },
+  {
+   "file": "seeded/figure_duplicate_number.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "dfd44ad481dda6e9",
+   "sha256_new": "fc14ed7557ca5af2"
+  },
+  {
+   "file": "seeded/figure_not_mentioned.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "7376fff3a5ad945a",
+   "sha256_new": "5cdde5bd6a0afd78"
+  },
+  {
+   "file": "seeded/figure_number_skips.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "54e5cf307b0d1ba5",
+   "sha256_new": "e8143185c026853a"
+  },
+  {
+   "file": "seeded/figure_without_chapter_number.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "fbc81d80fd96d317",
+   "sha256_new": "a634fb6754a48add"
+  },
+  {
+   "file": "seeded/font_arial_paragraph.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "81e2a5d8883ccd21",
+   "sha256_new": "38aa41d96c8b3916"
+  },
+  {
+   "file": "seeded/ieee_reference.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "52601446cf0e8b9e",
+   "sha256_new": "3fce3b968abefa52"
+  },
+  {
+   "file": "seeded/landscape_page_with_table.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "c49908f2dd9b8510",
+   "sha256_new": "909449ea06971559"
+  },
+  {
+   "file": "seeded/landscape_page_without_table.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "75da502ac1556765",
+   "sha256_new": "ed90774220a16f80"
+  },
+  {
+   "file": "seeded/legal_decree_missing_issuer.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "ad375d034f9506d3",
+   "sha256_new": "88fedd3de30d530f"
+  },
+  {
+   "file": "seeded/legal_law_missing_date.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "7ca147245b0546ca",
+   "sha256_new": "47c73651625ba4ad"
+  },
+  {
+   "file": "seeded/legal_section_heading_missing.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "d818e06b1bdf8dd8",
+   "sha256_new": "fb2c876bb6376bc5"
+  },
+  {
+   "file": "seeded/line_spacing_single.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "709e647003213fa2",
+   "sha256_new": "e43e1f61d59d2d8c"
+  },
+  {
+   "file": "seeded/longquote_block_correct.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "e2c261d7f8125495",
+   "sha256_new": "ae7f79c060f55bee"
+  },
+  {
+   "file": "seeded/longquote_block_indent_1cm.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "528e9afde97930d8",
+   "sha256_new": "f7c48258486e415f"
+  },
+  {
+   "file": "seeded/longquote_block_quoted.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "2c30e68b3f98e6fb",
+   "sha256_new": "d2a12bb878f94a58"
+  },
+  {
+   "file": "seeded/longquote_inline.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "780e3c16f4bdef2a",
+   "sha256_new": "af8c9ccaba4a1eb4"
+  },
+  {
+   "file": "seeded/margin_left_2_5cm.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "0b7dad3ae45e1829",
+   "sha256_new": "656b98bdd5758ae3"
+  },
+  {
+   "file": "seeded/missing_conclusion_part.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "cd4a88eed1c8224c",
+   "sha256_new": "20ff844aa6d6ad6d"
+  },
+  {
+   "file": "seeded/missing_overview_part.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "34a92b86df76f3bc",
+   "sha256_new": "b60c969e31216621"
+  },
+  {
+   "file": "seeded/no_abbreviation_list.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "999e0686933bfc9e",
+   "sha256_new": "523eeb9c3d04fe48"
+  },
+  {
+   "file": "seeded/no_abstract_en.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "6ed2e3e0150f7d30",
+   "sha256_new": "ecd002000f7aece6"
+  },
+  {
+   "file": "seeded/no_abstract_vi.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "66d1d9cdc3665b9b",
+   "sha256_new": "0e3c788bada9ccb7"
+  },
+  {
+   "file": "seeded/no_declaration.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "4fafb04c62299216",
+   "sha256_new": "1379ee034d22c426"
+  },
+  {
+   "file": "seeded/no_figure_list.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "a39c015b2be225a8",
+   "sha256_new": "dfb2f0e739ad6ffe"
+  },
+  {
+   "file": "seeded/no_first_line_indent.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "5c03d1e0977ac79a",
+   "sha256_new": "cfa94e8acc76fc48"
+  },
+  {
+   "file": "seeded/no_intext_citations.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "59e459ce08daf3aa",
+   "sha256_new": "51c65b5c6aea9126"
+  },
+  {
+   "file": "seeded/no_reference_list.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "8014d33496dcbaa7",
+   "sha256_new": "7153f95b43610bf8"
+  },
+  {
+   "file": "seeded/no_table_list.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "cbe825c1d2b934f9",
+   "sha256_new": "8657e95b2dd1a24d"
+  },
+  {
+   "file": "seeded/no_thanks.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "f8c4ded0692a3c06",
+   "sha256_new": "587440b541b7b2ac"
+  },
+  {
+   "file": "seeded/no_thesis_source.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "79bbec473e4cac37",
+   "sha256_new": "a5871063fa2636db"
+  },
+  {
+   "file": "seeded/no_toc.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "2954d881d5e217ae",
+   "sha256_new": "484b57fee7667d05"
+  },
+  {
+   "file": "seeded/overview_only_as_subsection.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "70642da71271bc0e",
+   "sha256_new": "0ef755c0159ef17f"
+  },
+  {
+   "file": "seeded/page_size_short_a4.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "baa24762831291ab",
+   "sha256_new": "6f9eb6a21dc5aa7e"
+  },
+  {
+   "file": "seeded/pagenum_bottom.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "3988ac1bc7d2ec0f",
+   "sha256_new": "72306917047dc29b"
+  },
+  {
+   "file": "seeded/pages_39.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "129c609b2b69edfd",
+   "sha256_new": "da8954d60b69dbb8"
+  },
+  {
+   "file": "seeded/pages_40.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "39b00316204942a9",
+   "sha256_new": "13f3b106b5d00b53"
+  },
+  {
+   "file": "seeded/ref_book_missing_place.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "055e1b49590291f4",
+   "sha256_new": "a4a66d8e4ca441cd"
+  },
+  {
+   "file": "seeded/ref_chapter_missing_pages.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "1f98ed0457738f96",
+   "sha256_new": "b8394b5129bd8134"
+  },
+  {
+   "file": "seeded/ref_conference_missing_publisher.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "e7022d2b13ceba9f",
+   "sha256_new": "ed3cf7998346e5be"
+  },
+  {
+   "file": "seeded/ref_internet_missing_access_date.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "f21eede2f18fa53e",
+   "sha256_new": "d07cc1d871832cbc"
+  },
+  {
+   "file": "seeded/ref_journal_missing_pages.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "4346c646413b5d19",
+   "sha256_new": "cd7bddc78f4cf203"
+  },
+  {
+   "file": "seeded/ref_org_missing_publisher.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "c85d21d04cda8aab",
+   "sha256_new": "59a9d27be6afe08c"
+  },
+  {
+   "file": "seeded/ref_thesis_missing_institution.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "84d8f3c2a6509569",
+   "sha256_new": "c3fc7354bde0c3a0"
+  },
+  {
+   "file": "seeded/reflist_languages_interleaved.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "86abd703c0c10f8b",
+   "sha256_new": "9fbe9c4cfadbbe2c"
+  },
+  {
+   "file": "seeded/reflist_not_alphabetical.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "dca26bf677e68996",
+   "sha256_new": "7263eb45ee3e318a"
+  },
+  {
+   "file": "seeded/reflist_unparsable.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "3bc5c5c88db5240f",
+   "sha256_new": "456beea4663ac3bc"
+  },
+  {
+   "file": "seeded/single_subsection.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "e32e45005b44d4fa",
+   "sha256_new": "5026bab998338613"
+  },
+  {
+   "file": "seeded/subcover_absent.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "a86289085695eab8",
+   "sha256_new": "34d231b9dc4b9f2d"
+  },
+  {
+   "file": "seeded/subcover_missing_advisor.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "30f330a854e1872b",
+   "sha256_new": "9083daab3689c149"
+  },
+  {
+   "file": "seeded/subsection_too_deep.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "439c3648948722ff",
+   "sha256_new": "5ae425efda23838c"
+  },
+  {
+   "file": "seeded/table_caption_below.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "301dc468dce6f66b",
+   "sha256_new": "f697306e0ef68071"
+  },
+  {
+   "file": "seeded/table_number_skips.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "ed202ddee61efc45",
+   "sha256_new": "8de8a48108c9e0c8"
+  },
+  {
+   "file": "seeded/table_rotated_head_left.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "546f91afae7e1a7c",
+   "sha256_new": "35948bc88c957aae"
+  },
+  {
+   "file": "seeded/table_rotated_head_right.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "545573cf675961d4",
+   "sha256_new": "633b5502837d1030"
+  },
+  {
+   "file": "seeded/uncited_reference.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "a4d5b6ec23edf63a",
+   "sha256_new": "a7aa1c888933cb93"
+  },
+  {
+   "file": "semantic/sem_base.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "d3457563e3d372ef",
+   "sha256_new": "53924dee06e23f8c"
+  },
+  {
+   "file": "semantic/sem_missing_abstract_approach.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "b169eacb9f316d21",
+   "sha256_new": "108d9a48ace1944b"
+  },
+  {
+   "file": "semantic/sem_missing_abstract_problem.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "47914a88ae916423",
+   "sha256_new": "5d88b4bc46251a33"
+  },
+  {
+   "file": "semantic/sem_missing_abstract_results.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "b51dc55a9e6ba371",
+   "sha256_new": "732553b070ab3466"
+  },
+  {
+   "file": "semantic/sem_missing_abstract_solution.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "acce88a7d45cfbbd",
+   "sha256_new": "0c8aca6a3b91a106"
+  },
+  {
+   "file": "semantic/sem_missing_conc_results.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "8e904197cce092e1",
+   "sha256_new": "fdda27b8ba108a4f"
+  },
+  {
+   "file": "semantic/sem_missing_intro_object.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "da06ebdacaf869b7",
+   "sha256_new": "0e0dcefd270ce131"
+  },
+  {
+   "file": "semantic/sem_missing_intro_purpose.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "36cae5a8a4ec1236",
+   "sha256_new": "9b6f53b1bc5f2077"
+  },
+  {
+   "file": "semantic/sem_missing_intro_reason.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "017ad58d59e1d118",
+   "sha256_new": "1347491bae0af484"
+  },
+  {
+   "file": "semantic/sem_missing_intro_scope.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "949b2fde95b72206",
+   "sha256_new": "ba3ccd8defbf2e2d"
+  },
+  {
+   "file": "semantic/sem_missing_intro_signif_prac.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "daf69e92f5c965c3",
+   "sha256_new": "4eb780b16c74c1e8"
+  },
+  {
+   "file": "semantic/sem_missing_intro_signif_sci.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "d37b7209acba88d1",
+   "sha256_new": "cadab69cc5b217c5"
+  },
+  {
+   "file": "semantic/sem_missing_overview_analyze.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "21ebbc7b1cdbe877",
+   "sha256_new": "62b1c20fbcfc22df"
+  },
+  {
+   "file": "semantic/sem_missing_overview_focus.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "4851eb0740ead145",
+   "sha256_new": "9b8bf13b9e2b38a5"
+  },
+  {
+   "file": "semantic/sem_missing_overview_gaps.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "2dee791bf9b2a5e5",
+   "sha256_new": "39cd2edc0f899668"
+  },
+  {
+   "file": "semantic/sem_missing_results_describe.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "39b683f6f8513871",
+   "sha256_new": "ec753c2e06bf00d7"
+  },
+  {
+   "file": "semantic/sem_missing_results_discuss.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "dfc3d3c50064cfaf",
+   "sha256_new": "07c59d84835d41a5"
+  },
+  {
+   "file": "formula/formula_fraction_twolines.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "5146a23a29e797d0",
+   "sha256_new": "8dd3e7a00aa50631"
+  },
+  {
+   "file": "formula/formula_image_numbered.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "ef5b472f68a99a4f",
+   "sha256_new": "b017d260e21dc347"
+  },
+  {
+   "file": "formula/formula_numbered_margin.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "ede6da2a9822c634",
+   "sha256_new": "13e634034aa36699"
+  },
+  {
+   "file": "formula/formula_superscript_subscript.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "3332ffe0591bc025",
+   "sha256_new": "96e016bea303cf48"
+  },
+  {
+   "file": "boundary/two_sentences_share_line.pdf",
+   "same_bytes": false,
+   "same_text": true,
+   "same_compliance": true,
+   "sha256_old": "a07daf7264263bd7",
+   "sha256_new": "e5ea994a1f8cb1df"
+  }
+ ]
+}

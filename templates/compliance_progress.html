@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><title>Đang kiểm tra — {{ filename }}</title>
+<style>body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f7f7f8;color:#1f2328}.wrap{max-width:720px;margin:40px auto;padding:16px}
+.bar{background:#e5e7eb;border-radius:8px;height:18px;overflow:hidden}.bar>div{background:#2563eb;height:18px;width:0}
+.stop{border:3px solid #b45309;background:#fffbeb;border-radius:8px;padding:12px 16px}</style></head>
+<body><div class="wrap">
+<h1>{{ filename }}</h1>
+{% if stopped %}
+  <div class="stop"><strong>{{ 'Không kiểm tra được: PDF không có lớp chữ' if stopped.status == 'no_text_layer' else 'Không kiểm tra được' }}</strong>
+  <p>{{ stopped.message }}</p><p><em>Không có kết quả “vi phạm” nào được đưa ra cho tệp này.</em></p></div>
+  <p><a href="{{ url_for('compliance_index') }}">← Kiểm tra tệp khác</a></p>
+{% else %}
+  <p id="step">Đang xếp hàng…</p><div class="bar"><div id="fill"></div></div><p id="pct"></p>
+  <script>
+  async function poll(){
+    const r = await fetch("{{ url_for('compliance_status', job_id=job_id) }}"); const s = await r.json();
+    if (s.status === 'done' || s.status === 'no_text_layer' || s.status === 'error') { location.reload(); return; }
+    const pct = s.total ? Math.round(100 * (s.done || 0) / s.total) : 0;
+    document.getElementById('fill').style.width = pct + '%'; document.getElementById('pct').textContent = pct + '% (' + (s.done||0) + '/' + (s.total||0) + ' nhóm phép kiểm)';
+    document.getElementById('step').textContent = s.status === 'queued' ? 'Đang xếp hàng…' : 'Đang chạy: ' + (s.step || '');
+    setTimeout(poll, 1500);
+  }
+  poll();
+  </script>
+{% endif %}
+</div></body></html>
