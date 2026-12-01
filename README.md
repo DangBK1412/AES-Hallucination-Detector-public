@@ -1,6 +1,6 @@
 # Citation and report-content checker (citation_checker)
 
-![Upload Page](assets\upload_page.png)
+![Upload Page](./assets/upload_page.png)
 
 Upload a PDF on the home page `/` to get a **citation score**:
 - the system splits out the reference list, looks up each source (CrossRef, arXiv, Google Scholar), and flags
@@ -14,8 +14,8 @@ status).
 
 ## Thesis results
 
-![English result](assets\in_text_support_en.png)
-![Vietnamese result](assets\in_text_support_vi.png)
+![English result](./assets/in_text_support_en.png)
+![Vietnamese result](./assets/in_text_support_vi.png)
 
 This branch (`release/1.0`) only contains the application, tests, and self-authored data. The whole thesis-evaluation
 side — frozen labels, run results (`runs/`), the CiteAudit comparison, the ablation study, measurement scripts,
